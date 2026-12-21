@@ -1,0 +1,93 @@
+[
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:49Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 1,
+    "slug": "ai-engineer-path",
+    "summary": "A learning path to AI engineering: model foundations, a hand-written agent loop, RAG, agent systems with memory, MCP and skills, evals and delivery, and LLM security. Every task closes with running code and a short note.",
+    "title": "Foundations",
+    "updated_at": "2026-12-21T22:28:49Z"
+  },
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:57Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 2,
+    "slug": "agent-loop",
+    "summary": "A hand-written agent loop: tool registry, function calling, step limit, retries, handling for a missing parameter and an unknown tool, and a permission check.",
+    "title": "Agent loop",
+    "updated_at": "2026-12-21T22:28:57Z"
+  },
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:57Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 3,
+    "slug": "rag-pipeline",
+    "summary": "A retrieval pipeline built end to end: parse, chunk, embed, vector search, rerank, and answers with cited sources, measured against a recall test set.",
+    "title": "RAG pipeline",
+    "updated_at": "2026-12-21T22:28:57Z"
+  },
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:57Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 4,
+    "slug": "agent-systems",
+    "summary": "The agent loop extended with memory, checkpoint and resume, context compression, and ReAct versus plan-and-execute, plus one MCP server and one skill.",
+    "title": "Agent systems",
+    "updated_at": "2026-12-21T22:28:57Z"
+  },
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:57Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 5,
+    "slug": "evals-and-delivery",
+    "summary": "Tracing, an eval set tracking task success rate, tool-call accuracy, latency and token cost, then Docker deployment, rate limiting, model routing and caching.",
+    "title": "Evals and delivery",
+    "updated_at": "2026-12-21T22:28:57Z"
+  },
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:57Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 6,
+    "slug": "model-adaptation",
+    "summary": "Deferred, optional track: a LoRA fine-tune with accuracy, memory and cost measured before and after, and a quantised local model.",
+    "title": "Model adaptation",
+    "updated_at": "2026-12-21T22:28:57Z"
+  },
+  {
+    "artefacts": {},
+    "created_at": "2026-12-21T22:28:57Z",
+    "gate": null,
+    "health": null,
+    "moved": null,
+    "phase": "specify",
+    "seq": 7,
+    "slug": "llm-security",
+    "summary": "Jailbreak and agent-safety exercises from dive-into-llms chapters 6 and 10, each paired with a defence and a test that shows it working.",
+    "title": "LLM security",
+    "updated_at": "2026-12-21T22:28:57Z"
+  }
+]

@@ -1,0 +1,7 @@
+{"at":"2026-12-21T22:28:49Z","id":1,"kind":"lifecycle","run_key":null,"seq":1,"session_id":"3aeb0d47-1aa5-4afb-bc1b-666979712d2f","summary":"chartered: Foundations"}
+{"at":"2026-12-21T22:28:57Z","id":2,"kind":"lifecycle","run_key":null,"seq":2,"session_id":"d876ac0f-aaa2-44d3-ad1e-df91f16a08fd","summary":"chartered: Agent loop"}
+{"at":"2026-12-21T22:28:57Z","id":3,"kind":"lifecycle","run_key":null,"seq":3,"session_id":"efc34022-81ad-4ecb-9a82-aead40052d9b","summary":"chartered: RAG pipeline"}
+{"at":"2026-12-21T22:28:57Z","id":4,"kind":"lifecycle","run_key":null,"seq":4,"session_id":"22db70c1-7010-4d4a-b8cc-04733e73989f","summary":"chartered: Agent systems"}
+{"at":"2026-12-21T22:28:57Z","id":5,"kind":"lifecycle","run_key":null,"seq":5,"session_id":"d929f615-76d1-4c6b-aeab-5b77d9827b27","summary":"chartered: Evals and delivery"}
+{"at":"2026-12-21T22:28:57Z","id":6,"kind":"lifecycle","run_key":null,"seq":6,"session_id":"94bbde1c-efe0-4920-b286-b83adb0da60b","summary":"chartered: Model adaptation"}
+{"at":"2026-12-21T22:28:57Z","id":7,"kind":"lifecycle","run_key":null,"seq":7,"session_id":"0c98247d-1723-47da-91b7-a674633fe853","summary":"chartered: LLM security"}
