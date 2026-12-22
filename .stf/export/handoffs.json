@@ -140,7 +140,25 @@
     "prompt_sha256": "e3defd63f7dbf7298391dd5e5474ce87739b7ffaa411dab0af447feedc59d598",
     "seq": 1,
     "skill": "stf:implement",
-    "status": "picked_up",
-    "updated_at": "2026-12-22T22:28:24Z"
+    "status": "done",
+    "updated_at": "2026-12-22T22:33:21Z"
+  },
+  {
+    "archived_reason": null,
+    "continues": "H-008",
+    "created_at": "2026-12-22T22:33:21Z",
+    "effort": "high",
+    "emitted_session": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
+    "fresh_session": 1,
+    "invocation": "/stf:spec-lifecycle analyze 1",
+    "local_id": "H-009",
+    "model_tier": "opus",
+    "picked_up_at": null,
+    "prompt": "## Position\n- Spec 001 is at phase analyze with the session gate set by run lifecycle-001-20261222-3. It was reopened at specify on 2026-12-22 for an amendment after implementation. (probe: `stf_status {seq: 1}`, `stf_get_spec {seq: 1}`)\n- Tasks: 37 of 38 done, T038 blocked, none pending. Evidence is clean: 0 absent, no lifecycle drift, no marker mismatch. (probe: `stf_next_task {seq: 1}`, `stf_verify {seq: 1, apply: false}`)\n- The amendment is small: SC-010 in spec.md now reads \"not higher than the baseline's\" (D-013), with a Clarifications session of 2026-12-22; research.md R-09 names BAAI/bge-base-en-v1.5 (D-012 supersedes D-006) and R-14 has an amendment line; plan.md risk R2 is marked as occurred and closed; tasks.md T027 and T030 plan lines are updated. (probe: `git log -3 --oneline -- specs/001-ai-engineer-path`, `git diff 6d10608 -- specs/001-ai-engineer-path/spec.md specs/001-ai-engineer-path/research.md specs/001-ai-engineer-path/plan.md`)\n- Branch `feat/001-foundations-spec` is pushed, and draft pull request 1 is open into main with lint-and-test and gitleaks passing on the last pushed code commit. (probe: `git status -sb`, `gh pr checks 1`)\n- The code already implements both decisions: results/embeddings.json records 9 of 10 with bge-base, results/hallucination.json records 0 of 24 for both prompts. (probe: read the two files)\n\n## Next step\n/stf:spec-lifecycle analyze 1\n\nRun the six read-only passes over spec.md, plan.md, research.md and tasks.md and write the report under analysis/. This is the fourth analyze of this spec; the earlier reports are in the same folder. Focus on whether the amendment left any text that still says SC-010 needs a lower rate or that the embedding model is bge-small. If it passes, emit the handoff to `/stf:implement 1` to close T038.\n\nAfter analyze passes, T038 closes like this: re-run `make install && make lint && make test && make gitleaks` (remove `.ruff_cache` first, or run ruff with `--no-cache`: a stale cache hid a real lint error once), confirm `gh pr checks 1`, check SC-001 to SC-013 against evidence, and capture T038. It needs an artefact file; verification.md is the natural place for a short record of the final review.\n\n## Gates\n- analyze must run in a fresh session; the server refuses it in the session that set the gate.\n- Read-only on spec.md, plan.md, research.md, tasks.md during analyze. A failing analyze reopens the earliest phase at fault; never inflate the score.\n- Do not run `make live` or the context-window exercise without the user's agreement: it sends an over-limit request whose billing is unverified.\n- Commit, push or change the pull request only when the user asks. Never bypass the gitleaks hook.\n\n## Operator context\n- User, 2026-12-22, on the open items: \"2. push and open PR\", \"3. run large model as you recommend\", \"4. follow your recommend\", \"5. record\", \"6. clean up\".\n- User on billing: \"the usage does not group by model - it only contains total cost, combines all models.\" The day's total was USD 122.93 across all models, so whether the two over-limit requests were billed is still open (verification.md AV-03).\n- The pull request is a draft. Marking it ready and merging are the user's calls.\n\n## Provenance\n- emitted by stf:spec-lifecycle in run lifecycle-001-20261222-3, branch feat/001-foundations-spec",
+    "prompt_sha256": "c532825f0a9ac3358e8b26f2e2aaf1e69da29102c5c904709be1adb69e494de7",
+    "seq": 1,
+    "skill": "stf:spec-lifecycle",
+    "status": "sent",
+    "updated_at": "2026-12-22T22:33:21Z"
   }
 ]

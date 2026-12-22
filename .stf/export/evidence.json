@@ -8,5 +8,15 @@
     "local_id": "EV-001",
     "seq": 1,
     "source": "uv run --group exercises python -m exercises.embeddings (2026-12-22T22:29:11Z), results/embeddings.json"
+  },
+  {
+    "claim": "Both hallucination prompts gave 0 of 24 unsupported answers on claude-opus-5-6.",
+    "created_at": "2026-12-22T22:32:15Z",
+    "detail": "baseline: questions 24, unsupported 0, refused 0; grounded: questions 24, unsupported 0, refused 0; 48 calls, USD 0.123516. Every reply was exactly NOT_IN_CONTEXT.",
+    "evidences": "D-013",
+    "link": null,
+    "local_id": "EV-002",
+    "seq": 1,
+    "source": "uv run --env-file .env python -m exercises.hallucination (2026-12-22T20:40:25Z), results/hallucination.json"
   }
 ]

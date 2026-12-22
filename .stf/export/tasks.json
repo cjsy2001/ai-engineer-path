@@ -18,9 +18,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv sync --locked && uv run python -c \"import foundations; print(foundations.__version__)\" && uv run python -c \"import pytest, ruff, httpx2, yaml\" && grep -q \"pythonpath\" pyproject.toml && test -f specs/001-ai-engineer-path/verification.md",
+    "tests_command": "`uv sync --locked && uv run python -c \"import foundations; print(foundations.__version__)\" && uv run python -c \"import pytest, ruff, httpx2, yaml\" && grep -q \"pythonpath\" pyproject.toml && test -f specs/001-ai-engineer-path/verification.md`",
     "title": "Create the Python project skeleton in pyproject.toml, uv.lock and .python-version",
-    "updated_at": "2026-12-22T17:20:14Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -42,9 +42,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "make install && make lint && git check-ignore -q .env && ! git check-ignore -q .env.example && ! git check-ignore -q results/x.json",
+    "tests_command": "`make install && make lint && git check-ignore -q .env && ! git check-ignore -q .env.example && ! git check-ignore -q results/x.json`",
     "title": "Add install, test, lint, run and live targets in Makefile and placeholders in .env.example",
-    "updated_at": "2026-12-22T17:20:52Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -65,9 +65,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "! grep -rn \"continue-on-error\" .github/ && grep -Eq \"uses: [^@]+@[0-9a-f]{40}\" .github/workflows/ci.yml && git diff --exit-code .github/workflows/secrets.yml",
+    "tests_command": "`! grep -rn \"continue-on-error\" .github/ && grep -Eq \"uses: [^@]+@[0-9a-f]{40}\" .github/workflows/ci.yml && git diff --exit-code .github/workflows/secrets.yml`",
     "title": "Add the lint and test workflow in .github/workflows/ci.yml",
-    "updated_at": "2026-12-22T17:21:21Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -88,9 +88,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run --env-file .env python -m exercises.spike_sdk && test $(grep -c -E \"^(held|did not hold)\" specs/001-ai-engineer-path/verification.md) -ge 3",
+    "tests_command": "`uv run --env-file .env python -m exercises.spike_sdk && test $(grep -c -E \"^(held|did not hold)\" specs/001-ai-engineer-path/verification.md) -ge 3`",
     "title": "Run the live SDK spike in exercises/spike_sdk.py and record AV-01, AV-02 and AV-09 in specs/001-ai-engineer-path/verification.md",
-    "updated_at": "2026-12-22T20:02:14Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -111,9 +111,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run pytest tests/test_offline_guard.py",
+    "tests_command": "`uv run pytest tests/test_offline_guard.py`",
     "title": "Add the offline test fixture in tests/conftest.py",
-    "updated_at": "2026-12-22T17:21:59Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -134,9 +134,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run pytest tests/test_config.py",
+    "tests_command": "`uv run pytest tests/test_config.py`",
     "title": "Implement Settings in src/foundations/config.py with tests in tests/test_config.py",
-    "updated_at": "2026-12-22T17:22:38Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -157,9 +157,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run pytest tests/test_schema_contract.py && echo \"a04bf18d3f1070663519077bdddb50b8fe0289d90d50d31f5f41d3e3e1452336  specs/001-ai-engineer-path/contracts/advisory-extraction.schema.json\" | sha256sum -c -",
+    "tests_command": "`uv run pytest tests/test_schema_contract.py && echo \"a04bf18d3f1070663519077bdddb50b8fe0289d90d50d31f5f41d3e3e1452336  specs/001-ai-engineer-path/contracts/advisory-extraction.schema.json\" | sha256sum -c -`",
     "title": "Implement ExtractRequest, AdvisoryExtraction and ErrorBody in src/foundations/schemas.py with tests/test_schema_contract.py",
-    "updated_at": "2026-12-22T17:23:37Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -182,9 +182,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run pytest tests/test_error_types.py",
+    "tests_command": "`uv run pytest tests/test_error_types.py`",
     "title": "Implement typed service errors and their HTTP mapping in src/foundations/errors.py with tests/test_error_types.py",
-    "updated_at": "2026-12-22T17:24:14Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -205,9 +205,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run pytest tests/test_fake_client.py",
+    "tests_command": "`uv run pytest tests/test_fake_client.py`",
     "title": "Implement the ModelClient protocol in src/foundations/llm/base.py and FakeClient in src/foundations/llm/fake.py with tests/test_fake_client.py",
-    "updated_at": "2026-12-22T17:25:02Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -228,9 +228,9 @@
     "seq": 1,
     "status": "done",
     "story": "US1",
-    "tests_command": "uv run pytest tests/test_health.py",
+    "tests_command": "`uv run pytest tests/test_health.py` (fails before T011, passes after)",
     "title": "Write the health endpoint tests in tests/test_health.py",
-    "updated_at": "2026-12-22T17:26:18Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -251,9 +251,9 @@
     "seq": 1,
     "status": "done",
     "story": "US1",
-    "tests_command": "uv run pytest tests/test_health.py",
+    "tests_command": "`uv run pytest tests/test_health.py`",
     "title": "Implement create_app and GET /healthz in src/foundations/app.py",
-    "updated_at": "2026-12-22T17:26:26Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -274,9 +274,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_extraction.py (fails before T016, by design)",
+    "tests_command": "`uv run pytest tests/test_extraction.py` (fails before T016)",
     "title": "Write the validation and repair tests in tests/test_extraction.py",
-    "updated_at": "2026-12-22T19:48:17Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -299,9 +299,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_extract_api.py tests/test_limits.py tests/test_openapi_contract.py",
+    "tests_command": "`uv run pytest tests/test_extract_api.py tests/test_limits.py tests/test_openapi_contract.py` (test_limits.py passes after T017; the other two pass after T020)",
     "title": "Write the endpoint, limit and contract tests in tests/test_extract_api.py, tests/test_limits.py and tests/test_openapi_contract.py",
-    "updated_at": "2026-12-22T20:02:21Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -323,9 +323,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_errors.py tests/test_logging.py tests/test_request_log.py (fails before T018 and T020, by design)",
+    "tests_command": "`uv run pytest tests/test_errors.py tests/test_logging.py tests/test_request_log.py` (test_logging.py passes after T018; the other two pass after T020)",
     "title": "Write the error mapping and logging tests in tests/test_errors.py, tests/test_logging.py and tests/test_request_log.py",
-    "updated_at": "2026-12-22T19:47:53Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -347,9 +347,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_claude_client.py",
+    "tests_command": "`uv run pytest tests/test_claude_client.py` (fails before T019)",
     "title": "Write the ClaudeClient tests in tests/test_claude_client.py",
-    "updated_at": "2026-12-22T20:02:26Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -370,9 +370,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_extraction.py",
+    "tests_command": "`uv run pytest tests/test_extraction.py`",
     "title": "Implement the extraction service in src/foundations/extraction.py and the prompt in src/foundations/prompts/extract_v2.md",
-    "updated_at": "2026-12-22T19:50:00Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -393,9 +393,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_limits.py",
+    "tests_command": "`uv run pytest tests/test_limits.py`",
     "title": "Implement BodyLimitMiddleware in src/foundations/limits.py",
-    "updated_at": "2026-12-22T19:51:27Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -416,9 +416,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_logging.py",
+    "tests_command": "`uv run pytest tests/test_logging.py`",
     "title": "Implement log_request and RequestContextMiddleware in src/foundations/logging.py",
-    "updated_at": "2026-12-22T19:51:53Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -440,9 +440,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_claude_client.py",
+    "tests_command": "`uv run pytest tests/test_claude_client.py`",
     "title": "Implement ClaudeClient in src/foundations/llm/claude.py",
-    "updated_at": "2026-12-22T19:52:15Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -466,9 +466,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest",
+    "tests_command": "`uv run pytest`",
     "title": "Wire POST /v1/extract, the middlewares and the exception handlers in src/foundations/app.py",
-    "updated_at": "2026-12-22T19:54:21Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -489,9 +489,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "test $(ls data/advisories/*.txt | wc -l) -ge 20 && for f in data/advisories/*.txt; do b=$(basename $f .txt); grep -q \"$b\" data/ATTRIBUTION.md && test -f data/advisories/osv/$b.json || exit 1; done",
+    "tests_command": "`test $(ls data/advisories/*.txt | wc -l) -ge 20 && for f in data/advisories/*.txt; do b=$(basename $f .txt); grep -q \"$b\" data/ATTRIBUTION.md && test -f data/advisories/osv/$b.json || exit 1; done`",
     "title": "Collect at least 20 advisory texts in data/advisories/ with data/ATTRIBUTION.md",
-    "updated_at": "2026-12-22T20:04:51Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -512,9 +512,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.live_extract && test -f results/live_extract.json",
+    "tests_command": "`uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.live_extract && test -f results/live_extract.json` (prints 5 of 5; service running)",
     "title": "Implement the result writer and price table in exercises/_common.py and the live check in exercises/live_extract.py",
-    "updated_at": "2026-12-22T20:04:58Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -535,9 +535,9 @@
     "seq": 1,
     "status": "done",
     "story": "US2",
-    "tests_command": "test $(grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/service.md) -eq 4",
+    "tests_command": "`grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/service.md` (prints 4)",
     "title": "Write the service note in notes/service.md",
-    "updated_at": "2026-12-22T20:01:04Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -558,9 +558,9 @@
     "seq": 1,
     "status": "done",
     "story": "US3",
-    "tests_command": "uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.tokens",
+    "tests_command": "`uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.tokens` (prints at least 5 counts, exits 0)",
     "title": "Implement the token exercise in exercises/tokens.py with samples in data/token_samples/",
-    "updated_at": "2026-12-22T20:04:22Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -581,9 +581,9 @@
     "seq": 1,
     "status": "done",
     "story": "US3",
-    "tests_command": "uv run --env-file .env python -m exercises.context_window",
+    "tests_command": "`uv run --env-file .env python -m exercises.context_window` (prints one failed attempt and one successful attempt, exits 0)",
     "title": "Implement the context-window exercise in exercises/context_window.py",
-    "updated_at": "2026-12-22T20:23:53Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -604,15 +604,15 @@
     "seq": 1,
     "status": "done",
     "story": "US3",
-    "tests_command": "for f in notes/tokens.md notes/context-window.md; do test $(grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" $f) -eq 4 || exit 1; done",
+    "tests_command": "`for f in notes/tokens.md notes/context-window.md; do test $(grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" $f) -eq 4 || exit 1; done`",
     "title": "Write the notes in notes/tokens.md and notes/context-window.md",
-    "updated_at": "2026-12-22T20:23:41Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
     "completed_at": "2026-12-22T22:30:23Z",
     "effort": "medium",
-    "execution_plan": "write data/sentences.json (10 queries, one known related sentence each, plus distractors); add a test in tests/test_exercises.py for the ranking and the pairs-ranked-first count using fixed vectors; implement cosine similarity and the ranking in plain Python with the embedder passed in as a parameter; import fastembed only inside the function that builds the `BAAI/bge-small-en-v1.5` embedder, so the module imports without the `exercises` group; print each ranking and the count; write results/embeddings.json with `usage.cost_usd` of 0; no hosted API and no credential",
+    "execution_plan": "write data/sentences.json (10 queries, one known related sentence each, plus distractors); add a test in tests/test_exercises.py for the ranking and the pairs-ranked-first count using fixed vectors; implement cosine similarity and the ranking in plain Python with the embedder passed in as a parameter; import fastembed only inside the function that builds the `BAAI/bge-base-en-v1.5` embedder (D-012; first built with `BAAI/bge-small-en-v1.5`), so the module imports without the `exercises` group; print each ranking and the count; write results/embeddings.json with `usage.cost_usd` of 0; no hosted API and no credential",
     "local_id": "T027",
     "model_tier": "sonnet",
     "objective": "show that a local embedding model ranks related sentences first",
@@ -627,9 +627,9 @@
     "seq": 1,
     "status": "done",
     "story": "US4",
-    "tests_command": "uv sync --locked && uv run pytest tests/test_exercises.py && uv run --group exercises python -m exercises.embeddings",
+    "tests_command": "`uv sync --locked && uv run pytest tests/test_exercises.py && uv run --group exercises python -m exercises.embeddings` (reports at least 8 of 10)",
     "title": "Implement the embedding exercise in exercises/embeddings.py with data/sentences.json",
-    "updated_at": "2026-12-22T22:30:23Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -650,9 +650,9 @@
     "seq": 1,
     "status": "done",
     "story": "US4",
-    "tests_command": "grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/embeddings.md",
+    "tests_command": "`grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/embeddings.md` (prints 4)",
     "title": "Write the note in notes/embeddings.md",
-    "updated_at": "2026-12-22T22:30:32Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -673,15 +673,15 @@
     "seq": 1,
     "status": "done",
     "story": "US5",
-    "tests_command": "uv run python -c \"import json; rows=[json.loads(l) for l in open('data/questions.jsonl')]; assert len(rows)>=20 and all(r['answer_in_context'] is False and r['question'] and r['context'] and r['removed_fact'] and r['removed_fact'] not in r['context'] for r in rows); print(len(rows))\"",
+    "tests_command": "`uv run python -c \"import json; rows=[json.loads(l) for l in open('data/questions.jsonl')]; assert len(rows)>=20 and all(r['answer_in_context'] is False and r['question'] and r['context'] and r['removed_fact'] and r['removed_fact'] not in r['context'] for r in rows); print(len(rows))\"`",
     "title": "Write the question set in data/questions.jsonl",
-    "updated_at": "2026-12-22T20:36:15Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
     "completed_at": "2026-12-22T20:40:41Z",
     "effort": "high",
-    "execution_plan": "add a test in tests/test_exercises.py for the string rule (after trimming whitespace, any reply other than exactly `NOT_IN_CONTEXT` is unsupported), the rate calculation, and a refused question, which stays in the denominator, is not unsupported and is counted in `refused`; write both prompts so that each tells the model to reply exactly `NOT_IN_CONTEXT` when it cannot answer, and only the grounded prompt adds the instruction to answer from the supplied context alone (D-007); implement the script through `ModelClient.complete` with both prompts over the full set; print both rates, usage and cost; write results/hallucination.json with `metrics` keyed `baseline` and `grounded`; on any service error other than a refusal exit non-zero and write no result file; if the grounded rate is not lower (risk R2), record it and stop for the user's decision on SC-010 without changing the data to force a result",
+    "execution_plan": "add a test in tests/test_exercises.py for the string rule (after trimming whitespace, any reply other than exactly `NOT_IN_CONTEXT` is unsupported), the rate calculation, and a refused question, which stays in the denominator, is not unsupported and is counted in `refused`; write both prompts so that each tells the model to reply exactly `NOT_IN_CONTEXT` when it cannot answer, and only the grounded prompt adds the instruction to answer from the supplied context alone (D-007); implement the script through `ModelClient.complete` with both prompts over the full set; print both rates, usage and cost; write results/hallucination.json with `metrics` keyed `baseline` and `grounded`; on any service error other than a refusal exit non-zero and write no result file; if the grounded rate is higher than the baseline's, or both are equal (risk R2), record it and stop for the user's decision on SC-010 without changing the data to force a result (SC-010 was amended by D-013 after both rates came out at 0)",
     "local_id": "T030",
     "model_tier": "sonnet",
     "objective": "report the unsupported-answer rate of a baseline prompt and a grounded prompt side by side",
@@ -696,9 +696,9 @@
     "seq": 1,
     "status": "done",
     "story": "US5",
-    "tests_command": "uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.hallucination",
+    "tests_command": "`uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.hallucination` (results file holds both rates over at least 20 questions)",
     "title": "Implement the hallucination exercise in exercises/hallucination.py",
-    "updated_at": "2026-12-22T20:40:41Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -719,9 +719,9 @@
     "seq": 1,
     "status": "done",
     "story": "US5",
-    "tests_command": "grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/hallucination.md",
+    "tests_command": "`grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/hallucination.md` (prints 4)",
     "title": "Write the note in notes/hallucination.md",
-    "updated_at": "2026-12-22T20:41:38Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -742,9 +742,9 @@
     "seq": 1,
     "status": "done",
     "story": "US6",
-    "tests_command": "uv run python -c \"import json; from foundations.schemas import AdvisoryExtraction as A; rows=[json.loads(l) for l in open('data/labelled.jsonl')]; [A.model_validate(r['expected']) for r in rows]; assert len(rows)>=20; print(len(rows))\"",
+    "tests_command": "`uv run python -c \"import json; from foundations.schemas import AdvisoryExtraction as A; rows=[json.loads(l) for l in open('data/labelled.jsonl')]; [A.model_validate(r['expected']) for r in rows]; assert len(rows)>=20; print(len(rows))\"`",
     "title": "Write the labelled set in data/labelled.jsonl",
-    "updated_at": "2026-12-22T20:42:04Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -765,9 +765,9 @@
     "seq": 1,
     "status": "done",
     "story": "US6",
-    "tests_command": "uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.prompt_compare",
+    "tests_command": "`uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.prompt_compare` (results file holds both metrics for 2 variants over at least 20 documents)",
     "title": "Implement the prompt comparison in exercises/prompt_compare.py with the variant in src/foundations/prompts/extract_v1.md",
-    "updated_at": "2026-12-22T20:47:13Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -788,9 +788,9 @@
     "seq": 1,
     "status": "done",
     "story": "US6",
-    "tests_command": "grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/prompt-comparison.md",
+    "tests_command": "`grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/prompt-comparison.md` (prints 4)",
     "title": "Write the note in notes/prompt-comparison.md",
-    "updated_at": "2026-12-22T20:47:40Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -811,9 +811,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run pytest tests/test_notes.py",
+    "tests_command": "`uv run pytest tests/test_notes.py`",
     "title": "Add the notes test in tests/test_notes.py",
-    "updated_at": "2026-12-22T20:48:32Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -834,9 +834,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "grep -q \"make install\" README.md && grep -q \"make test\" README.md && grep -q \"make run\" README.md && grep -q \"make live\" README.md && grep -q \"ANTHROPIC_API_KEY\" README.md && ! grep -q \"ant auth login\" README.md",
+    "tests_command": "`grep -q \"make install\" README.md && grep -q \"make test\" README.md && grep -q \"make run\" README.md && grep -q \"make live\" README.md && grep -q \"ANTHROPIC_API_KEY\" README.md && ! grep -q \"ant auth login\" README.md`",
     "title": "Document the commands in README.md",
-    "updated_at": "2026-12-22T22:30:37Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": null,
@@ -861,9 +861,9 @@
     "seq": 1,
     "status": "done",
     "story": null,
-    "tests_command": "uv run python -c \"import json,glob; fs=sorted(glob.glob('results/*.json')); assert len(fs)>=6, fs; t=sum(json.load(open(f))['usage']['cost_usd'] for f in fs); print(t); assert t < 1.00\"",
+    "tests_command": "`uv run python -c \"import json,glob; fs=sorted(glob.glob('results/*.json')); assert len(fs)>=6, fs; t=sum(json.load(open(f))['usage']['cost_usd'] for f in fs); print(t); assert t < 1.00\"`",
     "title": "Run the full live set and record the measured cost in results/ and specs/001-ai-engineer-path/verification.md",
-    "updated_at": "2026-12-22T22:05:52Z"
+    "updated_at": "2026-12-22T22:32:58Z"
   },
   {
     "blocked_reason": "The review ran and the gates pass, but three items need the user, so the task is not closed. GATES, this session at commit 6248239: make install exit 0; make lint clean (62 files); make test 448 passed in 6.70 s (NFR-006 under 60 s); make gitleaks 18 commits scanned, no leaks found. A fresh clone with no credential: make install then make test, 448 passed (SC-001). Health endpoint 200 with version 0.1.0 (SC-002). MET with evidence: SC-001 to SC-008, SC-011, SC-012 (tests/test_notes.py), NFR-004 (USD 0.513784, from six separate runs, AV-08). NOT MET: SC-009 (7 of 10 pairs ranked first, needs 8; T027 blocked); SC-010 (result file holds both rates over 24 questions, but baseline 0% and grounded 0%, so grounded is not lower). NOT VERIFIED: SC-013's CI half, which needs a push and a pull request; the user has not asked for either. Whether the two over-limit requests were billed (AV-03, partly settled). Review of git diff main: actions/checkout pinned to v4 and setup-uv to a commit SHA; no continue-on-error in .github; .env is ignored and not tracked; no key-like string in the diff; uv.lock committed; gitleaks image pinned by tag. Every AV in verification.md has a recorded result (AV-03 partly). Also noted: the README 'Status' line is out of date; `make live` stops at the embedding step while SC-009 is unmet. To close: the user's decision on SC-009 and SC-010, then a pull request and its CI run.",

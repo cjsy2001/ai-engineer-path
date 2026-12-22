@@ -86,5 +86,27 @@
     "tradeoffs": "Likely to reach 8 of 10, but it changes the test data after seeing the scores.",
     "updated_at": "2026-12-22T22:28:45Z",
     "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-22T22:32:03Z",
+    "local_id": "ALT-009",
+    "option": "Add a third hallucination prompt that names no decline reply",
+    "rationale": "The difference it shows comes from the scoring rule, not from model behaviour.",
+    "seq": 1,
+    "summary": "Run a prompt that only asks the question, beside the two existing prompts (24 more calls, about USD 0.06).",
+    "tradeoffs": "Would show a difference, but by the string rule its rate is near 100% whatever the model says, which is why D-007 rejected it as the baseline.",
+    "updated_at": "2026-12-22T22:32:13Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-22T22:32:05Z",
+    "local_id": "ALT-010",
+    "option": "Write harder hallucination questions about older, well-known advisories",
+    "rationale": "Not for spec 001. It fits spec 003 (rag-pipeline), where grounded answers with citations are the subject.",
+    "seq": 1,
+    "summary": "Add questions whose removed fact the model is likely to know from training, and rerun (about USD 0.12 or more).",
+    "tradeoffs": "Tests recall against grounding, which is the interesting case. But it changes the data after the result was seen and needs new samples.",
+    "updated_at": "2026-12-22T22:32:13Z",
+    "verdict": "rejected"
   }
 ]

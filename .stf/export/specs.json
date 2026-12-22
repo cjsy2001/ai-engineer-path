@@ -1,41 +1,38 @@
 [
   {
     "artefacts": {
-      "analyze": {
-        "specs/001-ai-engineer-path/analysis/cross-artifact-analysis-2026-12-22-3.md": "9e827421104c54435436bfaaca957b79b7f14427fd57a0e8083dbfc8b1367e61"
-      },
       "clarify": {
-        "specs/001-ai-engineer-path/spec.md": "2976d006114e0441796610de521ce3d2787e9ad422aa275409397e7afde8cad6"
+        "specs/001-ai-engineer-path/spec.md": "f2bce22b79ad48b868e1a7091f6275c81338a3e98079bb11455fafd41e5ed564"
       },
       "plan": {
         "specs/001-ai-engineer-path/contracts/advisory-extraction.schema.json": "a04bf18d3f1070663519077bdddb50b8fe0289d90d50d31f5f41d3e3e1452336",
         "specs/001-ai-engineer-path/contracts/openapi.yaml": "00b5acb042cb01b3418947fc739f36d5773150ef253bdff196b2ba32ed3a448e",
         "specs/001-ai-engineer-path/data-model.md": "91b15103a3a7ae971ebf2c45adf1027f04be0318b788fdbed1bfec8f6fde44fd",
-        "specs/001-ai-engineer-path/plan.md": "129dee8a89c19fe8b43bc143de143c0822a0c8e428f6c9d47252a9da6e8de20a",
-        "specs/001-ai-engineer-path/research.md": "b506db2be7e065b6ffb6cc7ef14949cb2b44b64c861edc3d1c996fb20568604a"
+        "specs/001-ai-engineer-path/plan.md": "ec5db735c0240789f6c50ed6177c550475158e7320acfd21eb9f9f8e35d40abd",
+        "specs/001-ai-engineer-path/research.md": "67e76bbf65c491a5cfd607d1227a51f059f478ae9ff3475d413d64004507007d"
       },
       "specify": {
-        "specs/001-ai-engineer-path/spec.md": "31ca632fdb8a4c225af8fa4bcd676ece47d87a977f37884b64aa4b8d04d7df92"
+        "specs/001-ai-engineer-path/spec.md": "f2bce22b79ad48b868e1a7091f6275c81338a3e98079bb11455fafd41e5ed564"
       },
       "tasks": {
-        "specs/001-ai-engineer-path/tasks.md": "0b89c33d88bfa15fef0ddb57ec026c6a440b11c7aaa79dfdae8ab19e77d52e26"
+        "specs/001-ai-engineer-path/tasks.md": "1ed2fe64ebc08e802cf791f5a20d0dd87976192c9816713d5f63494846a383c6"
       }
     },
     "created_at": "2026-12-21T22:28:49Z",
-    "gate": null,
-    "health": {
-      "at": "2026-12-22T16:03:23Z",
-      "highFindings": 0,
-      "report": "specs/001-ai-engineer-path/analysis/cross-artifact-analysis-2026-12-22-3.md",
-      "score": 88
+    "gate": {
+      "reason": "analyze needs fresh eyes",
+      "runKey": "lifecycle-001-20261222-3",
+      "sessionId": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
+      "setAt": "2026-12-22T22:33:03Z"
     },
+    "health": null,
     "moved": null,
-    "phase": "done",
+    "phase": "analyze",
     "seq": 1,
     "slug": "ai-engineer-path",
     "summary": "A learning path to AI engineering: model foundations, a hand-written agent loop, RAG, agent systems with memory, MCP and skills, evals and delivery, and LLM security. Every task closes with running code and a short note.",
     "title": "Foundations",
-    "updated_at": "2026-12-22T16:03:23Z"
+    "updated_at": "2026-12-22T22:33:03Z"
   },
   {
     "artefacts": {},
