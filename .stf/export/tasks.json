@@ -609,50 +609,50 @@
     "updated_at": "2026-12-22T20:23:41Z"
   },
   {
-    "blocked_reason": "The exercise runs and its tests pass (tests/test_exercises.py 63 passed, full suite 327 passed, ruff clean, this session), but it ranks 7 of 10 known pairs first and SC-009 requires at least 8, so the script exits 1. Misses: q01 rank 5, q06 rank 13, q10 rank 2 (results/embeddings.json, run 2026-12-22T20:25:59Z). The user decided on 2026-12-22 to keep data/sentences.json and BAAI/bge-small-en-v1.5 unchanged and record 7 of 10; nothing is tuned to reach the number. A scratch test with the BGE query-instruction prefix gave 6 of 10 and was not applied. SC-009 is an open decision for the user at the final review: lower the bar in the spec, or change the method. Files written and uncommitted at the time of this status: exercises/embeddings.py, data/sentences.json, tests/test_exercises.py, results/embeddings.json.",
-    "completed_at": null,
+    "blocked_reason": null,
+    "completed_at": "2026-12-22T22:30:23Z",
     "effort": "medium",
     "execution_plan": "write data/sentences.json (10 queries, one known related sentence each, plus distractors); add a test in tests/test_exercises.py for the ranking and the pairs-ranked-first count using fixed vectors; implement cosine similarity and the ranking in plain Python with the embedder passed in as a parameter; import fastembed only inside the function that builds the `BAAI/bge-small-en-v1.5` embedder, so the module imports without the `exercises` group; print each ranking and the count; write results/embeddings.json with `usage.cost_usd` of 0; no hosted API and no credential",
     "local_id": "T027",
     "model_tier": "sonnet",
     "objective": "show that a local embedding model ranks related sentences first",
     "ordinal": 27,
-    "output": null,
+    "output": "Re-captured because the exercise was run once more for the note, which rewrote results/embeddings.json with a new run_at (2026-12-22T22:29:36Z); the metrics are identical. Unblocked by decision D-012 (supersedes D-006): the exercise uses BAAI/bge-base-en-v1.5 in place of bge-small. data/sentences.json is unchanged. Change: MODEL_NAME and the docstring in exercises/embeddings.py; two tests in tests/test_exercises.py name the new model. Seen failing first: with only the tests changed, 2 failed and 176 passed; after the script change tests/test_exercises.py 178 passed. Exercise run twice this session: 9 of 10 pairs ranked first, exit 0; the one miss is q06 at rank 19; q01 wins by 0.6531 against 0.6525. SC-009 (at least 8 of 10) is met. Model files 218,540,167 bytes; load about 1.2 s cached, about 35 s on the first run with the download. Full suite 448 passed; make lint clean with the ruff cache removed. Earlier result with bge-small on the same data: 7 of 10, kept in the note and in git history. Stated limit: the model was changed after the small model's scores were seen. The task's plan text still names bge-small; D-012 is the authority.",
     "parallel": 0,
     "phase": "Phase 6: US4 Embeddings",
     "requirements": [
       "FR-012"
     ],
-    "run_key": null,
+    "run_key": "implement-001-20261222-3",
     "seq": 1,
-    "status": "blocked",
+    "status": "done",
     "story": "US4",
-    "tests_command": "`uv sync --locked && uv run pytest tests/test_exercises.py && uv run --group exercises python -m exercises.embeddings` (reports at least 8 of 10)",
+    "tests_command": "uv sync --locked && uv run pytest tests/test_exercises.py && uv run --group exercises python -m exercises.embeddings",
     "title": "Implement the embedding exercise in exercises/embeddings.py with data/sentences.json",
-    "updated_at": "2026-12-22T20:32:24Z"
+    "updated_at": "2026-12-22T22:30:23Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-22T20:33:14Z",
+    "completed_at": "2026-12-22T22:30:32Z",
     "effort": "medium",
     "execution_plan": "record the pairs-ranked-first count, the pairs that missed and why, model download size and time as observed, and what changed after each problem, under the four headings",
     "local_id": "T028",
     "model_tier": "sonnet",
     "objective": "close the embedding exercise with the observed ranking result",
     "ordinal": 28,
-    "output": "Wrote notes/embeddings.md under the four headings. It records 7 of 10 pairs ranked first against SC-009's at least 8 (not met; T027 is blocked by the user's decision to keep the data and model), the three misses with what ranked first instead (q01 rank 5 and q06 rank 13 behind q04's related sentence, q10 rank 2 behind the 'Battery severity warnings' distractor), the reasons as inferences, model size 67,181,082 bytes, load time 11.7 s first run (subagent's figure, not repeated) and 0.9 s cached (seen again: 0.88 s and 0.94 s), the size-measurement fix, and the query-instruction scratch test (6 of 10, not applied). Rankings in the note come from a rerun of `uv run --group exercises python -m exercises.embeddings` in this session (7 of 10, exit 1). Check: the heading grep prints 4 and the file has 4 second-level headings in total. Full suite 327 passed and `make lint` clean after the note was written.",
+    "output": "Revised notes/embeddings.md after decision D-012. It now records both models on the same unchanged sentences: bge-small 7 of 10 (q01 rank 5, q06 rank 13, q10 rank 2; SC-009 not met) and bge-base 9 of 10 (q06 rank 19; SC-009 met), sizes 67,181,082 and 218,540,167 bytes, load times (first run 11.7 s, a subagent figure not repeated, and about 35 s; cached 0.9 s and 1.2 s), why each pair missed as inferences, that q06 now loses to the 'certificate of completion ... TLS training course' distractor, that the q01 win is narrow (0.6531 against 0.6525), that the model was chosen after the small model's scores were seen, the size-measurement fix, and the two things tried or offered and not applied. bge-base figures are from this session's runs of the exercise. Check: the heading grep prints 4. Full suite 448 passed.",
     "parallel": 0,
     "phase": "Phase 6: US4 Embeddings",
     "requirements": [
       "FR-015"
     ],
-    "run_key": "implement-001-20261222-2",
+    "run_key": "implement-001-20261222-3",
     "seq": 1,
     "status": "done",
     "story": "US4",
     "tests_command": "grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/embeddings.md",
     "title": "Write the note in notes/embeddings.md",
-    "updated_at": "2026-12-22T20:33:14Z"
+    "updated_at": "2026-12-22T22:30:32Z"
   },
   {
     "blocked_reason": null,
@@ -817,26 +817,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-22T20:48:36Z",
+    "completed_at": "2026-12-22T22:30:37Z",
     "effort": "medium",
     "execution_plan": "add a spec 001 section with `make install`, `make test`, `make lint`, `make run`, `make live`, saying which need a credential and that `make live` needs the service running; credential setup is copying .env.example to .env and setting `ANTHROPIC_API_KEY`, and nothing else (research.md R-07); the 30-day retention requirement of the default model; that the service binds 127.0.0.1 and has no authentication; keep the existing content",
     "local_id": "T036",
     "model_tier": "sonnet",
     "objective": "a stranger can install, test, run and run the live exercises from the README alone (NFR-007)",
     "ordinal": 36,
-    "output": "Added a 'Spec 001: run it' section to README.md, written by the main session; existing content kept. It has a table of make install, test, lint, run and live with which need a credential; credential setup as copying .env.example to .env and setting ANTHROPIC_API_KEY and nothing else; the 30-day data retention need of claude-opus-5-6; that make live is billed and needs make run in another terminal; that the service binds 127.0.0.1 with no authentication; and a curl example. Also states a current fact: the embedding exercise exits 1 at 7 of 10, so make live stops at that step. Checks this session: the task's grep chain exits 0; the curl example's body was sent to the service started without a key and returned 503 (accepted by validation, not_configured as the README says); the service was stopped and port 8000 is free. Not verified: the example with a key set; a clean-machine install. Not changed: the README's 'Status' line, which still says no spec is specified and is out of date.",
+    "output": "README.md revised at the user's request of 2026-12-22 (clean-up): the 'Status' line now says spec 001 is implemented and specs 002 to 007 are chartered; the embedding download is stated as about 219 MB (D-012); the lines saying `make live` stops at the embedding step are removed, since the exercise now exits 0; a line was added that the context-window exercise sends one over-limit request on purpose and that its billing is not verified. The rest of the 'Spec 001: run it' section is as captured before: the command table with which commands need a credential, credential setup, the 30-day retention need, the 127.0.0.1 bind with no authentication, and the curl example (tested earlier this session against a service with no key: 503). Check this session: the task's grep chain exits 0. Not verified: the example with a key set; a clean-machine install.",
     "parallel": 1,
     "phase": "Phase 9: Polish",
     "requirements": [
       "FR-001"
     ],
-    "run_key": "implement-001-20261222-2",
+    "run_key": "implement-001-20261222-3",
     "seq": 1,
     "status": "done",
     "story": null,
     "tests_command": "grep -q \"make install\" README.md && grep -q \"make test\" README.md && grep -q \"make run\" README.md && grep -q \"make live\" README.md && grep -q \"ANTHROPIC_API_KEY\" README.md && ! grep -q \"ant auth login\" README.md",
     "title": "Document the commands in README.md",
-    "updated_at": "2026-12-22T20:48:36Z"
+    "updated_at": "2026-12-22T22:30:37Z"
   },
   {
     "blocked_reason": null,

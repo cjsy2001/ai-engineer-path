@@ -98,10 +98,10 @@
     "resolves": [],
     "seq": 1,
     "statement": "The embedding exercise uses fastembed with BAAI/bge-small-en-v1.5 in a separate 'exercises' dependency group. Sample advisories and the labelled set come from the GitHub Advisory Database, with attribution in data/ATTRIBUTION.md.",
-    "status": "accepted",
+    "status": "superseded",
     "supersedes": [],
     "title": "Spec 001 embeddings use fastembed with BAAI/bge-small-en-v1.5; samples come from the GitHub Advisory Database",
-    "updated_at": "2026-12-21T23:31:17Z"
+    "updated_at": "2026-12-22T22:28:45Z"
   },
   {
     "consequences": "research.md R-14 and plan.md record the prompt design, and plan risk R2 is corrected. A wider string rule (which would change A-006) and leaving the prompts as planned were offered and not chosen.",
@@ -183,5 +183,26 @@
     "supersedes": [],
     "title": "D-010 is accepted by the user, and the three spec.md wording points of H-01 are left as written",
     "updated_at": "2026-12-22T17:11:14Z"
+  },
+  {
+    "consequences": "The first run downloads about 219 MB (218,540,167 bytes on disk) instead of 67 MB, and took about 35 s to load including the download. research.md R-09, plan.md and the T027 line of tasks.md still name bge-small; they are brought in line through a reopened lifecycle phase, not by a task. `make live` no longer stops at the embedding step.",
+    "corrects": [],
+    "created_at": "2026-12-22T22:28:45Z",
+    "local_id": "D-012",
+    "rationale": "On the unchanged sentence set bge-small ranks 7 of 10 known pairs first, below SC-009. The user asked on 2026-12-22 to run the larger model as recommended. A scratch run of bge-base on the same file ranked 9 of 10 first (only q06 misses, at rank 19). The change is to the method, not to the data, so nothing in the test set is tuned. It was chosen after the small model's scores were seen, which the note states.",
+    "rejects": [
+      "ALT-006",
+      "ALT-007",
+      "ALT-008"
+    ],
+    "resolves": [],
+    "seq": 1,
+    "statement": "The embedding exercise of spec 001 uses the local model BAAI/bge-base-en-v1.5 through fastembed, in place of BAAI/bge-small-en-v1.5. The rest of D-006 stands unchanged: embeddings run locally through fastembed in the separate `exercises` dependency group with no hosted API and no credential, and the advisory samples come from the GitHub Advisory Database. data/sentences.json is not changed. SC-009 stays as written (at least 8 of 10).",
+    "status": "accepted",
+    "supersedes": [
+      "D-006"
+    ],
+    "title": "Spec 001 embeddings use fastembed with BAAI/bge-base-en-v1.5; samples still come from the GitHub Advisory Database",
+    "updated_at": "2026-12-22T22:28:45Z"
   }
 ]

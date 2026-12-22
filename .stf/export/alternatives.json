@@ -53,5 +53,38 @@
     "tradeoffs": "Simpler to label, but unrelated to the security portfolio theme.",
     "updated_at": "2026-12-21T23:11:15Z",
     "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-22T22:28:33Z",
+    "local_id": "ALT-006",
+    "option": "Keep BAAI/bge-small-en-v1.5 and lower SC-009 to the measured 7 of 10",
+    "rationale": "The larger model reaches 9 of 10 on the unchanged sentences, so the criterion can stand as written.",
+    "seq": 1,
+    "summary": "Leave the model of D-006 and amend the success criterion to report the count and explain each miss.",
+    "tradeoffs": "No code change and a 67 MB download. But the bar moves to fit the result, and a free method change that meets the bar on the same data was available.",
+    "updated_at": "2026-12-22T22:28:45Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-22T22:28:35Z",
+    "local_id": "ALT-007",
+    "option": "Keep bge-small and put the BGE query instruction in front of each query",
+    "rationale": "Measured worse on this sentence set (6 of 10 against 7 of 10).",
+    "seq": 1,
+    "summary": "Embed queries with the retrieval instruction the BGE models document, candidates without it.",
+    "tradeoffs": "No extra download. In a scratch test on 2026-12-22 it ranked 6 of 10 pairs first, one fewer than without it.",
+    "updated_at": "2026-12-22T22:28:45Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-22T22:28:37Z",
+    "local_id": "ALT-008",
+    "option": "Rewrite the two oblique sentence pairs (q01, q06)",
+    "rationale": "The user chose on 2026-12-22 to keep the data unchanged so that nothing is tuned to reach the number.",
+    "seq": 1,
+    "summary": "Reword the related sentences so they are closer paraphrases and rerun with bge-small.",
+    "tradeoffs": "Likely to reach 8 of 10, but it changes the test data after seeing the scores.",
+    "updated_at": "2026-12-22T22:28:45Z",
+    "verdict": "rejected"
   }
 ]
