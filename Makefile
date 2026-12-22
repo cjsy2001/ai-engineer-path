@@ -1,7 +1,34 @@
-.PHONY: setup gitleaks
+.PHONY: setup gitleaks install test lint run live
+
+# Loads .env into the process when the file exists. The code never reads .env itself,
+# so the service also starts with no file and no credential.
+ENV_FILE := $(if $(wildcard .env),--env-file .env,)
 
 setup: ## install the secret-scanning git hook
 	git config core.hooksPath .githooks
 
 gitleaks: ## full-history secret scan (docker)
 	docker run --rm -v "$(CURDIR):/repo" -w /repo zricethezav/gitleaks:v8.30.1 git --redact --no-banner --config .gitleaks.toml
+
+install: ## install the locked dependencies (runtime and dev)
+	uv sync --locked
+
+test: ## offline test suite; needs no credential and no network
+	uv run pytest
+
+lint: ## lint and format check
+	uv run ruff check .
+	uv run ruff format --check .
+
+run: ## start the service on 127.0.0.1:8000
+	uv run $(ENV_FILE) uvicorn foundations.app:create_app --factory --host 127.0.0.1 --port 8000
+
+# Needs ANTHROPIC_API_KEY in .env, except the embedding exercise.
+# live_extract posts to the service, so `make run` must be running in another terminal.
+live: ## run the live exercises, then the live check of the service
+	uv run --env-file .env python -m exercises.tokens
+	uv run --env-file .env python -m exercises.context_window
+	uv run --group exercises python -m exercises.embeddings
+	uv run --env-file .env python -m exercises.hallucination
+	uv run --env-file .env python -m exercises.prompt_compare
+	uv run --env-file .env python -m exercises.live_extract
