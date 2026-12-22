@@ -69,6 +69,9 @@ Partly settled on 2026-12-22 by T025. The status code is confirmed; whether the 
 - The second send was not in the plan. The first run exited 1 because the follow-up chunk was refused (see
   `notes/context-window.md`), and the user agreed to send the request again.
 - The result file counts only what a response reported: the one successful chunk.
+- Checked by the user on 2026-12-22: the Console usage view available to them shows one total for the day
+  across all models and keys, so the two requests cannot be told apart in it. The billing question stays
+  open.
 
 ## AV-04
 
@@ -126,7 +129,7 @@ call and the calls used 18 to 78.
 |---|---|---|---|---|---|
 | `tokens` | 2026-12-22T20:04:06Z | 0 | 0 | 0 | 0 |
 | `context_window` | 2026-12-22T20:22:18Z | 1 | 2,016 | 4 | 0.008144 |
-| `embeddings` | 2026-12-22T20:32:31Z | 0 | 0 | 0 | 0 |
+| `embeddings` | 2026-12-22T22:29:36Z | 0 | 0 | 0 | 0 |
 | `hallucination` | 2026-12-22T20:40:25Z | 48 | 26,524 | 871 | 0.123516 |
 | `prompt_compare` | 2026-12-22T20:46:57Z | 48 | 65,766 | 3,754 | 0.338144 |
 | `live_extract` | 2026-12-22T19:59:51Z | 5 | 9,050 | 389 | 0.043980 |
@@ -145,7 +148,8 @@ Per call, against the 1,200 input and 250 to 350 output tokens assumed in R-12:
   clean state. That was not done, by the user's decision of 2026-12-22. The figures are the sum of
   `usage.cost_usd` over the six files in `results/`, each written by one live run of the same command that
   `make live` uses, all on 2026-12-22. Two reasons: `make live` stops at the embedding exercise, which exits 1
-  at 7 of 10 pairs (SC-009); and a fresh run sends the over-limit request of the context-window exercise a
+  at 7 of 10 pairs (SC-009, at the time; decision D-012 later changed the model and it now exits 0); and a
+  fresh run sends the over-limit request of the context-window exercise a
   third time.
 - **What the total leaves out.**
   - The two over-limit requests (AV-03). They returned HTTP 400 with no `usage`. Whether they were billed is

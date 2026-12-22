@@ -1,27 +1,27 @@
 {
   "exercise": "embeddings",
-  "run_at": "2026-12-22T20:32:31Z",
+  "run_at": "2026-12-22T22:29:36Z",
   "model": null,
-  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_model": "BAAI/bge-base-en-v1.5",
   "variant": null,
   "metrics": {
-    "pairs_ranked_first": 7,
+    "pairs_ranked_first": 9,
     "pairs": 10,
     "candidates": 22,
     "related_rank": {
-      "q01": 5,
+      "q01": 1,
       "q02": 1,
       "q03": 1,
       "q04": 1,
       "q05": 1,
-      "q06": 13,
+      "q06": 19,
       "q07": 1,
       "q08": 1,
       "q09": 1,
-      "q10": 2
+      "q10": 1
     },
-    "model_load_seconds": 0.937,
-    "model_size_bytes": 67181082
+    "model_load_seconds": 1.257,
+    "model_size_bytes": 218540167
   },
   "usage": {
     "input_tokens": 0,

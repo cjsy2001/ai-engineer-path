@@ -705,7 +705,7 @@ def test_too_few_pairs_ranked_first_fails_the_run_and_still_writes(tmp_path):
     assert code == 1
     result = json.loads((tmp_path / "out" / "embeddings.json").read_text(encoding="utf-8"))
     assert result["model"] is None
-    assert result["embedding_model"] == "BAAI/bge-small-en-v1.5"
+    assert result["embedding_model"] == "BAAI/bge-base-en-v1.5"
     assert result["metrics"]["pairs_ranked_first"] == 1
     assert result["metrics"]["pairs"] == 2
     assert result["metrics"]["related_rank"] == {"a": 1, "b": 2}
@@ -716,7 +716,7 @@ def test_model_size_follows_links_into_the_shared_store_and_counts_each_file_onc
     blob = tmp_path / "blobs" / "weights"
     blob.parent.mkdir()
     blob.write_bytes(b"x" * 100)
-    model_dir = tmp_path / "models--Qdrant--bge-small-en-v1.5-onnx-Q"
+    model_dir = tmp_path / "models--Qdrant--bge-base-en-v1.5-onnx-Q"
     model_dir.mkdir()
     (model_dir / "model.onnx").symlink_to(blob)
     (model_dir / "again.onnx").symlink_to(blob)

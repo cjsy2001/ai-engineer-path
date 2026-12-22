@@ -2,9 +2,9 @@
 
 import pytest
 from fastapi.testclient import TestClient
-from foundations.app import create_app, get_model_client
 
 import foundations
+from foundations.app import create_app, get_model_client
 from foundations.llm.fake import FakeClient
 
 

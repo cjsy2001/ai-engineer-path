@@ -2,7 +2,7 @@
 
 A learning path to AI engineering: model foundations, a hand-written agent loop, RAG, agent systems with memory, MCP and skills, evals and delivery, and LLM security. Every task closes with running code and a short note.
 
-**Status:** specification. Every spec is chartered and none is specified yet. Start with [`specs/001-ai-engineer-path/`](specs/001-ai-engineer-path/).
+**Status:** spec 001 (Foundations) is implemented; see [Spec 001: run it](#spec-001-run-it) and [`specs/001-ai-engineer-path/`](specs/001-ai-engineer-path/). Specs 002 to 007 are chartered and not yet specified.
 
 ## The path
 
@@ -53,11 +53,10 @@ account without it the calls are rejected.
 **Live runs.**
 - `make live` makes billed calls. Its last step posts to the service, so run `make run` in another terminal
   first.
-- The embedding exercise runs a local model and needs no key. It downloads about 67 MB on its first run.
+- The embedding exercise runs a local model and needs no key. It downloads about 219 MB on its first run.
+- The context-window exercise sends one request that is over the model's input limit on purpose. The request
+  is rejected; whether a rejected request of that size is billed has not been verified.
 - Each exercise writes a file under `results/`, and `notes/` holds one note per exercise.
-- The embedding exercise exits 1 when fewer than 8 of 10 pairs rank first. It currently ranks 7
-  (`notes/embeddings.md`), so `make live` stops at that step; the exercises after it can be run one by one
-  with the commands in the `Makefile`.
 
 **Security.** The service binds `127.0.0.1` only and has no authentication. Do not expose it on a network.
 
