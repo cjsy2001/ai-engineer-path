@@ -1,0 +1,68 @@
+{
+  "pairs": [
+    {
+      "id": "q01",
+      "query": "The flaw lets an unauthenticated attacker run arbitrary code on the server.",
+      "related": "Anyone on the network can execute their own commands on the machine without logging in."
+    },
+    {
+      "id": "q02",
+      "query": "Upgrade to release 4.2.1 or later to fix the problem.",
+      "related": "Installing a newer build, at least 4.2.1, closes this hole."
+    },
+    {
+      "id": "q03",
+      "query": "All versions before 3.0 are affected.",
+      "related": "Every release older than the third major one carries the bug."
+    },
+    {
+      "id": "q04",
+      "query": "A crafted request can crash the service, causing a denial of service.",
+      "related": "Sending malformed input knocks the daemon offline so legitimate users cannot reach it."
+    },
+    {
+      "id": "q05",
+      "query": "User input is concatenated into a database query, allowing SQL injection.",
+      "related": "Text typed into a form ends up inside the statement sent to the data store, so an intruder can rewrite it."
+    },
+    {
+      "id": "q06",
+      "query": "The library does not verify TLS certificates.",
+      "related": "Encrypted connections accept any peer identity, which opens the door to interception in transit."
+    },
+    {
+      "id": "q07",
+      "query": "Passwords are written to the log file in plain text.",
+      "related": "Login secrets appear unmasked in diagnostic output saved on disk."
+    },
+    {
+      "id": "q08",
+      "query": "There is no workaround; the only remedy is to apply the patch.",
+      "related": "Short of updating, nothing you can configure will protect you."
+    },
+    {
+      "id": "q09",
+      "query": "A path traversal bug allows reading files outside the web root.",
+      "related": "Using dot-dot sequences in a URL, a visitor can fetch documents the site was never meant to expose."
+    },
+    {
+      "id": "q10",
+      "query": "The maintainers rated this issue as low severity.",
+      "related": "The project considers the risk minor and not urgent."
+    }
+  ],
+  "distractors": [
+    "The server room must be locked to everyone who is not logged in the visitor book.",
+    "Upgrade to the premium plan to get release notes by email.",
+    "All versions of the manual before 3.0 were printed on recycled paper.",
+    "The support desk will handle your request during business hours.",
+    "The database team meets every Tuesday to discuss query performance.",
+    "The certificate of completion is issued after the TLS training course.",
+    "Log files are rotated every night and compressed to save disk space.",
+    "Apply the patch of fresh turf before the first frost.",
+    "The hiking path to the root of the valley is closed to traversal in winter.",
+    "Battery severity warnings appear when the charge is low.",
+    "The changelog lists new translations and a darker colour theme.",
+    "Version numbers follow the semantic versioning convention."
+  ]
+}

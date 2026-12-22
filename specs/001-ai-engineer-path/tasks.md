@@ -130,11 +130,11 @@ Notes for every task:
 
 ## Phase 6: US4 Embeddings
 
-- [ ] T027 [US4] Implement the embedding exercise in exercises/embeddings.py with data/sentences.json (FR-012) {sonnet/medium}
+- [!] T027 [US4] Implement the embedding exercise in exercises/embeddings.py with data/sentences.json (FR-012) {sonnet/medium}
   - objective: show that a local embedding model ranks related sentences first
   - plan: write data/sentences.json (10 queries, one known related sentence each, plus distractors); add a test in tests/test_exercises.py for the ranking and the pairs-ranked-first count using fixed vectors; implement cosine similarity and the ranking in plain Python with the embedder passed in as a parameter; import fastembed only inside the function that builds the `BAAI/bge-small-en-v1.5` embedder, so the module imports without the `exercises` group; print each ranking and the count; write results/embeddings.json with `usage.cost_usd` of 0; no hosted API and no credential
   - tests: `uv sync --locked && uv run pytest tests/test_exercises.py && uv run --group exercises python -m exercises.embeddings` (reports at least 8 of 10)
-- [ ] T028 [US4] Write the note in notes/embeddings.md (FR-015) {sonnet/medium}
+- [X] T028 [US4] Write the note in notes/embeddings.md (FR-015) {sonnet/medium}
   - objective: close the embedding exercise with the observed ranking result
   - plan: record the pairs-ranked-first count, the pairs that missed and why, model download size and time as observed, and what changed after each problem, under the four headings
   - tests: `grep -c -E "^## (Result|What went wrong|How it was found|What the fix changed)$" notes/embeddings.md` (prints 4)

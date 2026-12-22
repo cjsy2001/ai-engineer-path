@@ -8,7 +8,7 @@ import anthropic
 import httpx2
 import pytest
 
-from exercises import _common, context_window, live_extract, tokens
+from exercises import _common, context_window, embeddings, live_extract, tokens
 
 MODEL = "claude-opus-5-6"
 USAGE_KEYS = [
@@ -620,3 +620,94 @@ def test_a_target_that_is_not_above_the_window_sends_nothing(tmp_path, monkeypat
 def test_no_key_stops_before_any_request(tmp_path, capsys):
     assert context_window.main(results_dir=tmp_path) == 1
     assert "ANTHROPIC_API_KEY" in capsys.readouterr().out
+
+
+# Embedding exercise: fixed vectors and a fake embedder, so no model is needed
+
+
+@pytest.mark.parametrize(
+    ("left", "right", "similarity"),
+    [
+        ([1.0, 2.0], [2.0, 4.0], 1.0),
+        ([1.0, 0.0], [0.0, 3.0], 0.0),
+        ([1.0, 2.0], [-1.0, -2.0], -1.0),
+        ([0.0, 0.0], [1.0, 2.0], 0.0),
+        ([0.0, 0.0], [0.0, 0.0], 0.0),
+    ],
+)
+def test_cosine_similarity(left, right, similarity):
+    assert embeddings.cosine_similarity(left, right) == pytest.approx(similarity)
+
+
+def test_candidates_are_ranked_by_similarity_highest_first():
+    candidates = [[0.0, 1.0], [1.0, 0.0], [1.0, 1.0], [-1.0, 0.0]]
+
+    ranked = embeddings.rank([1.0, 0.0], candidates)
+
+    assert [index for index, _ in ranked] == [1, 2, 0, 3]
+    assert [score for _, score in ranked] == pytest.approx([1.0, 0.5**0.5, 0.0, -1.0])
+
+
+SENTENCES = {
+    "pairs": [
+        {"id": "a", "query": "query a", "related": "related a"},
+        {"id": "b", "query": "query b", "related": "related b"},
+    ],
+    "distractors": ["distractor"],
+}
+# "related a" is nearest to "query a"; the distractor is nearer to "query b" than "related b".
+VECTORS = {
+    "query a": [1.0, 0.0, 0.0],
+    "related a": [0.9, 0.1, 0.0],
+    "query b": [0.0, 1.0, 0.0],
+    "related b": [0.0, 0.5, 0.5],
+    "distractor": [0.0, 0.9, 0.1],
+}
+
+
+def fake_embed(texts):
+    return [VECTORS[text] for text in texts]
+
+
+def test_pairs_ranked_first_are_counted():
+    rankings = embeddings.rank_pairs(SENTENCES, fake_embed)
+
+    assert [(r.id, r.related_rank) for r in rankings] == [("a", 1), ("b", 2)]
+    assert [sentence for sentence, _ in rankings[1].ranked[:2]] == ["distractor", "related b"]
+    assert embeddings.count_ranked_first(rankings) == 1
+
+
+def test_a_tie_is_not_ranked_first():
+    rankings = embeddings.rank_pairs(SENTENCES, lambda texts: [[0.0, 0.0] for _ in texts])
+
+    assert embeddings.count_ranked_first(rankings) == 0
+
+
+def test_too_few_pairs_ranked_first_fails_the_run_and_still_writes(tmp_path):
+    data = tmp_path / "sentences.json"
+    data.write_text(json.dumps(SENTENCES), encoding="utf-8")
+
+    code = embeddings.main(embed=fake_embed, data=data, results_dir=tmp_path / "out")
+
+    assert code == 1
+    result = json.loads((tmp_path / "out" / "embeddings.json").read_text(encoding="utf-8"))
+    assert result["model"] is None
+    assert result["embedding_model"] == "BAAI/bge-small-en-v1.5"
+    assert result["metrics"]["pairs_ranked_first"] == 1
+    assert result["metrics"]["pairs"] == 2
+    assert result["metrics"]["related_rank"] == {"a": 1, "b": 2}
+    assert result["usage"]["cost_usd"] == 0
+
+
+def test_model_size_follows_links_into_the_shared_store_and_counts_each_file_once(tmp_path):
+    blob = tmp_path / "blobs" / "weights"
+    blob.parent.mkdir()
+    blob.write_bytes(b"x" * 100)
+    model_dir = tmp_path / "models--Qdrant--bge-small-en-v1.5-onnx-Q"
+    model_dir.mkdir()
+    (model_dir / "model.onnx").symlink_to(blob)
+    (model_dir / "again.onnx").symlink_to(blob)
+    (model_dir / "config.json").write_bytes(b"y" * 7)
+
+    assert embeddings.model_size_bytes(tmp_path) == 107
+    assert embeddings.model_size_bytes(tmp_path / "blobs") is None
