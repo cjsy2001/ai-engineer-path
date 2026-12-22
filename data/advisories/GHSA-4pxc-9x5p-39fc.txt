@@ -1,0 +1,20 @@
+CircleCI MCP Server: Path Traversal / Arbitrary File Write
+
+Severity: high
+Package: @circleci/mcp-server-circleci (npm)
+Affected versions: < 0.19.1
+First patched version: 0.19.1
+CVE ids: CVE-2026-95857
+
+### Impact
+The get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath.
+
+Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components.
+
+Any user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user — potentially overwriting configuration files, injecting scripts, or writing to other sensitive locations.
+
+### Patches
+The fix landed in [PR #183](https://github.com/CircleCI-Public/mcp-server-circleci/pull/183), which validates caller-supplied filesystem paths. Users should upgrade to 0.19.1 or later.
+
+### Workarounds
+There is no workaround other than upgrading. Users who cannot upgrade immediately should avoid using the get_build_failure_logs and download_usage_api_data tools, or restrict the MCP server process's filesystem permissions.

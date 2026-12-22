@@ -1,0 +1,13 @@
+Jenkins Active Directory Plugin has an LDAP injection vulnerability
+
+Severity: low
+Package: org.jenkins-ci.plugins:active-directory (Maven)
+Affected versions: < 2.41.2
+First patched version: 2.41.2
+CVE ids: CVE-2026-57288
+
+In Jenkins Active Directory Plugin 2.41.1 and earlier, the Windows native (ADSI) authentication path does not escape the user name before building the LDAP search filter.
+
+This allows unauthenticated attackers to inject LDAP wildcard characters into the user name, enabling them to enumerate directory user and group names, and to authenticate as a matching user when they know that user’s password but not their exact user name.
+
+Active Directory Plugin 2.41.2 escapes the user name in the Windows native (ADSI) authentication path before building the LDAP search filter.

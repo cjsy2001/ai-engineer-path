@@ -1,0 +1,27 @@
+ultrajson leaks objects returned by a recursive `default` handler
+
+Severity: low
+Package: ultrajson (PyPI)
+Affected versions: >= 4.2.0, < 6.0.0
+First patched version: 6.0.0
+CVE ids: CVE-2026-145573
+
+### Summary
+
+ultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson's recursion limit kicks in.
+
+### Details
+
+ultrajson's serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable ones. This function may return a non-serialisable type which will be fed back into `default()` until either a serialisable object is returned or a maximum depth of 3 is reached, at which point a TypeError is raised. When this TypeError is raised, the latest output of the `default()` function is not deleted due to a missing cleanup step.
+
+### Exploitability
+
+To be exploitable, a default handler must be used and the attacker must have some way to make that default function keep returning non-serialisable objects.
+
+### Remediation
+
+12492c2deb0e60ac66da40dc15f06ba967ed3e0a (v6.0.0) adds the missing dec-ref.
+
+### Workarounds
+
+If upgrading is not an option, the vulnerability can be avoided by ensuring that the `default()` function can only return serialisable types.

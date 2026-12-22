@@ -1,0 +1,20 @@
+Dragonfly: Content-Disposition CRLF Header Injection
+
+Severity: moderate
+Package: dragonfly (RubyGems)
+Affected versions: < 1.4.2
+First patched version: 1.4.2
+CVE ids: CVE-2026-97379
+
+### Impact
+Malicious users could potentially upload files with filenames containing `\r\n` characters. If Dragonfly happens to be running in a server that is not checking/sanitizing headers for CRLF characters then it could be used to inject new headers, given that responses from Dragonfly include the header `Content-Disposition: filename="FILENAME"`.
+Modern Ruby web servers do tend to sanitize or check for these characters but depending on the library used it's not a given.
+
+### Patches
+Patch release with fix is v1.4.2
+
+### Workarounds
+Users can ensure it doesn't happen if they haven't upgraded by using a web server that disallows headers containing \r and \n characters.
+
+### References
+[RFC7230](https://datatracker.ietf.org/doc/html/rfc7230) lays out the guidelines for HTTP headers and how they should not contain CRLF characters.
