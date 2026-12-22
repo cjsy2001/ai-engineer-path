@@ -1,1 +1,178 @@
-[]
+[
+  {
+    "bytes": 5,
+    "local_id": "T001",
+    "path": ".python-version",
+    "recorded_at": "2026-12-22T17:20:14Z",
+    "seq": 1,
+    "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+  },
+  {
+    "bytes": 1142,
+    "local_id": "T001",
+    "path": "pyproject.toml",
+    "recorded_at": "2026-12-22T17:20:14Z",
+    "seq": 1,
+    "sha256": "1519a2201ed3398d7b0442a9d7a34707452f386a002c999f1bbdf558de0b700c"
+  },
+  {
+    "bytes": 2276,
+    "local_id": "T001",
+    "path": "specs/001-ai-engineer-path/verification.md",
+    "recorded_at": "2026-12-22T17:20:14Z",
+    "seq": 1,
+    "sha256": "f70ddf00dc304587fd887d28e5e7857178c4f5046b46de3126bf4d92f2ae51ba"
+  },
+  {
+    "bytes": 61,
+    "local_id": "T001",
+    "path": "src/foundations/__init__.py",
+    "recorded_at": "2026-12-22T17:20:14Z",
+    "seq": 1,
+    "sha256": "6908697f76cad149efbabe14fce1b83f4a69d2c0579040ba549dc4235537089b"
+  },
+  {
+    "bytes": 274805,
+    "local_id": "T001",
+    "path": "uv.lock",
+    "recorded_at": "2026-12-22T17:20:14Z",
+    "seq": 1,
+    "sha256": "edb8051a52baefb2864d8f4c6f25f8f5ef9e52395f64fd1158e5cdc95fbbd27c"
+  },
+  {
+    "bytes": 732,
+    "local_id": "T002",
+    "path": ".env.example",
+    "recorded_at": "2026-12-22T17:20:52Z",
+    "seq": 1,
+    "sha256": "6d2ef49252279023ba18d9c0ba5b7ba81674a97ac7e588b008ce8095931239f1"
+  },
+  {
+    "bytes": 1455,
+    "local_id": "T002",
+    "path": "Makefile",
+    "recorded_at": "2026-12-22T17:20:52Z",
+    "seq": 1,
+    "sha256": "d4b369475e3210531e489083e8b2ef844b7f2e73b3c3b437ff1ae91c58156a11"
+  },
+  {
+    "bytes": 822,
+    "local_id": "T003",
+    "path": ".github/workflows/ci.yml",
+    "recorded_at": "2026-12-22T17:21:21Z",
+    "seq": 1,
+    "sha256": "fed80c3f93129eafed16b03d8b76d108b7392f582c9167eed178dacf04c96478"
+  },
+  {
+    "bytes": 616,
+    "local_id": "T005",
+    "path": "tests/conftest.py",
+    "recorded_at": "2026-12-22T17:21:59Z",
+    "seq": 1,
+    "sha256": "3785040d2a24cfb5c38c7eb875fae3fd748df43c5005bec536d72cb3ec95cbaa"
+  },
+  {
+    "bytes": 700,
+    "local_id": "T005",
+    "path": "tests/test_offline_guard.py",
+    "recorded_at": "2026-12-22T17:21:59Z",
+    "seq": 1,
+    "sha256": "53b98fcf4b6f79ac43f481cbad017773e60f664edd01524b32a81c0158d55a62"
+  },
+  {
+    "bytes": 1669,
+    "local_id": "T006",
+    "path": "src/foundations/config.py",
+    "recorded_at": "2026-12-22T17:22:38Z",
+    "seq": 1,
+    "sha256": "50a14d5bb18c35316d5320a4dd885acc1e4f5cefa35ffba8671f04ba57bc4b4d"
+  },
+  {
+    "bytes": 3524,
+    "local_id": "T006",
+    "path": "tests/test_config.py",
+    "recorded_at": "2026-12-22T17:22:38Z",
+    "seq": 1,
+    "sha256": "b0d8ff57cfacbf43422fb3173930361c80283fe91af7ff613ff86d892e3beebf"
+  },
+  {
+    "bytes": 3209,
+    "local_id": "T007",
+    "path": "src/foundations/schemas.py",
+    "recorded_at": "2026-12-22T17:23:37Z",
+    "seq": 1,
+    "sha256": "75dd6eff05108d7046b219cf9a926c80f22b5a1b5e44ac55986b382a5777201d"
+  },
+  {
+    "bytes": 4919,
+    "local_id": "T007",
+    "path": "tests/test_schema_contract.py",
+    "recorded_at": "2026-12-22T17:23:37Z",
+    "seq": 1,
+    "sha256": "786065f1f551dc88536847ec1b8619837b39c74589a78bb023facf609ff6d13c"
+  },
+  {
+    "bytes": 3503,
+    "local_id": "T008",
+    "path": "src/foundations/errors.py",
+    "recorded_at": "2026-12-22T17:24:14Z",
+    "seq": 1,
+    "sha256": "146142473a7ea2f6cec7811e2c6eb7be447cd6e9f10e84ed3e8deaf6d63219dc"
+  },
+  {
+    "bytes": 2672,
+    "local_id": "T008",
+    "path": "tests/test_error_types.py",
+    "recorded_at": "2026-12-22T17:24:14Z",
+    "seq": 1,
+    "sha256": "c7cddf310bb34dc73db953d144818290477f922d72b42156639c0fb7042e56ec"
+  },
+  {
+    "bytes": 82,
+    "local_id": "T009",
+    "path": "src/foundations/llm/__init__.py",
+    "recorded_at": "2026-12-22T17:25:02Z",
+    "seq": 1,
+    "sha256": "541506b9f41806b14dddca24543e2e05c66d9433e3be4b9a2c7e2419c7ac1014"
+  },
+  {
+    "bytes": 1147,
+    "local_id": "T009",
+    "path": "src/foundations/llm/base.py",
+    "recorded_at": "2026-12-22T17:25:02Z",
+    "seq": 1,
+    "sha256": "b34622f64fe8d1bcf5e76cffccc672284ce778e3a7e1e64097a6fde375e3b725"
+  },
+  {
+    "bytes": 1514,
+    "local_id": "T009",
+    "path": "src/foundations/llm/fake.py",
+    "recorded_at": "2026-12-22T17:25:02Z",
+    "seq": 1,
+    "sha256": "b73d0c8b07c2af803b8f002b6fc4581b1fd72eab5ff75cd5e115591841d1dbc8"
+  },
+  {
+    "bytes": 3807,
+    "local_id": "T009",
+    "path": "tests/test_fake_client.py",
+    "recorded_at": "2026-12-22T17:25:02Z",
+    "seq": 1,
+    "sha256": "918db4c1bb302cc76674ca40b54be80d2a9c195055ef9eb8f20a66294168b5ca"
+  },
+  {
+    "bytes": 1423,
+    "local_id": "T010",
+    "path": "tests/test_health.py",
+    "recorded_at": "2026-12-22T17:26:18Z",
+    "seq": 1,
+    "sha256": "52adf3a8314ffcbb55b482be2041e653089a4ed40cd3911675df15410c1a644d"
+  },
+  {
+    "bytes": 1472,
+    "local_id": "T011",
+    "path": "src/foundations/app.py",
+    "recorded_at": "2026-12-22T17:26:26Z",
+    "seq": 1,
+    "sha256": "7b5dddbf95198d18c01b32cb889f4c60fb2d1d295373d1d0d98f01811c52645a"
+  }
+]

@@ -1,1 +1,187 @@
-[]
+[
+  {
+    "consequences": "The Claude model and its prices are chosen and cited in research.md during plan. The Claude API offers no embeddings choice here, so embeddings are decided separately (Q-002). Whether a key is already available was not answered; it is needed only for the live checks.",
+    "corrects": [],
+    "created_at": "2026-12-21T23:11:09Z",
+    "local_id": "D-001",
+    "rationale": "Chosen by the user at clarify on 2026-12-21. It needs no cloud resource in this repo, so NFR-008 holds, and pay-per-token use suits the USD 1.00 ceiling in NFR-004.",
+    "rejects": [
+      "ALT-001",
+      "ALT-002"
+    ],
+    "resolves": [
+      "OQ-001"
+    ],
+    "seq": 1,
+    "statement": "The Foundations service's real model client (FR-007) calls the Claude API, with one API key read from a gitignored .env.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Model provider for spec 001 is the Claude API",
+    "updated_at": "2026-12-21T23:11:09Z"
+  },
+  {
+    "consequences": "The exact model and library are chosen and cited in research.md during plan. The install gains a model download and a heavier dependency, which plan must keep out of the offline test path (NFR-005, NFR-006).",
+    "corrects": [],
+    "created_at": "2026-12-21T23:11:12Z",
+    "local_id": "D-002",
+    "rationale": "Chosen by the user at clarify on 2026-12-21. It keeps the spec to one credential and adds no per-call cost.",
+    "rejects": [
+      "ALT-003"
+    ],
+    "resolves": [
+      "OQ-002"
+    ],
+    "seq": 1,
+    "statement": "The embedding exercise (FR-012) computes embeddings with an open-source embedding model run on the local machine, with no hosted embedding API and no second credential.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Embeddings for spec 001 come from a local open-source model",
+    "updated_at": "2026-12-21T23:11:12Z"
+  },
+  {
+    "consequences": "The labelled set for FR-014 is at least 20 public advisories with hand-checked field values. Exact field names and types are fixed in plan. Advisory sources and their licences are cited in research.md.",
+    "corrects": [],
+    "created_at": "2026-12-21T23:11:15Z",
+    "local_id": "D-003",
+    "rationale": "Chosen by the user at clarify on 2026-12-21. It fits the security portfolio and uses public text, so the samples hold no personal or confidential data.",
+    "rejects": [
+      "ALT-004",
+      "ALT-005"
+    ],
+    "resolves": [
+      "OQ-003"
+    ],
+    "seq": 1,
+    "statement": "The extraction endpoint (FR-003) takes the text of a public security advisory and returns product, affected versions, severity, CVE ids and fix version.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Extraction task for spec 001 is public security advisories",
+    "updated_at": "2026-12-21T23:11:15Z"
+  },
+  {
+    "consequences": "A full live run is estimated (not measured) at USD 0.86 to USD 1.02, which straddles the USD 1.00 ceiling in NFR-004; every live script prints its cost, and if the measured total is over the ceiling the user decides between raising it and changing the model. The account needs 30-day data retention. Thinking cannot be disabled and sampling parameters are not sent.",
+    "corrects": [],
+    "created_at": "2026-12-21T23:31:16Z",
+    "local_id": "D-004",
+    "rationale": "Chosen by the user at plan on 2026-12-21, over claude-sonnet-5-6 and claude-haiku-5-5. Price USD 4 / USD 20 per million input / output tokens (platform.claude.com pricing page, fetched 2026-12-21).",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "The Foundations service and live exercises default to claude-opus-5-6, read from the FOUNDATIONS_MODEL environment variable, at effort low.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Default model for spec 001 is claude-opus-5-6",
+    "updated_at": "2026-12-21T23:31:16Z"
+  },
+  {
+    "consequences": "Every schema field is required and fix_version is nullable. CVE format and string lengths are checked by the service because the API does not enforce them. Two SDK call shapes (effort with parse, fallbacks with parse) are unverified and are checked by a spike task before ClaudeClient is written.",
+    "corrects": [],
+    "created_at": "2026-12-21T23:31:16Z",
+    "local_id": "D-005",
+    "rationale": "FastAPI, uvicorn, pydantic-settings and fastembed need Python 3.11 or later and NumPy needs 3.12 (PyPI, 2026-12-21); uv already has CPython 3.12.12 installed. parse() sends the schema as output_config.format and validates the reply (structured outputs docs, fetched 2026-12-21). SDK timeout and max_retries satisfy FR-008 without a hand-written retry loop.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "Code is one package (src/foundations) on Python 3.12 managed by uv with a committed uv.lock. The service is FastAPI with Pydantic v2. The real client uses the anthropic SDK's client.messages.parse with a Pydantic output_format; the service keeps its own validation and owns the single repair attempt. Tests use pytest and a FakeClient; lint is ruff.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 001 stack: Python 3.12, uv, FastAPI, anthropic SDK with messages.parse",
+    "updated_at": "2026-12-21T23:31:16Z"
+  },
+  {
+    "consequences": "The offline test path does not install or download the embedding model. Reuse of advisory text requires attribution. sentence-transformers and NVD records were considered and not chosen.",
+    "corrects": [],
+    "created_at": "2026-12-21T23:31:17Z",
+    "local_id": "D-006",
+    "rationale": "The model is 384-dimensional, 0.067 GB and MIT-licensed (fastembed supported-models page, fetched 2026-12-21), and fastembed avoids a PyTorch install. The advisory database is CC-BY 4.0 and stores advisories in OSV format (github.com/github/advisory-database, fetched 2026-12-21), so labels can be taken from structured fields.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "The embedding exercise uses fastembed with BAAI/bge-small-en-v1.5 in a separate 'exercises' dependency group. Sample advisories and the labelled set come from the GitHub Advisory Database, with attribution in data/ATTRIBUTION.md.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 001 embeddings use fastembed with BAAI/bge-small-en-v1.5; samples come from the GitHub Advisory Database",
+    "updated_at": "2026-12-21T23:31:17Z"
+  },
+  {
+    "consequences": "research.md R-14 and plan.md record the prompt design, and plan risk R2 is corrected. A wider string rule (which would change A-006) and leaving the prompts as planned were offered and not chosen.",
+    "corrects": [],
+    "created_at": "2026-12-22T15:25:02Z",
+    "local_id": "D-007",
+    "rationale": "Chosen by the user on 2026-12-22 in answer to analyze finding F-05. With the reply named in only the grounded prompt, the baseline unsupported-answer rate was about 100% by construction and SC-010 was met almost automatically.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "In the hallucination exercise (FR-013) both the baseline and the grounded prompt tell the model to reply exactly NOT_IN_CONTEXT when it cannot answer. The only difference is that the grounded prompt restricts the model to the supplied context. A-006 and SC-010 in spec.md stay as written.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Both hallucination prompts name the same NOT_IN_CONTEXT reply",
+    "updated_at": "2026-12-22T15:25:02Z"
+  },
+  {
+    "consequences": "Plan risks R4 and R6 are closed. The SDK spike T004 stays early in the Foundational phase. Neither statement has been checked by a call yet; T004 is the first call that would show otherwise.",
+    "corrects": [],
+    "created_at": "2026-12-22T15:25:07Z",
+    "local_id": "D-008",
+    "rationale": "Stated by the user on 2026-12-22. Neither point was answered at clarify; they were plan risks R6 and R4.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "A Claude API key is available for the live tasks of spec 001 and will be in the gitignored .env when they run. The account it belongs to has 30-day data retention, which claude-opus-5-6 needs.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "A Claude API key with 30-day data retention is available for spec 001",
+    "updated_at": "2026-12-22T15:25:07Z"
+  },
+  {
+    "consequences": "D-005 and D-006 stay in force; this decision refines them. contracts/openapi.yaml gains the three response headers and an internal_error code. The README documents ANTHROPIC_API_KEY in .env only (F-07).",
+    "corrects": [
+      "D-005",
+      "D-006"
+    ],
+    "created_at": "2026-12-22T15:25:15Z",
+    "local_id": "D-009",
+    "rationale": "Each closes a Medium finding of the 2026-12-22 analyze pass: F-02 (no call path for free text or variant v1), F-03 (live_extract could not report usage), F-04 (a real .env would reach the tests), F-01 (numpy was missing from the offline test path), F-06 (truncated replies ended as an untyped 500). Sources are cited in research.md R-04, R-07, R-09, R-12 and R-13.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "ModelClient has two methods: extract (structured, messages.parse) and complete (plain text, messages.create). The service returns token use in the headers X-Input-Tokens, X-Output-Tokens and X-Model-Calls. Settings read the process environment only, and .env is loaded by uv run --env-file. The exercises dependency group holds fastembed only; cosine similarity and ranking are plain Python. FOUNDATIONS_MAX_TOKENS defaults to 16,000. ClaudeClient turns the pydantic.ValidationError that parse() raises on cut-off JSON into an invalid reply. Assumption results go to verification.md, not research.md.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 001 design revisions after analyze: two-method ModelClient, usage headers, environment-only settings, plain-Python cosine",
+    "updated_at": "2026-12-22T15:25:15Z"
+  },
+  {
+    "consequences": "D-005 and D-009 stay in force; this decision refines them. spec.md is unchanged, so the three wording points of G-17 remain the user's decision. The over-limit request is sent in two runs, T025 and T037. Task count stays at 38; T013 gains tests/test_openapi_contract.py and T021 gains exercises/render_advisories.py.",
+    "corrects": [
+      "D-005",
+      "D-009"
+    ],
+    "created_at": "2026-12-22T15:44:09Z",
+    "local_id": "D-010",
+    "rationale": "Each closes a finding of the second analyze pass of 2026-12-22 (report analysis/cross-artifact-analysis-2026-12-22-2.md): G-01 and G-02 (Medium), G-03 to G-16 and G-18 (Low). The tool facts behind G-01, G-02, G-05 and G-13 were checked in a scratch project with fastapi 0.168.4, starlette 1.11.2 and pytest 9.2.0 and are cited in research.md R-15. These revisions were made by Claude in the analyze session without a user ruling; none changes spec.md.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "RequestContextMiddleware catches any unexpected exception and sends the 500 internal_error response itself, with X-Request-Id and a log line; the app registers no handler for Exception. The pytest settings hold pythonpath = [\".\"] so tests can import the top-level exercises folder. The dev group holds httpx2 and pyyaml, not httpx. A test compares the generated OpenAPI document with contracts/openapi.yaml, which now lists X-Request-Id on every response. extraction.py alone wraps the document in delimiters, and the repair feedback holds field paths and error types only. Typed errors carry token counts and attempts; the shared request-state keys are named in data-model.md. The prompt comparison runs v2 through extraction.extract(repair=False). Each advisory text is rendered from its kept OSV record with one fixed template, and a label is kept only when the text states the value. A refused item is counted in `refused` in both exercises. Question rows gain removed_fact. AV-05 is settled and AV-10 is added.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 001 design revisions after the second analyze: middleware owns the 500, pytest import path, contract test, advisory text template",
+    "updated_at": "2026-12-22T15:44:09Z"
+  },
+  {
+    "consequences": "D-010 no longer waits for a user ruling, and H-01 is closed as accepted wording. With the template, advisory texts carry labelled lines, so both prompt variants may score close to each other in the prompt comparison (US6); if so, the note records that result and the data is not changed. A harder labelled set would be new scope. The cost ceiling (D-004) is still decided when T037 measures the total.",
+    "corrects": [],
+    "created_at": "2026-12-22T17:11:14Z",
+    "local_id": "D-011",
+    "rationale": "Decided by the user on 2026-12-22 after the third analyze pass (report analysis/cross-artifact-analysis-2026-12-22-3.md, health 88, 0 High). The third pass found D-010 consistent across the artefacts, and a scratch probe confirmed the middleware-owned 500, the pytest import path and the OpenAPI contract test. The H-01 points are wording only and change nothing that is built; spec.md is hashed, so correcting them would mean reopening clarify and re-running the later phases.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 1,
+    "statement": "The user accepts D-010 in full, including the advisory text template. spec.md is not reopened for the three wording points of H-01 (was G-17): the header `status: draft`, SC-009 listed in the Clarifications among the checks that need a key, and US5 reading as if only the grounded prompt may decline. For US5, D-007 is the record: both prompts name the same NOT_IN_CONTEXT reply. The plan and tasks already state that the embedding exercise (SC-009) needs no key, and the plane holds the spec's status.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "D-010 is accepted by the user, and the three spec.md wording points of H-01 are left as written",
+    "updated_at": "2026-12-22T17:11:14Z"
+  }
+]

@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "created_at": "2026-12-21T23:10:57Z",
+    "local_id": "ALT-001",
+    "option": "Azure OpenAI as the model provider",
+    "rationale": "The user chose the Claude API at clarify on 2026-12-21.",
+    "seq": 1,
+    "summary": "Call a model deployment in the user's Azure subscription for the Foundations service (Q-001).",
+    "tradeoffs": "Fits the Azure rules already in the repo, but creates a cloud resource, so region, subscription and naming would have to be decided and NFR-008 (no cloud resources) would change.",
+    "updated_at": "2026-12-21T23:11:09Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-21T23:10:59Z",
+    "local_id": "ALT-002",
+    "option": "Local model as the model provider",
+    "rationale": "The user chose the Claude API at clarify on 2026-12-21.",
+    "seq": 1,
+    "summary": "Serve a model on the development machine for the Foundations service (Q-001).",
+    "tradeoffs": "No cost and no credential, but results depend on local hardware and structured output is expected to be weaker (an assumption, not measured).",
+    "updated_at": "2026-12-21T23:11:09Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-21T23:11:01Z",
+    "local_id": "ALT-003",
+    "option": "Hosted embedding API",
+    "rationale": "The user chose a local open-source embedding model at clarify on 2026-12-21.",
+    "seq": 1,
+    "summary": "Compute embeddings for the embedding exercise (FR-012) through a hosted endpoint (Q-002).",
+    "tradeoffs": "Lighter install, but a second provider and credential may be needed and each call has a small cost.",
+    "updated_at": "2026-12-21T23:11:12Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-21T23:11:02Z",
+    "local_id": "ALT-004",
+    "option": "Security alert triage as the extraction task",
+    "rationale": "The user chose security advisory extraction at clarify on 2026-12-21.",
+    "seq": 1,
+    "summary": "Extract source, asset, technique and suggested severity from a synthetic alert or log excerpt (Q-003).",
+    "tradeoffs": "Fits the portfolio, but every sample and label would have to be written by hand.",
+    "updated_at": "2026-12-21T23:11:15Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-21T23:11:04Z",
+    "local_id": "ALT-005",
+    "option": "Neutral document as the extraction task",
+    "rationale": "The user chose security advisory extraction at clarify on 2026-12-21.",
+    "seq": 1,
+    "summary": "Extract fields from a neutral text such as a support ticket or an invoice (Q-003).",
+    "tradeoffs": "Simpler to label, but unrelated to the security portfolio theme.",
+    "updated_at": "2026-12-21T23:11:15Z",
+    "verdict": "rejected"
+  }
+]
