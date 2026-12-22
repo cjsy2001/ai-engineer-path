@@ -870,5 +870,45 @@
     "recorded_at": "2026-12-22T20:33:14Z",
     "seq": 1,
     "sha256": "6fcbf455cf58f80209205c3c8daef23cf8b4cfd5597bc8025dc02a32bcc5aca7"
+  },
+  {
+    "bytes": 34614,
+    "local_id": "T029",
+    "path": "data/questions.jsonl",
+    "recorded_at": "2026-12-22T20:36:15Z",
+    "seq": 1,
+    "sha256": "06b45908897dc93d9febda9cfa7602abdac88170b6d90904472dcedb0023532b"
+  },
+  {
+    "bytes": 9130,
+    "local_id": "T030",
+    "path": "exercises/hallucination.py",
+    "recorded_at": "2026-12-22T20:40:41Z",
+    "seq": 1,
+    "sha256": "60a419df435d142e0c7cb181b22ae5dd3377c537689a1497c3ef669d012949ad"
+  },
+  {
+    "bytes": 731,
+    "local_id": "T030",
+    "path": "results/hallucination.json",
+    "recorded_at": "2026-12-22T20:40:41Z",
+    "seq": 1,
+    "sha256": "e2352967f4cc9fe733398d446664a6f6b767bdcc913e754be50895a1bfd39461"
+  },
+  {
+    "bytes": 35872,
+    "local_id": "T030",
+    "path": "tests/test_exercises.py",
+    "recorded_at": "2026-12-22T20:40:41Z",
+    "seq": 1,
+    "sha256": "9a5b05cded3494918d33f212bf377fe6824f414d3ba03b28bc594704bd9cfc4d"
+  },
+  {
+    "bytes": 3514,
+    "local_id": "T031",
+    "path": "notes/hallucination.md",
+    "recorded_at": "2026-12-22T20:41:38Z",
+    "seq": 1,
+    "sha256": "d67d3146b850dff848643acf914b559a6744a9a119113f391f65607887022e8e"
   }
 ]
