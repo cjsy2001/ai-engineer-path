@@ -98,5 +98,15 @@
     "started_at": "2026-12-22T22:32:01Z",
     "status": "completed",
     "summary": "Spec 001 reopened at specify for an amendment after implementation: SC-010 reworded (D-013), research R-09 and R-14, plan risk R2 and two task lines brought in line with D-012 and D-013; phases specify to tasks advanced; analyze gate set for a fresh session."
+  },
+  {
+    "completed_at": "2026-12-22T22:39:30Z",
+    "kind": "analyze",
+    "run_key": "analyze-001-20261222-4",
+    "seq": 1,
+    "session_id": "bde86d94-1fcf-43e2-ac88-04e702d5262f",
+    "started_at": "2026-12-22T22:37:42Z",
+    "status": "completed",
+    "summary": "Fourth analyze of spec 001 passed: score 88, 0 High, 2 Medium (I-01, I-02: hallucination.py message, its test and notes/hallucination.md still state the old SC-010), 4 Low. Phase is done."
   }
 ]
