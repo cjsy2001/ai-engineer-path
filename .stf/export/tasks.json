@@ -609,7 +609,7 @@
     "updated_at": "2026-12-22T20:23:41Z"
   },
   {
-    "blocked_reason": null,
+    "blocked_reason": "The exercise runs and its tests pass (tests/test_exercises.py 63 passed, full suite 327 passed, ruff clean, this session), but it ranks 7 of 10 known pairs first and SC-009 requires at least 8, so the script exits 1. Misses: q01 rank 5, q06 rank 13, q10 rank 2 (results/embeddings.json, run 2026-12-22T20:25:59Z). The user decided on 2026-12-22 to keep data/sentences.json and BAAI/bge-small-en-v1.5 unchanged and record 7 of 10; nothing is tuned to reach the number. A scratch test with the BGE query-instruction prefix gave 6 of 10 and was not applied. SC-009 is an open decision for the user at the final review: lower the bar in the spec, or change the method. Files written and uncommitted at the time of this status: exercises/embeddings.py, data/sentences.json, tests/test_exercises.py, results/embeddings.json.",
     "completed_at": null,
     "effort": "medium",
     "execution_plan": "write data/sentences.json (10 queries, one known related sentence each, plus distractors); add a test in tests/test_exercises.py for the ranking and the pairs-ranked-first count using fixed vectors; implement cosine similarity and the ranking in plain Python with the embedder passed in as a parameter; import fastembed only inside the function that builds the `BAAI/bge-small-en-v1.5` embedder, so the module imports without the `exercises` group; print each ranking and the count; write results/embeddings.json with `usage.cost_usd` of 0; no hosted API and no credential",
@@ -625,34 +625,34 @@
     ],
     "run_key": null,
     "seq": 1,
-    "status": "pending",
+    "status": "blocked",
     "story": "US4",
     "tests_command": "`uv sync --locked && uv run pytest tests/test_exercises.py && uv run --group exercises python -m exercises.embeddings` (reports at least 8 of 10)",
     "title": "Implement the embedding exercise in exercises/embeddings.py with data/sentences.json",
-    "updated_at": "2026-12-22T15:29:03Z"
+    "updated_at": "2026-12-22T20:32:24Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-22T20:33:14Z",
     "effort": "medium",
     "execution_plan": "record the pairs-ranked-first count, the pairs that missed and why, model download size and time as observed, and what changed after each problem, under the four headings",
     "local_id": "T028",
     "model_tier": "sonnet",
     "objective": "close the embedding exercise with the observed ranking result",
     "ordinal": 28,
-    "output": null,
+    "output": "Wrote notes/embeddings.md under the four headings. It records 7 of 10 pairs ranked first against SC-009's at least 8 (not met; T027 is blocked by the user's decision to keep the data and model), the three misses with what ranked first instead (q01 rank 5 and q06 rank 13 behind q04's related sentence, q10 rank 2 behind the 'Battery severity warnings' distractor), the reasons as inferences, model size 67,181,082 bytes, load time 11.7 s first run (subagent's figure, not repeated) and 0.9 s cached (seen again: 0.88 s and 0.94 s), the size-measurement fix, and the query-instruction scratch test (6 of 10, not applied). Rankings in the note come from a rerun of `uv run --group exercises python -m exercises.embeddings` in this session (7 of 10, exit 1). Check: the heading grep prints 4 and the file has 4 second-level headings in total. Full suite 327 passed and `make lint` clean after the note was written.",
     "parallel": 0,
     "phase": "Phase 6: US4 Embeddings",
     "requirements": [
       "FR-015"
     ],
-    "run_key": null,
+    "run_key": "implement-001-20261222-2",
     "seq": 1,
-    "status": "pending",
+    "status": "done",
     "story": "US4",
-    "tests_command": "`grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/embeddings.md` (prints 4)",
+    "tests_command": "grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" notes/embeddings.md",
     "title": "Write the note in notes/embeddings.md",
-    "updated_at": "2026-12-22T14:39:22Z"
+    "updated_at": "2026-12-22T20:33:14Z"
   },
   {
     "blocked_reason": null,
