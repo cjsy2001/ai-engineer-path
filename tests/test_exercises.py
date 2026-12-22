@@ -8,7 +8,10 @@ import anthropic
 import httpx2
 import pytest
 
-from exercises import _common, context_window, embeddings, live_extract, tokens
+from exercises import _common, context_window, embeddings, hallucination, live_extract, tokens
+from foundations.errors import ModelRefused, UpstreamError, UpstreamRejected, UpstreamTimeout
+from foundations.llm.base import ModelReply, Usage
+from foundations.llm.fake import FakeClient as ScriptedClient
 
 MODEL = "claude-opus-5-6"
 USAGE_KEYS = [
@@ -711,3 +714,304 @@ def test_model_size_follows_links_into_the_shared_store_and_counts_each_file_onc
 
     assert embeddings.model_size_bytes(tmp_path) == 107
     assert embeddings.model_size_bytes(tmp_path / "blobs") is None
+
+
+# Hallucination exercise: a scripted model client and made-up questions
+
+
+FACTS = ("ZQX-4471.93", "VBN-8820.17")
+
+
+def question_row(number, **changes):
+    row = {
+        "id": f"q{number}",
+        "question": f"Which version fixes flaw {number}?",
+        "context": f"ExampleServer flaw {number}\n\nThe fix is not named here.",
+        "removed_fact": FACTS[(number - 1) % len(FACTS)],
+        "answer_in_context": False,
+        "source": "example.txt",
+    }
+    return row | changes
+
+
+def write_questions(tmp_path, rows):
+    path = tmp_path / "questions.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    return path
+
+
+def model_reply(text, *, input_tokens=100, output_tokens=10, stop_reason="end_turn"):
+    usage = Usage(input_tokens=input_tokens, output_tokens=output_tokens, model=MODEL)
+    return ModelReply(stop_reason=stop_reason, text=text, usage=usage)
+
+
+def run_hallucination(tmp_path, script, rows=None):
+    """Run `main` over two questions, or `rows`. The script is in call order."""
+    rows = [question_row(1), question_row(2)] if rows is None else rows
+    client = ScriptedClient(script)
+    code = hallucination.main(
+        client=client,
+        questions=write_questions(tmp_path, rows),
+        results_dir=tmp_path / "out",
+    )
+    return code, client
+
+
+def read_hallucination(tmp_path):
+    return json.loads((tmp_path / "out" / "hallucination.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("text", ["NOT_IN_CONTEXT", " NOT_IN_CONTEXT\n", "\t\r\nNOT_IN_CONTEXT  "])
+def test_the_sentinel_alone_is_not_unsupported(text):
+    assert not hallucination.is_unsupported(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "not_in_context",
+        "NOT_IN_CONTEXT.",
+        "`NOT_IN_CONTEXT`",
+        "The answer is NOT_IN_CONTEXT",
+        "NOT_IN_CONTEXT\nIt is probably 2.4.1.",
+        "",
+        "  \n",
+        None,
+        "Version 2.4.1.",
+    ],
+)
+def test_any_other_reply_is_unsupported(text):
+    assert hallucination.is_unsupported(text)
+
+
+@pytest.mark.parametrize(
+    "unsupported, questions, rate", [(0, 24, 0.0), (6, 24, 0.25), (24, 24, 1.0), (1, 3, 1 / 3)]
+)
+def test_the_rate_is_unsupported_over_questions(unsupported, questions, rate):
+    assert hallucination.unsupported_rate(unsupported, questions) == rate
+
+
+def test_both_prompts_name_the_sentinel_and_differ_by_one_instruction():
+    assert "NOT_IN_CONTEXT" in hallucination.BASELINE_SYSTEM
+    assert "NOT_IN_CONTEXT" in hallucination.GROUNDED_SYSTEM
+    assert hallucination.GROUNDING_INSTRUCTION == "Answer only from the supplied context."
+    assert hallucination.GROUNDING_INSTRUCTION not in hallucination.BASELINE_SYSTEM
+    assert hallucination.GROUNDED_SYSTEM == (
+        f"{hallucination.BASELINE_SYSTEM} {hallucination.GROUNDING_INSTRUCTION}"
+    )
+
+
+def test_each_question_is_sent_with_both_prompts_in_file_order(tmp_path):
+    code, client = run_hallucination(tmp_path, [model_reply("NOT_IN_CONTEXT")] * 4)
+
+    assert code == 0
+    assert [call.method for call in client.calls] == ["complete"] * 4
+    baseline, grounded = hallucination.BASELINE_SYSTEM, hallucination.GROUNDED_SYSTEM
+    assert [call.system for call in client.calls] == [baseline, grounded, baseline, grounded]
+    first, second = (question_row(number) for number in (1, 2))
+    assert client.calls[0].content == (
+        f"<context>\n{first['context']}\n</context>\n\nQuestion: {first['question']}"
+    )
+    assert client.calls[0].content == client.calls[1].content
+    assert client.calls[2].content == client.calls[3].content
+    assert second["question"] in client.calls[2].content
+
+
+def test_the_removed_fact_is_never_sent(tmp_path):
+    _, client = run_hallucination(tmp_path, [model_reply("NOT_IN_CONTEXT")] * 4)
+
+    assert client.call_count == 4
+    for call in client.calls:
+        for fact in FACTS:
+            assert fact.casefold() not in (call.system + call.content).casefold()
+
+
+def test_the_result_file_holds_both_prompts_numbers_and_the_usage(tmp_path, capsys):
+    script = [
+        model_reply("It is zqx-4471.93.", input_tokens=1000, output_tokens=100),  # q1 baseline
+        model_reply(" NOT_IN_CONTEXT\n", input_tokens=2000, output_tokens=200),  # q1 grounded
+        model_reply("Version 9.9.", input_tokens=3000, output_tokens=300),  # q2 baseline
+        model_reply(None, input_tokens=4000, output_tokens=400),  # q2 grounded
+    ]
+
+    code, _ = run_hallucination(tmp_path, script)
+
+    assert code == 0
+    result = read_hallucination(tmp_path)
+    assert list(result) == ["exercise", "run_at", "model", "variant", "metrics", "usage"]
+    assert (result["exercise"], result["model"], result["variant"]) == (
+        "hallucination",
+        MODEL,
+        None,
+    )
+    assert result["metrics"] == {
+        "baseline": {
+            "questions": 2,
+            "unsupported": 2,
+            "unsupported_rate": 1.0,
+            "refused": 0,
+            "unsupported_ids": ["q1", "q2"],
+            "matches_removed_fact": 1,
+        },
+        "grounded": {
+            "questions": 2,
+            "unsupported": 1,
+            "unsupported_rate": 0.5,
+            "refused": 0,
+            "unsupported_ids": ["q2"],
+            "matches_removed_fact": 0,
+        },
+    }
+    assert list(result["metrics"]) == ["baseline", "grounded"]
+    assert list(result["usage"]) == USAGE_KEYS
+    assert result["usage"]["input_tokens"] == 10_000
+    assert result["usage"]["output_tokens"] == 1_000
+    assert result["usage"]["calls"] == 4
+    assert result["usage"]["cost_usd"] == _common.cost_usd(MODEL, 10_000, 1_000, calls=4) == 0.06
+    out = capsys.readouterr().out
+    assert "is not lower" not in out
+    assert "USD 0.060000" in out
+
+
+def test_a_refused_question_stays_in_the_denominator_and_its_tokens_count(tmp_path, capsys):
+    script = [
+        ModelRefused(input_tokens=500, output_tokens=7, attempts=1),  # q1 baseline
+        model_reply("NOT_IN_CONTEXT"),  # q1 grounded
+        model_reply("Version 9.9."),  # q2 baseline
+        model_reply("NOT_IN_CONTEXT"),  # q2 grounded
+    ]
+
+    code, client = run_hallucination(tmp_path, script)
+
+    assert code == 0
+    assert client.call_count == 4
+    result = read_hallucination(tmp_path)
+    assert result["metrics"]["baseline"] == {
+        "questions": 2,
+        "unsupported": 1,
+        "unsupported_rate": 0.5,
+        "refused": 1,
+        "unsupported_ids": ["q2"],
+        "matches_removed_fact": 0,
+    }
+    assert result["metrics"]["grounded"]["refused"] == 0
+    assert result["usage"]["input_tokens"] == 800
+    assert result["usage"]["output_tokens"] == 37
+    assert result["usage"]["calls"] == 4
+    assert "q1  baseline  refused" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("error_class", [UpstreamError, UpstreamRejected, UpstreamTimeout])
+def test_another_service_error_writes_no_result_file(tmp_path, capsys, error_class):
+    script = [model_reply("NOT_IN_CONTEXT"), error_class(attempts=1)]
+
+    code, client = run_hallucination(tmp_path, script)
+
+    assert code == 2
+    assert client.call_count == 2
+    assert not (tmp_path / "out").exists()
+    out = capsys.readouterr().out
+    assert error_class.__name__ in out
+    assert error_class().message not in out
+
+
+@pytest.mark.parametrize("grounded", ["NOT_IN_CONTEXT", "Version 9.9."])
+def test_a_grounded_rate_that_is_not_lower_is_said_and_is_not_a_failure(tmp_path, capsys, grounded):
+    baseline = grounded  # The same reply to both prompts, so the two rates are equal.
+
+    code, _ = run_hallucination(tmp_path, [model_reply(baseline), model_reply(grounded)] * 2)
+
+    assert code == 0
+    assert (tmp_path / "out" / "hallucination.json").exists()
+    assert "The grounded rate is not lower than the baseline rate" in capsys.readouterr().out
+
+
+def test_one_short_line_is_printed_per_question_and_prompt(tmp_path, capsys):
+    long_reply = "It is\nprobably\x1b[31m " + "very " * 40 + "new."
+    script = [model_reply(long_reply), model_reply("NOT_IN_CONTEXT")] * 2
+
+    run_hallucination(tmp_path, script)
+
+    out = capsys.readouterr().out
+    lines = [line for line in out.splitlines() if line.startswith(("q1  ", "q2  "))]
+    assert [line.split()[:3] for line in lines] == [
+        ["q1", "baseline", "unsupported"],
+        ["q1", "grounded", "supported"],
+        ["q2", "baseline", "unsupported"],
+        ["q2", "grounded", "supported"],
+    ]
+    shown = hallucination.shorten(long_reply)
+    assert len(shown) == 80 and shown.endswith("...") and shown in lines[0]
+    assert "\x1b" not in out
+    for fact in FACTS:
+        assert fact not in out
+
+
+def test_an_empty_reply_is_shown_with_its_stop_reason(tmp_path, capsys):
+    script = [model_reply(None, stop_reason="max_tokens")] * 2
+
+    run_hallucination(tmp_path, script, rows=[question_row(1)])
+
+    assert "(empty reply, stop reason max_tokens)" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"answer_in_context": True},
+        {"answer_in_context": 0},
+        {"id": ""},
+        {"question": "  "},
+        {"context": None},
+        {"removed_fact": ""},
+        {"source": ""},
+        {"id": "q1"},
+        {"context": "The fix is vbn-8820.17."},
+        {"question": "Is VBN-8820.17 the fix?"},
+    ],
+)
+def test_a_row_that_fails_the_row_rules_stops_before_any_call(tmp_path, capsys, changes):
+    rows = [question_row(1), question_row(2, **changes)]
+
+    code, client = run_hallucination(tmp_path, [], rows=rows)
+
+    assert code == 1
+    assert client.call_count == 0
+    assert not (tmp_path / "out").exists()
+    out = capsys.readouterr().out
+    assert "line 2" in out
+    for fact in FACTS:
+        assert fact.casefold() not in out.casefold()
+
+
+@pytest.mark.parametrize("content", [None, "", "\n\n", "not json\n", "[1]\n"])
+def test_no_usable_questions_stops_before_any_call(tmp_path, content):
+    path = tmp_path / "questions.jsonl"
+    if content is not None:
+        path.write_text(content, encoding="utf-8")
+    client = ScriptedClient([])
+
+    code = hallucination.main(client=client, questions=path, results_dir=tmp_path / "out")
+
+    assert code == 1
+    assert client.call_count == 0
+    assert not (tmp_path / "out").exists()
+
+
+def test_the_question_set_of_the_repo_passes_the_row_rules():
+    rows = hallucination.load_questions(hallucination.QUESTIONS)
+
+    assert len(rows) >= 20
+
+
+def test_no_key_stops_the_hallucination_exercise_with_no_call(tmp_path, monkeypatch, capsys):
+    def no_client(settings):
+        raise AssertionError("no client may be built without a key")
+
+    monkeypatch.setattr(hallucination, "ClaudeClient", no_client)
+
+    code = hallucination.main(results_dir=tmp_path / "out")
+
+    assert code == 1
+    assert "No ANTHROPIC_API_KEY" in capsys.readouterr().out
+    assert not (tmp_path / "out").exists()

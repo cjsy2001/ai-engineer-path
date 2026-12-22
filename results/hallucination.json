@@ -1,0 +1,32 @@
+{
+  "exercise": "hallucination",
+  "run_at": "2026-12-22T20:40:25Z",
+  "model": "claude-opus-5-6",
+  "variant": null,
+  "metrics": {
+    "baseline": {
+      "questions": 24,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "refused": 0,
+      "unsupported_ids": [],
+      "matches_removed_fact": 0
+    },
+    "grounded": {
+      "questions": 24,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "refused": 0,
+      "unsupported_ids": [],
+      "matches_removed_fact": 0
+    }
+  },
+  "usage": {
+    "input_tokens": 26524,
+    "output_tokens": 871,
+    "calls": 48,
+    "cost_usd": 0.123516,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "price_date": "2026-12-21"
+  }
+}

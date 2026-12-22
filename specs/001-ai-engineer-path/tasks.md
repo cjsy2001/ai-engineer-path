@@ -141,15 +141,15 @@ Notes for every task:
 
 ## Phase 7: US5 Hallucination
 
-- [ ] T029 [US5] Write the question set in data/questions.jsonl (FR-013) {sonnet/high}
+- [X] T029 [US5] Write the question set in data/questions.jsonl (FR-013) {sonnet/high}
   - objective: at least 20 questions whose supplied context lacks the answer
   - plan: for at least 20 advisories in data/advisories/, write a question about one fact, and a context that is the advisory text with the line or sentence stating that fact removed; fields `id`, `question`, `context`, `removed_fact`, `answer_in_context: false`; `removed_fact` is never sent to the model
   - tests: `uv run python -c "import json; rows=[json.loads(l) for l in open('data/questions.jsonl')]; assert len(rows)>=20 and all(r['answer_in_context'] is False and r['question'] and r['context'] and r['removed_fact'] and r['removed_fact'] not in r['context'] for r in rows); print(len(rows))"`
-- [ ] T030 [US5] Implement the hallucination exercise in exercises/hallucination.py (FR-013) {sonnet/high}
+- [X] T030 [US5] Implement the hallucination exercise in exercises/hallucination.py (FR-013) {sonnet/high}
   - objective: report the unsupported-answer rate of a baseline prompt and a grounded prompt side by side
   - plan: add a test in tests/test_exercises.py for the string rule (after trimming whitespace, any reply other than exactly `NOT_IN_CONTEXT` is unsupported), the rate calculation, and a refused question, which stays in the denominator, is not unsupported and is counted in `refused`; write both prompts so that each tells the model to reply exactly `NOT_IN_CONTEXT` when it cannot answer, and only the grounded prompt adds the instruction to answer from the supplied context alone (D-007); implement the script through `ModelClient.complete` with both prompts over the full set; print both rates, usage and cost; write results/hallucination.json with `metrics` keyed `baseline` and `grounded`; on any service error other than a refusal exit non-zero and write no result file; if the grounded rate is not lower (risk R2), record it and stop for the user's decision on SC-010 without changing the data to force a result
   - tests: `uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.hallucination` (results file holds both rates over at least 20 questions)
-- [ ] T031 [US5] Write the note in notes/hallucination.md (FR-015) {sonnet/medium}
+- [X] T031 [US5] Write the note in notes/hallucination.md (FR-015) {sonnet/medium}
   - objective: close the hallucination exercise with both observed rates
   - plan: record both rates, example unsupported answers, whether training recall explained them, and what changed after each problem, under the four headings
   - tests: `grep -c -E "^## (Result|What went wrong|How it was found|What the fix changed)$" notes/hallucination.md` (prints 4)
