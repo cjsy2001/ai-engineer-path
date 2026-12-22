@@ -910,5 +910,69 @@
     "recorded_at": "2026-12-22T20:41:38Z",
     "seq": 1,
     "sha256": "d67d3146b850dff848643acf914b559a6744a9a119113f391f65607887022e8e"
+  },
+  {
+    "bytes": 4546,
+    "local_id": "T032",
+    "path": "data/labelled.jsonl",
+    "recorded_at": "2026-12-22T20:42:04Z",
+    "seq": 1,
+    "sha256": "1bd6ee506f2f1f2800060f87cac09876e0914a733a4fc87b95434707691621cb"
+  },
+  {
+    "bytes": 12022,
+    "local_id": "T033",
+    "path": "exercises/prompt_compare.py",
+    "recorded_at": "2026-12-22T20:47:13Z",
+    "seq": 1,
+    "sha256": "c7381c4d276159a03fa9fc80dcab7cd5aec829418d591c3920af72ed40bad83e"
+  },
+  {
+    "bytes": 1081,
+    "local_id": "T033",
+    "path": "results/prompt_compare.json",
+    "recorded_at": "2026-12-22T20:47:13Z",
+    "seq": 1,
+    "sha256": "f262b4d20398c0640e8d079aa666f9d6559eb1ffd2a95cdfdd55aab0f1fb7aa1"
+  },
+  {
+    "bytes": 1810,
+    "local_id": "T033",
+    "path": "src/foundations/prompts/extract_v1.md",
+    "recorded_at": "2026-12-22T20:47:13Z",
+    "seq": 1,
+    "sha256": "574d0deb9a60cf6288a6cc1b0a89ae951d37793632a8165535decddcf29fb273"
+  },
+  {
+    "bytes": 51194,
+    "local_id": "T033",
+    "path": "tests/test_exercises.py",
+    "recorded_at": "2026-12-22T20:47:13Z",
+    "seq": 1,
+    "sha256": "fc3330ac27d0c59511e91e5609d47a9257ab937d8b9f074b2e0b870de010f381"
+  },
+  {
+    "bytes": 4420,
+    "local_id": "T034",
+    "path": "notes/prompt-comparison.md",
+    "recorded_at": "2026-12-22T20:47:40Z",
+    "seq": 1,
+    "sha256": "1a7338332779b11e298453ecca5a0deff2601636da5e1d81fe08aead4a46f717"
+  },
+  {
+    "bytes": 696,
+    "local_id": "T035",
+    "path": "tests/test_notes.py",
+    "recorded_at": "2026-12-22T20:48:32Z",
+    "seq": 1,
+    "sha256": "263af0aa1b388c3f04bd59c9b233740f576650e45756fec52b8f5db69c968527"
+  },
+  {
+    "bytes": 4821,
+    "local_id": "T036",
+    "path": "README.md",
+    "recorded_at": "2026-12-22T20:48:36Z",
+    "seq": 1,
+    "sha256": "f73d92c7b93accee04d9c44bae0994e5a15ebcf3549809bcb237c367eacd1749"
   }
 ]
