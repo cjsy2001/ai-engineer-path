@@ -1,0 +1,163 @@
+# Design contract for spec 001 (FR-002, FR-003, FR-005, FR-006, FR-008).
+# The running service publishes its generated document at GET /openapi.json.
+# tests/test_openapi_contract.py compares the two: paths, status codes, response header names and error codes.
+openapi: 3.1.0
+info:
+  title: Foundations service
+  version: 0.1.0
+  description: Local service that extracts structured fields from a security advisory.
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /healthz:
+    get:
+      summary: Health check. Calls no model.
+      responses:
+        "200":
+          description: The service is up.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /v1/extract:
+    post:
+      summary: Extract structured fields from one security advisory.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExtractRequest"
+      responses:
+        "200":
+          description: A validated extraction result.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-Input-Tokens:
+              description: Input tokens summed over the model calls of this request.
+              schema:
+                type: integer
+            X-Output-Tokens:
+              description: Output tokens summed over the model calls of this request.
+              schema:
+                type: integer
+            X-Model-Calls:
+              description: Number of model calls made for this request (1 or 2).
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "advisory-extraction.schema.json"
+        "413":
+          description: The body is over the size limit. No model call was made.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "422":
+          description: The body is malformed (invalid_request), or the model declined the request (model_refused).
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "500":
+          description: An unexpected failure (internal_error). The message is fixed.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "502":
+          description: >-
+            The model reply failed validation after one repair attempt (schema_validation_failed), or the
+            provider failed or rejected the call (upstream_error, upstream_rejected).
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "503":
+          description: No model credential is configured (not_configured).
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "504":
+          description: The model call timed out (upstream_timeout).
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+components:
+  headers:
+    X-Request-Id:
+      description: The request id. Present on every response, errors included.
+      schema:
+        type: string
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        version:
+          type: string
+    ExtractRequest:
+      type: object
+      additionalProperties: false
+      required: [document]
+      properties:
+        document:
+          type: string
+          minLength: 1
+          maxLength: 60000
+    ErrorBody:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message, request_id]
+          properties:
+            code:
+              type: string
+              enum:
+                - payload_too_large
+                - invalid_request
+                - model_refused
+                - not_configured
+                - schema_validation_failed
+                - upstream_error
+                - upstream_rejected
+                - upstream_timeout
+                - internal_error
+            message:
+              type: string
+            request_id:
+              type: string

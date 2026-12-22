@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Design contract for spec 001 (FR-003). This file is not regenerated. tests/test_schema_contract.py compares it with the JSON Schema generated from the Pydantic model AdvisoryExtraction, ignoring the documentation keys $schema, $comment, title and description. Field names, types, enum values, the required list and additionalProperties must be equal.",
+  "title": "AdvisoryExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["product", "affected_versions", "severity", "cve_ids", "fix_version"],
+  "properties": {
+    "product": {
+      "type": "string",
+      "description": "Name of the affected product or package."
+    },
+    "affected_versions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Version ranges such as '<2.4.1' or '>=1.0.0, <1.2.3'. Empty when the advisory states none."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical", "unknown"],
+      "description": "Severity stated by the advisory. 'Moderate' maps to 'medium'."
+    },
+    "cve_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "CVE identifiers in upper case, for example CVE-2024-12345. Empty when the advisory names none."
+    },
+    "fix_version": {
+      "anyOf": [{ "type": "string" }, { "type": "null" }],
+      "description": "First fixed version, or null when the advisory names none."
+    }
+  }
+}
