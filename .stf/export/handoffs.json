@@ -122,7 +122,25 @@
     "prompt_sha256": "a960abfbe357afa6e4fbc839751eecdc6fd7db948343e6cac22ce98f5eab952f",
     "seq": 1,
     "skill": "stf:implement",
-    "status": "picked_up",
-    "updated_at": "2026-12-22T19:42:13Z"
+    "status": "done",
+    "updated_at": "2026-12-22T22:07:32Z"
+  },
+  {
+    "archived_reason": null,
+    "continues": "H-007",
+    "created_at": "2026-12-22T22:07:32Z",
+    "effort": "high",
+    "emitted_session": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
+    "fresh_session": 0,
+    "invocation": "/stf:implement 1",
+    "local_id": "H-008",
+    "model_tier": "fable",
+    "picked_up_at": null,
+    "prompt": "## Position\n- Spec 001 is at phase done with 36 of 38 tasks done and 2 blocked: T027 and T038. No task is pending or in progress. (probe: `stf_status {seq: 1}`, `stf_next_task {seq: 1}`)\n- Evidence is clean: 30 verified, 6 superseded, 0 absent, no marker mismatch. (probe: `stf_verify {seq: 1, apply: false}`)\n- Branch `feat/001-foundations-spec`; code head is 6248239 plus one later plane-export commit; nothing is pushed and no pull request exists. (probe: `git status -sb`, `git log -3 --oneline`, `gh pr list --head feat/001-foundations-spec`)\n- The gates pass on the branch: `make install && make lint && make test && make gitleaks` gave 448 tests passed in under 10 s, lint clean, 18 commits scanned with no leaks. (probe: run that command)\n- Six result files exist under results/ and their `usage.cost_usd` sums to 0.513784. (probe: the test command of T037 in tasks.md)\n- No run is open. (probe: `stf_status`)\n\n## Next step\n/stf:implement 1\n\nOnly T027 and T038 remain, and both wait on the user. Do not start work before these are answered:\n1. SC-009: the embedding exercise ranks 7 of 10 pairs first and the spec asks for at least 8. Either amend the spec (a change to spec.md goes through the spec lifecycle, not a task), or change the method (a larger model needs a new decision, since D-006 fixes bge-small). Then reopen T027 and capture it.\n2. SC-010: baseline 0 of 24 and grounded 0 of 24 unsupported answers, so the grounded rate is not lower. Same choice: amend the criterion or change the exercise.\n3. SC-013: the CI half needs a push and a pull request. Open one only when the user asks, then confirm that lint, tests and the secrets job pass, and capture T038.\n\n## Gates\n- No task edits spec.md, research.md, plan.md, data-model.md or the files under contracts/.\n- Live calls need ANTHROPIC_API_KEY in the gitignored .env, loaded only with `uv run --env-file .env`; never read or print the file.\n- Do not run `make live` or the context-window exercise without the user's agreement: it sends an over-limit request whose billing is unverified (about USD 4 if billed). `make live` also stops at the embedding step while SC-009 is unmet.\n- Commit or open a pull request only when the user asks. The gitleaks hook stays on.\n\n## Operator context\n- User, on T027: \"Keep data, record 7/10 (Recommended)\".\n- User, on SC-010: \"Record 0 vs 0 as the finding (Recommended)\".\n- User, on T037: \"Record from today's runs (Recommended)\" (no fresh `make live`; AV-08 states the departure).\n- User approved a commit at each phase boundary of the last run (\"yes\", then \"correct\"); that approval was for that run and does not carry over.\n- Open for the user: whether the two over-limit requests were billed (Console usage for req_011CiHNRFLugtVeUA9YESxjZ and req_011CiHPQzhDeBrEhUFhNPtpc); the README 'Status' line is out of date.\n\n## Provenance\n- emitted by stf:implement in run implement-001-20261222-2, commit 6248239",
+    "prompt_sha256": "e3defd63f7dbf7298391dd5e5474ce87739b7ffaa411dab0af447feedc59d598",
+    "seq": 1,
+    "skill": "stf:implement",
+    "status": "sent",
+    "updated_at": "2026-12-22T22:07:32Z"
   }
 ]

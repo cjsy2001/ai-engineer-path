@@ -866,7 +866,7 @@
     "updated_at": "2026-12-22T22:05:52Z"
   },
   {
-    "blocked_reason": null,
+    "blocked_reason": "The review ran and the gates pass, but three items need the user, so the task is not closed. GATES, this session at commit 6248239: make install exit 0; make lint clean (62 files); make test 448 passed in 6.70 s (NFR-006 under 60 s); make gitleaks 18 commits scanned, no leaks found. A fresh clone with no credential: make install then make test, 448 passed (SC-001). Health endpoint 200 with version 0.1.0 (SC-002). MET with evidence: SC-001 to SC-008, SC-011, SC-012 (tests/test_notes.py), NFR-004 (USD 0.513784, from six separate runs, AV-08). NOT MET: SC-009 (7 of 10 pairs ranked first, needs 8; T027 blocked); SC-010 (result file holds both rates over 24 questions, but baseline 0% and grounded 0%, so grounded is not lower). NOT VERIFIED: SC-013's CI half, which needs a push and a pull request; the user has not asked for either. Whether the two over-limit requests were billed (AV-03, partly settled). Review of git diff main: actions/checkout pinned to v4 and setup-uv to a commit SHA; no continue-on-error in .github; .env is ignored and not tracked; no key-like string in the diff; uv.lock committed; gitleaks image pinned by tag. Every AV in verification.md has a recorded result (AV-03 partly). Also noted: the README 'Status' line is out of date; `make live` stops at the embedding step while SC-009 is unmet. To close: the user's decision on SC-009 and SC-010, then a pull request and its CI run.",
     "completed_at": null,
     "effort": "high",
     "execution_plan": "run the gates; time the test run against NFR-006 (under 60 s) and count tests against SC-001 (at least 15); check each of SC-001 to SC-013 against evidence and list any gap; check that every AV in verification.md has a recorded result; review `git diff main` for secrets, unpinned versions and `continue-on-error`; open the pull request only when the user asks, then confirm lint, tests and secrets pass in CI (SC-013)",
@@ -882,10 +882,10 @@
     ],
     "run_key": null,
     "seq": 1,
-    "status": "in_progress",
+    "status": "blocked",
     "story": null,
     "tests_command": "`make install && make lint && make test && make gitleaks`",
     "title": "Review the branch against the spec and run the final gates",
-    "updated_at": "2026-12-22T22:06:00Z"
+    "updated_at": "2026-12-22T22:07:10Z"
   }
 ]

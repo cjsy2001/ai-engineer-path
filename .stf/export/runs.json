@@ -70,13 +70,13 @@
     "summary": "Spec 001: T001 to T003 and T005 to T011 done (10 of 38); Phases 1 and 3 complete, Phase 2 partial (T004 needs a key); 101 tests pass, lint clean; nothing committed"
   },
   {
-    "completed_at": null,
+    "completed_at": "2026-12-22T22:07:20Z",
     "kind": "implement",
     "run_key": "implement-001-20261222-2",
     "seq": 1,
     "session_id": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
     "started_at": "2026-12-22T19:43:22Z",
-    "status": "open",
-    "summary": "Pickup of H-007: T004 live SDK spike, then Phase 4"
+    "status": "completed",
+    "summary": "Spec 001: T004 and T012 to T037 captured (36 of 38 done); T027 blocked on SC-009 (7 of 10) and T038 blocked on the user's decisions for SC-009 and SC-010 and on a pull request for CI. Gates pass at 6248239: 448 tests, lint, full-history gitleaks. Live cost USD 0.513784 from six separate runs."
   }
 ]
