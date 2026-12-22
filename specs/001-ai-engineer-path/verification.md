@@ -53,7 +53,22 @@ fallback call. `FOUNDATIONS_FALLBACKS` still defaults to `off`; turning it on is
 
 A request above the context window is not billed.
 
-Pending: T025 records the status code and what the response shows.
+Partly settled on 2026-12-22 by T025. The status code is confirmed; whether the request is billed is not.
+
+`uv run --env-file .env python -m exercises.context_window` sent an input above the 1,000,000-token window of
+`claude-opus-5-6` twice, each time once and with no retry:
+
+| Sent at (UTC) | Input, counted | Result | Time | Request id |
+|---|---|---|---|---|
+| 2026-12-22T20:09:10Z | 1,000,954 tokens | HTTP 400, `invalid_request_error` | 2.7 s | `req_011CiHNRFLugtVeUA9YESxjZ` |
+| 2026-12-22T20:22:14Z | 1,000,581 tokens | HTTP 400, `invalid_request_error` | 2.6 s | `req_011CiHPQzhDeBrEhUFhNPtpc` |
+
+- The failed call returns an error body and no `usage`, so whether it was billed cannot be read from the
+  response. The Console usage page for those two times is the only place to see it. If such a request is
+  billed, each one costs about USD 4.
+- The second send was not in the plan. The first run exited 1 because the follow-up chunk was refused (see
+  `notes/context-window.md`), and the user agreed to send the request again.
+- The result file counts only what a response reported: the one successful chunk.
 
 ## AV-04
 
@@ -131,4 +146,8 @@ no thinking in it, could not show the cap rule.
 
 `client.messages.count_tokens` returns a count for an input above the model's context window.
 
-Pending: checked by T025.
+Confirmed on 2026-12-22 by T025. `client.messages.count_tokens` answered for inputs above the window of
+`claude-opus-5-6` (`max_input_tokens` 1,000,000) with a count and no error: 1,000,954 tokens for 3,539,906
+characters in the first run and 1,000,581 tokens for 3,333,002 characters in the second. The exercise
+therefore sizes the over-limit input by counting it, and the fallback (a sample below the limit and a margin
+of 1%) was not used. The fallback is covered by a unit test only.

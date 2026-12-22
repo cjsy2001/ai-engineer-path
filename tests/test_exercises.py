@@ -2,10 +2,13 @@
 
 import json
 from datetime import UTC, datetime
+from types import SimpleNamespace
 
+import anthropic
+import httpx2
 import pytest
 
-from exercises import _common, live_extract, tokens
+from exercises import _common, context_window, live_extract, tokens
 
 MODEL = "claude-opus-5-6"
 USAGE_KEYS = [
@@ -334,3 +337,286 @@ def test_input_cost_of_a_text_is_its_tokens_at_the_input_price():
     assert tokens.input_cost_usd(MODEL, 0) == 0
     with pytest.raises(_common.UnknownModelError):
         tokens.input_cost_usd("no-such-model", 10)
+
+
+# Context-window exercise
+
+LIMIT = 1_000_000
+
+
+def api_error(error_class, status, error_type):
+    request = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+    body = {"type": "error", "error": {"type": error_type, "message": "secret wording"}}
+    response = httpx2.Response(status, request=request)
+    return error_class("secret wording", response=response, body=body)
+
+
+def fake_tokens(words):
+    return words * 5 // 4
+
+
+class FakeClient:
+    """Counts 5 tokens for 4 words, and plays the scripted replies of `messages.create`."""
+
+    def __init__(self, *, replies=(), count_ceiling=None, limit=LIMIT):
+        self.replies = iter(replies)
+        self.count_ceiling = count_ceiling
+        self.limit = limit
+        self.counted = []
+        self.created = []
+        self.options = []
+        self.models = SimpleNamespace(retrieve=self.retrieve)
+        self.messages = SimpleNamespace(count_tokens=self.count_tokens, create=self.create)
+
+    def retrieve(self, model):
+        return SimpleNamespace(max_input_tokens=self.limit)
+
+    def count_tokens(self, *, model, messages):
+        tokens_counted = fake_tokens(len(messages[0]["content"].split()))
+        self.counted.append(tokens_counted)
+        if self.count_ceiling is not None and tokens_counted > self.count_ceiling:
+            raise api_error(anthropic.BadRequestError, 400, "invalid_request_error")
+        return SimpleNamespace(input_tokens=tokens_counted)
+
+    def with_options(self, **options):
+        self.options.append(options)
+        return self
+
+    def create(self, **request):
+        self.created.append(request)
+        reply = next(self.replies)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+
+def reply(input_tokens, output_tokens, stop_reason="end_turn"):
+    usage = SimpleNamespace(input_tokens=input_tokens, output_tokens=output_tokens)
+    return SimpleNamespace(stop_reason=stop_reason, usage=usage)
+
+
+def too_long():
+    return api_error(anthropic.BadRequestError, 400, "invalid_request_error")
+
+
+def test_generated_text_is_the_same_for_the_same_size_and_grows_with_it():
+    small, large = context_window.generate_text(500), context_window.generate_text(2000)
+
+    assert small == context_window.generate_text(500)
+    assert len(large) > len(small)
+    assert large.startswith(small)
+    words = small.removeprefix(context_window.INSTRUCTION).split()
+    assert len(words) == 500
+    assert len(set(words)) > 50
+
+
+@pytest.mark.parametrize("per_word", [1.25, 0.8, 3.0])
+def test_sizing_finds_an_input_just_above_the_target_in_few_counts(per_word):
+    calls = []
+
+    def count(words):
+        calls.append(words)
+        return int(words * per_word) + 7
+
+    size = context_window.size_above(count, limit=LIMIT, target=LIMIT + 500)
+
+    assert LIMIT + 500 <= size.tokens <= LIMIT + 500 + context_window.TOLERANCE_TOKENS
+    assert size.tokens == int(size.words * per_word) + 7
+    assert size.counted
+    assert size.answered_above_window is True
+    assert size.calls == len(calls) <= 4
+
+
+def test_sizing_stays_above_the_target_when_counts_are_uneven():
+    def count(words):
+        return words * 5 // 4 + (3000 if words % 2 else -3000)
+
+    size = context_window.size_above(count, limit=LIMIT, target=LIMIT + 500)
+
+    assert size.tokens > LIMIT
+    assert size.calls <= context_window.MAX_SIZING_CALLS
+
+
+def test_margin_sizing_adds_one_percent_to_the_target():
+    assert context_window.margin_words(20_000, 25_000, LIMIT) == 808_000
+
+
+def test_no_count_above_the_window_falls_back_to_a_margin_of_one_percent():
+    client = FakeClient(count_ceiling=LIMIT)
+
+    def count(words):
+        return context_window.count_input_tokens(client, MODEL, context_window.generate_text(words))
+
+    size = context_window.size_above(count, limit=LIMIT, target=LIMIT + 500)
+
+    assert not size.counted
+    assert size.answered_above_window is False
+    assert (size.refusal_status, size.refusal_type) == (400, "invalid_request_error")
+    assert size.calls == 2
+    assert LIMIT * 1.01 <= size.tokens <= LIMIT * 1.012
+    assert size.words == pytest.approx((LIMIT + 500) * 1.01 / 1.25, rel=0.001)
+
+
+def test_another_count_error_is_not_swallowed():
+    def count(words):
+        raise api_error(anthropic.AuthenticationError, 401, "authentication_error")
+
+    with pytest.raises(anthropic.AuthenticationError):
+        context_window.size_above(count, limit=LIMIT, target=LIMIT + 500)
+
+
+def test_a_rejected_over_limit_call_is_read_without_the_message(capsys):
+    client = FakeClient(replies=[too_long()])
+
+    outcome = context_window.send_over_limit(client, MODEL, "low", "text")
+
+    assert (outcome.status, outcome.error_type) == (400, "invalid_request_error")
+    assert outcome.unexpected is None
+    assert (outcome.input_tokens, outcome.output_tokens, outcome.calls) == (0, 0, 0)
+    assert outcome.sent_at.endswith("Z")
+    assert outcome.seconds >= 0
+    assert client.options == [{"max_retries": 0}]
+    assert client.created[0]["output_config"] == {"effort": "low"}
+    assert client.created[0]["max_tokens"] == context_window.OVER_LIMIT_MAX_TOKENS
+    assert "secret wording" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("failure", "status", "error_type", "name"),
+    [
+        (
+            api_error(anthropic.RateLimitError, 429, "rate_limit_error"),
+            429,
+            "rate_limit_error",
+            "RateLimitError",
+        ),
+        (
+            anthropic.APIConnectionError(request=httpx2.Request("POST", "https://x.invalid")),
+            None,
+            None,
+            "APIConnectionError",
+        ),
+    ],
+)
+def test_another_failure_of_the_over_limit_call_is_unexpected(failure, status, error_type, name):
+    client = FakeClient(replies=[failure])
+
+    outcome = context_window.send_over_limit(client, MODEL, "low", "text")
+
+    assert (outcome.status, outcome.error_type, outcome.unexpected) == (status, error_type, name)
+
+
+def test_an_accepted_over_limit_call_is_unexpected_and_its_usage_counts():
+    client = FakeClient(replies=[reply(1_000_100, 12)])
+
+    outcome = context_window.send_over_limit(client, MODEL, "low", "text")
+
+    assert (outcome.status, outcome.error_type, outcome.unexpected) == (200, None, "success")
+    assert (outcome.input_tokens, outcome.output_tokens, outcome.calls) == (1_000_100, 12, 1)
+
+
+def run_context_window(tmp_path, monkeypatch, client, **environment):
+    monkeypatch.delenv("FOUNDATIONS_MODEL", raising=False)
+    monkeypatch.delenv("FOUNDATIONS_EFFORT", raising=False)
+    monkeypatch.delenv(context_window.DRY_RUN_VARIABLE, raising=False)
+    monkeypatch.delenv(context_window.TARGET_VARIABLE, raising=False)
+    for name, value in environment.items():
+        monkeypatch.setenv(name, value)
+    return context_window.main(client=client, results_dir=tmp_path / "out")
+
+
+def read_context_window(tmp_path):
+    return json.loads((tmp_path / "out" / "context_window.json").read_text(encoding="utf-8"))
+
+
+def test_a_full_run_records_the_failure_and_bills_only_the_chunk(tmp_path, monkeypatch, capsys):
+    client = FakeClient(replies=[too_long(), reply(2003, 40)])
+
+    code = run_context_window(tmp_path, monkeypatch, client)
+
+    assert code == 0
+    result = read_context_window(tmp_path)
+    metrics = result["metrics"]
+    assert metrics["max_input_tokens"] == LIMIT
+    assert metrics["over_limit_input_tokens"] > LIMIT
+    assert metrics["over_limit_input_tokens_method"] == "counted"
+    assert metrics["over_limit_status"] == 400
+    assert metrics["over_limit_error_type"] == "invalid_request_error"
+    assert metrics["over_limit_sent_at"].endswith("Z")
+    assert metrics["over_limit_seconds"] >= 0
+    assert metrics["count_tokens_answered_above_window"] is True
+    assert metrics["chunk_input_tokens"] == 2003
+    assert metrics["chunk_stop_reason"] == "end_turn"
+    assert result["usage"]["input_tokens"] == 2003
+    assert result["usage"]["output_tokens"] == 40
+    assert result["usage"]["calls"] == 1
+    assert 1900 <= client.counted[-1] <= 2100
+    assert len(client.created) == 2
+    output = capsys.readouterr().out
+    assert context_window.INSTRUCTION.strip() not in output
+    assert "secret wording" not in output
+
+
+def test_a_failed_chunk_still_writes_the_over_limit_evidence(tmp_path, monkeypatch):
+    overloaded = api_error(anthropic.InternalServerError, 529, "overloaded_error")
+    client = FakeClient(replies=[too_long(), overloaded])
+
+    code = run_context_window(tmp_path, monkeypatch, client)
+
+    assert code == 1
+    result = read_context_window(tmp_path)
+    assert result["metrics"]["over_limit_status"] == 400
+    assert result["metrics"]["chunk_stop_reason"] is None
+    assert result["metrics"]["chunk_input_tokens"] is None
+    assert result["usage"]["calls"] == 0
+    assert result["usage"]["cost_usd"] == 0
+
+
+def test_an_unexpected_over_limit_outcome_exits_non_zero_after_writing(tmp_path, monkeypatch):
+    client = FakeClient(replies=[reply(1_000_600, 5), reply(2003, 40)])
+
+    code = run_context_window(tmp_path, monkeypatch, client)
+
+    assert code == 1
+    result = read_context_window(tmp_path)
+    assert result["metrics"]["over_limit_status"] == 200
+    assert result["usage"]["calls"] == 2
+    assert result["usage"]["input_tokens"] == 1_002_603
+
+
+def test_dry_run_sizes_only_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    client = FakeClient()
+
+    code = run_context_window(tmp_path, monkeypatch, client, CONTEXT_WINDOW_DRY_RUN="1")
+
+    assert code == 0
+    assert client.created == []
+    assert not (tmp_path / "out").exists()
+    output = capsys.readouterr().out
+    assert str(LIMIT) in output
+    assert "dry run" in output
+
+
+def test_the_target_can_be_overridden(tmp_path, monkeypatch):
+    client = FakeClient(replies=[too_long(), reply(2003, 40)])
+
+    run_context_window(tmp_path, monkeypatch, client, CONTEXT_WINDOW_TARGET_TOKENS="1100000")
+
+    tokens_sent = read_context_window(tmp_path)["metrics"]["over_limit_input_tokens"]
+    assert 1_100_000 <= tokens_sent <= 1_100_000 + context_window.TOLERANCE_TOKENS
+
+
+@pytest.mark.parametrize("value", ["1000000", "5000", "many"])
+def test_a_target_that_is_not_above_the_window_sends_nothing(tmp_path, monkeypatch, value):
+    client = FakeClient()
+
+    code = run_context_window(tmp_path, monkeypatch, client, CONTEXT_WINDOW_TARGET_TOKENS=value)
+
+    assert code == 1
+    assert client.created == []
+    assert client.counted == []
+
+
+def test_no_key_stops_before_any_request(tmp_path, capsys):
+    assert context_window.main(results_dir=tmp_path) == 1
+    assert "ANTHROPIC_API_KEY" in capsys.readouterr().out

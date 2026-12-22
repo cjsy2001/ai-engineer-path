@@ -119,11 +119,11 @@ Notes for every task:
   - objective: show how the model reads text as tokens and what a text costs
   - plan: add at least 5 samples of different kinds (prose, code, JSON, a non-English text, an advisory); add a test in tests/test_exercises.py for the per-text cost arithmetic; implement the script with `client.messages.count_tokens` for the settings model, print the count and the cost estimate of sending each text as input, and write results/tokens.json with `usage.cost_usd` of 0, because token counting is free (research.md R-08)
   - tests: `uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.tokens` (prints at least 5 counts, exits 0)
-- [ ] T025 [US3] Implement the context-window exercise in exercises/context_window.py (FR-011) {sonnet/high}
+- [X] T025 [US3] Implement the context-window exercise in exercises/context_window.py (FR-011) {sonnet/high}
   - objective: show an over-limit input failing and one mitigation succeeding
   - plan: read `client.models.retrieve(model).max_input_tokens`; generate text and size it with `count_tokens` so it is the smallest input above the limit; record under AV-10 in verification.md whether `count_tokens` answered for an input above the window, and if it did not, count a sample below the limit and size the input from it with a margin of 1%; send it once, catch `anthropic.BadRequestError` and print the status and error type without matching the message text; then send one chunk of 2,000 tokens that succeeds; print usage and cost; write results/context_window.json; record under AV-03 in verification.md that the failed call returned HTTP 400 and that whether it was billed cannot be read from the response; the over-limit size is a setting; report the time of the failed request to the user, so they can look at the Console usage page before T037 sends the request again (risk R5)
   - tests: `uv run --env-file .env python -m exercises.context_window` (prints one failed attempt and one successful attempt, exits 0)
-- [ ] T026 [US3] Write the notes in notes/tokens.md and notes/context-window.md (FR-015) {sonnet/medium}
+- [X] T026 [US3] Write the notes in notes/tokens.md and notes/context-window.md (FR-015) {sonnet/medium}
   - objective: close both exercises with the observed results
   - plan: record the token counts and surprises per text kind, the over-limit failure as observed, the AV-03 finding, and what changed after each problem, under the four headings in each file
   - tests: `for f in notes/tokens.md notes/context-window.md; do test $(grep -c -E "^## (Result|What went wrong|How it was found|What the fix changed)$" $f) -eq 4 || exit 1; done`

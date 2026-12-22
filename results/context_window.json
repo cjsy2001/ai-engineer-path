@@ -1,0 +1,26 @@
+{
+  "exercise": "context_window",
+  "run_at": "2026-12-22T20:22:18Z",
+  "model": "claude-opus-5-6",
+  "variant": null,
+  "metrics": {
+    "max_input_tokens": 1000000,
+    "over_limit_input_tokens": 1000581,
+    "over_limit_input_tokens_method": "counted",
+    "over_limit_status": 400,
+    "over_limit_error_type": "invalid_request_error",
+    "over_limit_sent_at": "2026-12-22T20:22:14Z",
+    "over_limit_seconds": 2.59,
+    "count_tokens_answered_above_window": true,
+    "chunk_input_tokens": 2016,
+    "chunk_stop_reason": "end_turn"
+  },
+  "usage": {
+    "input_tokens": 2016,
+    "output_tokens": 4,
+    "calls": 1,
+    "cost_usd": 0.008144,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "price_date": "2026-12-21"
+  }
+}
