@@ -199,21 +199,27 @@ Every fact below names its source: a URL fetched in this session, a command run 
 
 ## R-09 Embeddings
 
-- **Decision.** `fastembed` with the model `BAAI/bge-small-en-v1.5`, installed through a separate `exercises`
+- **Decision.** `fastembed` with the model `BAAI/bge-base-en-v1.5` (revised 2026-12-22, D-012, which
+  supersedes D-006; the first choice was `BAAI/bge-small-en-v1.5`), installed through a separate `exercises`
   dependency group that holds `fastembed` only. Cosine similarity and the ranking are written in plain Python
   (the `math` module) over lists of floats, and `fastembed` is imported inside the function that builds the
   embedder (revised 2026-12-22, F-01). NumPy is not a direct dependency.
-- **Rationale.** D-002 fixes a local open-source model. This model is small (0.067 GB, 384 dimensions) and
-  MIT-licensed, and fastembed runs it on ONNX Runtime. The separate group keeps the model download and the
+- **Rationale.** D-002 fixes a local open-source model. This model is MIT-licensed (0.21 GB, 768 dimensions),
+  and fastembed runs it on ONNX Runtime. On the unchanged `data/sentences.json` the small model (0.067 GB, 384
+  dimensions) ranked 7 of 10 known pairs first, below SC-009, and this one ranked 9 of 10 (measured by T027 on
+  2026-12-22). The model was changed after the small model's scores were seen; the data was not changed. The separate group keeps the model download and the
   heavier install out of the offline test path (NFR-005, NFR-006). The ranking test runs in the offline suite
   with fixed vectors, so the ranking code must import nothing from the `exercises` group; the data is 10 queries
-  against a few dozen 384-dimension vectors, which plain Python handles in milliseconds.
+  against a few dozen 768-dimension vectors, which plain Python handles in milliseconds.
 - **Alternatives.** NumPy for the similarity, in the `dev` group: works, but adds a direct dependency for a
   dozen lines of arithmetic. `sentence-transformers` 6.3.0: works, but pulls in PyTorch, which is a much larger install
   for one exercise. A hosted embedding API: rejected by D-002.
 - **Facts and sources.**
   - `BAAI/bge-small-en-v1.5` is a supported fastembed text model, dimension 384, size 0.067 GB, licence MIT.
     Source: <https://qdrant.github.io/fastembed/examples/Supported_Models/> (fetched 2026-12-21).
+  - `BAAI/bge-base-en-v1.5` is a supported fastembed text model, dimension 768, size 0.21 GB, licence MIT.
+    Source: `TextEmbedding.list_supported_models()` of fastembed 0.10.0, run on 2026-12-22. Its files measured
+    218,540,167 bytes on disk (`results/embeddings.json`).
   - Versions and licences of fastembed and numpy: R-01 table.
   - `uv run --help` lists `--group <GROUP>` ("Include dependencies from the specified dependency group") and
     `--exact` ("Perform an exact sync, removing extraneous packages") as an option, so the exercise is run with
@@ -296,7 +302,10 @@ Every fact below names its source: a URL fetched in this session, a command run 
 
 - **Decision (2026-12-22, D-007, F-05).** Both prompts tell the model to reply exactly `NOT_IN_CONTEXT` when it
   cannot answer. The baseline prompt supplies the context and asks the question. The grounded prompt adds one
-  instruction: answer only from the supplied context. A-006 and SC-010 in spec.md are unchanged.
+  instruction: answer only from the supplied context. A-006 in spec.md is unchanged.
+- **Amendment (2026-12-22, D-013).** The live run gave 0 of 24 unsupported answers with both prompts. SC-010
+  now asks that the grounded rate is not higher than the baseline's; it asked for a lower rate. The prompts and
+  the question set are unchanged.
 - **Rationale.** With the sentinel named in only one prompt, the baseline rate was about 100% by construction.
   With the same sentinel in both, the only difference between the prompts is the grounding instruction, so the
   two rates measure what grounding changes.

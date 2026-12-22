@@ -131,7 +131,8 @@ the result is saved as a file in the repo.
 - **SC-008** The context-window exercise prints one failed over-limit attempt and one successful mitigated attempt and exits 0.
 - **SC-009** The embedding exercise reports that at least 8 of 10 known related pairs rank first.
 - **SC-010** The hallucination exercise writes a results file with both rates over at least 20 questions, and
-  the grounded prompt's unsupported-answer rate is lower than the baseline's.
+  the grounded prompt's unsupported-answer rate is not higher than the baseline's. (Amended 2026-12-22, D-013;
+  it read "is lower than the baseline's".)
 - **SC-011** The prompt-comparison script writes a results file with schema-valid rate and field accuracy for
   at least 2 variants over at least 20 labelled documents.
 - **SC-012** Six notes exist (service, tokens, context window, embeddings, hallucination, prompt comparison),
@@ -202,3 +203,19 @@ Effects on the rest of the spec:
   and cited in research.md.
 - Whether a Claude API key is already available was not answered. It is needed only for the live checks
   (SC-003, SC-007 to SC-011), not for the offline tests.
+
+### Session 2026-12-22 (amendment after implementation)
+
+- Q: The hallucination exercise gave 0 of 24 unsupported answers with both prompts, so the grounded rate is
+  not lower than the baseline's. How is SC-010 closed? → A: Record 0 against 0 as the finding and amend the
+  criterion, not the exercise: the grounded rate must not be higher than the baseline's. A third prompt with
+  no decline reply and a harder question set were rejected; the harder set is left for spec 003. (source:
+  user, D-013)
+- Q: The embedding exercise ranked 7 of 10 pairs first with `BAAI/bge-small-en-v1.5`, below SC-009. How is it
+  closed? → A: Run the larger local model on the unchanged sentences. `BAAI/bge-base-en-v1.5` ranked 9 of 10
+  first, so SC-009 stands as written and the model changes. Lowering the bar, a query instruction and
+  rewording the pairs were rejected. (source: user, D-012)
+
+Effects on the rest of the spec:
+- SC-010 is reworded. No other requirement, scenario or criterion changes.
+- US5 keeps its title, "Provoke a hallucination and reduce it". The run did not provoke one; the note says so.

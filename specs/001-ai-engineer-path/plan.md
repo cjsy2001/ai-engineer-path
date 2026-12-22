@@ -1,6 +1,6 @@
 # Plan: Foundations
 
-> seq: 001 · ai-engineer-path · 2026-12-21 · revised 2026-12-22 after the first analyze pass and again after the second · inputs: spec.md (clarified), research.md, D-001 to D-010, analysis/cross-artifact-analysis-2026-12-22.md, analysis/cross-artifact-analysis-2026-12-22-2.md
+> seq: 001 · ai-engineer-path · 2026-12-21 · revised 2026-12-22 after the first analyze pass and again after the second · amended 2026-12-22 after implementation (D-012, D-013) · inputs: spec.md (clarified), research.md, D-001 to D-013, analysis/cross-artifact-analysis-2026-12-22.md, analysis/cross-artifact-analysis-2026-12-22-2.md
 
 ## Summary
 
@@ -421,7 +421,7 @@ key except the embedding exercise (SC-009).
 | Id | Risk | Effect | Response |
 |---|---|---|---|
 | R1 | A full live run on `claude-opus-5-6` is estimated at USD 0.86 to USD 1.02, which straddles the USD 1.00 ceiling in NFR-004 | NFR-004 may fail on measurement | Effort `low`, capped `max_tokens`, every script prints cost. If the measured total is above USD 1.00, the choice is the user's: raise the ceiling in the spec or change the default model. The plan does not shrink the question or labelled sets below the counts in SC-010 and SC-011 |
-| R2 | With both prompts told how to decline (D-007), the model may reply `NOT_IN_CONTEXT` to both, so the two rates are equal or both near zero | SC-010 needs the grounded rate to be lower | Contexts are real advisories with the answer sentence removed, so an answer recalled from training counts as unsupported, and only the grounded prompt forbids it. If the rates are still equal, T030 records it and stops for the user's decision on the criterion; the data is not changed to force a result |
+| R2 | With both prompts told how to decline (D-007), the model may reply `NOT_IN_CONTEXT` to both, so the two rates are equal or both near zero | SC-010 needed the grounded rate to be lower | Contexts are real advisories with the answer sentence removed, so an answer recalled from training counts as unsupported, and only the grounded prompt forbids it. If the rates are still equal, T030 records it and stops for the user's decision on the criterion; the data is not changed to force a result. **Occurred on 2026-12-22:** both rates were 0 of 24. Closed by D-013: SC-010 now asks that the grounded rate is not higher |
 | R3 | The safety classifier may refuse benign advisory text | SC-003 needs 5 of 5 | Refusals are a typed error and are counted. Server-side fallback is enabled if T004 confirms it. Samples that are refused are recorded in the note and replaced |
 | R4 | Claude Opus 5.6 needs 30-day data retention | Calls return 400 on an account without it | Closed by D-008: the user confirmed the account has it. Still stated in the README; T004 is the first call that would show otherwise |
 | R5 | The over-limit input for a 1M-token window is several megabytes | Slow request. The docs say it fails with HTTP 400 but not whether it is billed (AV-03); if it were, one call would cost over USD 4 | The input is sized with the free `count_tokens` call and is the smallest that exceeds the limit; it is sent once per run; the size is a setting. Two runs send it: T025 and the full run in T037. T025 reports the request so the user can look at the Console usage page before T037 sends it again |
