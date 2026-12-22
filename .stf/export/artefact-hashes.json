@@ -974,5 +974,13 @@
     "recorded_at": "2026-12-22T20:48:36Z",
     "seq": 1,
     "sha256": "f73d92c7b93accee04d9c44bae0994e5a15ebcf3549809bcb237c367eacd1749"
+  },
+  {
+    "bytes": 9662,
+    "local_id": "T037",
+    "path": "specs/001-ai-engineer-path/verification.md",
+    "recorded_at": "2026-12-22T22:05:52Z",
+    "seq": 1,
+    "sha256": "d2e37a803a10c7e624f63be5f42a6443bfc6ac6d94902c8c675eb721e6e87344"
   }
 ]

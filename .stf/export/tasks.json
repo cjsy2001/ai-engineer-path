@@ -840,14 +840,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-22T22:05:52Z",
     "effort": "medium",
     "execution_plan": "start the service with `make run` in another terminal; run `make live` once from a clean state, which sends the over-limit request of the context-window exercise a second time (risk R5); stop the service; sum `usage.cost_usd` over the six files in results/ (tokens, context_window, embeddings, hallucination, prompt_compare, live_extract); record the total and the per-exercise figures under AV-08 in verification.md; if the total is above USD 1.00, stop and put the choice to the user (raise the ceiling or change the model, per D-004) without shrinking the sets; the test below only reads the result files and makes no model call",
     "local_id": "T037",
     "model_tier": "sonnet",
     "objective": "measure the cost of one full live run against the USD 1.00 ceiling (NFR-004); the estimate in research.md R-12 stays as written",
     "ordinal": 37,
-    "output": null,
+    "output": "DEPARTURE FROM THE PLAN, by the user's decision of 2026-12-22: no fresh `make live` was run. `make live` stops at the embedding exercise (exit 1 at 7 of 10, SC-009), and a fresh run would send the over-limit request a third time with its billing unverified. The measured cost is the sum of usage.cost_usd over the six files in results/, each written by one live run of the same command `make live` uses, all on 2026-12-22 in this session: tokens 0, context_window 0.008144, embeddings 0, hallucination 0.123516, prompt_compare 0.338144, live_extract 0.043980; total USD 0.513784 over 102 billed calls, 103,356 input and 5,018 output tokens. That is under the USD 1.00 ceiling of NFR-004. Recorded under AV-08 in verification.md with the per-exercise table, per-call figures against R-12 (output 18 to 78 tokens per call against 250 to 350 assumed), the departure, and what the total leaves out: the two over-limit requests (billing not verified; about USD 4 each if billed), the SDK spike runs, the context-window probes and refused chunk (about USD 0.09). Check run this session: the task's test prints 0.513784 and exits 0. verification.md still has exactly 3 lines starting with 'held', none with 'did not hold', and no 'Pending' line. research.md R-12 is unchanged. Only AV-08 of verification.md was edited; the result files are unchanged and stay recorded under their own tasks.",
     "parallel": 0,
     "phase": "Phase 9: Polish",
     "requirements": [
@@ -857,13 +857,13 @@
       "FR-013",
       "FR-014"
     ],
-    "run_key": null,
+    "run_key": "implement-001-20261222-2",
     "seq": 1,
-    "status": "pending",
+    "status": "done",
     "story": null,
-    "tests_command": "`uv run python -c \"import json,glob; fs=sorted(glob.glob('results/*.json')); assert len(fs)>=6, fs; t=sum(json.load(open(f))['usage']['cost_usd'] for f in fs); print(t); assert t < 1.00\"`",
+    "tests_command": "uv run python -c \"import json,glob; fs=sorted(glob.glob('results/*.json')); assert len(fs)>=6, fs; t=sum(json.load(open(f))['usage']['cost_usd'] for f in fs); print(t); assert t < 1.00\"",
     "title": "Run the full live set and record the measured cost in results/ and specs/001-ai-engineer-path/verification.md",
-    "updated_at": "2026-12-22T15:44:13Z"
+    "updated_at": "2026-12-22T22:05:52Z"
   },
   {
     "blocked_reason": null,
@@ -882,10 +882,10 @@
     ],
     "run_key": null,
     "seq": 1,
-    "status": "pending",
+    "status": "in_progress",
     "story": null,
     "tests_command": "`make install && make lint && make test && make gitleaks`",
     "title": "Review the branch against the spec and run the final gates",
-    "updated_at": "2026-12-22T15:29:03Z"
+    "updated_at": "2026-12-22T22:06:00Z"
   }
 ]
