@@ -564,49 +564,49 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-22T20:23:53Z",
     "effort": "high",
     "execution_plan": "read `client.models.retrieve(model).max_input_tokens`; generate text and size it with `count_tokens` so it is the smallest input above the limit; record under AV-10 in verification.md whether `count_tokens` answered for an input above the window, and if it did not, count a sample below the limit and size the input from it with a margin of 1%; send it once, catch `anthropic.BadRequestError` and print the status and error type without matching the message text; then send one chunk of 2,000 tokens that succeeds; print usage and cost; write results/context_window.json; record under AV-03 in verification.md that the failed call returned HTTP 400 and that whether it was billed cannot be read from the response; the over-limit size is a setting; report the time of the failed request to the user, so they can look at the Console usage page before T037 sends the request again (risk R5)",
     "local_id": "T025",
     "model_tier": "sonnet",
     "objective": "show an over-limit input failing and one mitigation succeeding",
     "ordinal": 25,
-    "output": null,
+    "output": "Re-recorded to correct one figure in the first record of this outcome: the probes and the refused first chunk used about 21,000 input tokens (about USD 0.09), not 14,600. No file changed and nothing was run again. Script and 21 offline tests by a sonnet/high subagent, limited to free calls; live runs and one fix done here. exercises/context_window.py reads models.retrieve(model).max_input_tokens (1,000,000 for claude-opus-5-6), generates deterministic filler, sizes it with count_tokens to just above the window (target window plus 500), sends it once with max_retries 0, catches BadRequestError and prints the status and error type without reading the message, then sends one chunk of about 2,000 tokens and writes results/context_window.json. Tests first: tests/test_exercises.py failed at import of context_window, then 53 passed; suite 317 passed; make lint clean. First live run, 2026-12-22T20:09:10Z: the over-limit request (1,000,954 tokens counted) got HTTP 400 invalid_request_error in 2.7 s, request id req_011CiHNRFLugtVeUA9YESxjZ, but the chunk came back with stop reason refusal, so the script exited 1. Cause, found with three small probe calls: stop_details category cryptanalysis, a classifier false positive on filler made of random words in no order; the same vocabulary as ordinary sentences got a normal reply in 4 of 4 probe calls. Fix: generate_text now builds ordinary sentences; the existing generator tests pass unchanged. Second live run, sent after the user agreed to a second over-limit request, 2026-12-22T20:22:14Z: 1,000,581 tokens counted, HTTP 400 invalid_request_error in 2.59 s, request id req_011CiHPQzhDeBrEhUFhNPtpc; chunk stop reason end_turn, 2016 input and 4 output tokens, USD 0.008144; exit 0. AV-10 recorded as confirmed: count_tokens answers above the window, so the 1 percent fallback was not used and is covered by a unit test only. AV-03 recorded as partly settled: HTTP 400 is confirmed, and whether the rejected request is billed cannot be read from the response; both send times and request ids are in verification.md for the Console usage page. H-11 settled: the size is computed by default and CONTEXT_WINDOW_TARGET_TOKENS is an optional override that must be above the window; CONTEXT_WINDOW_DRY_RUN=1 sizes only. The probe calls and the refused first chunk are not in the result file.",
     "parallel": 0,
     "phase": "Phase 5: US3 Tokens and the context window",
     "requirements": [
       "FR-011"
     ],
-    "run_key": null,
+    "run_key": "implement-001-20261222-2",
     "seq": 1,
-    "status": "pending",
+    "status": "done",
     "story": "US3",
-    "tests_command": "`uv run --env-file .env python -m exercises.context_window` (prints one failed attempt and one successful attempt, exits 0)",
+    "tests_command": "uv run --env-file .env python -m exercises.context_window",
     "title": "Implement the context-window exercise in exercises/context_window.py",
-    "updated_at": "2026-12-22T15:44:13Z"
+    "updated_at": "2026-12-22T20:23:53Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-22T20:23:41Z",
     "effort": "medium",
     "execution_plan": "record the token counts and surprises per text kind, the over-limit failure as observed, the AV-03 finding, and what changed after each problem, under the four headings in each file",
     "local_id": "T026",
     "model_tier": "sonnet",
     "objective": "close both exercises with the observed results",
     "ordinal": 26,
-    "output": null,
+    "output": "Wrote notes/tokens.md and notes/context-window.md in this session from this session's command output, each under the four headings. tokens.md: the per-kind table (prose 3.19 characters per token, code 3.07, advisory 2.68, JSON 2.00, Chinese 0.88; 1,155 tokens in total, run cost 0), and two stated limits: each count includes the message wrapping, which was not measured, and the causes of the differences are inferred and not isolated; nothing in the code was changed. context-window.md: the window of 1,000,000 tokens, HTTP 400 invalid_request_error for both over-limit sends with their times, count_tokens answering above the window (AV-10), the chunk that fits, the AV-03 finding that billing of a rejected request cannot be read from the response, the refused first chunk (stop_details category cryptanalysis on random-word filler), how the probes found it, and the fix (filler built as ordinary sentences). It states that the refused chunk and seven probe calls, about 21,000 input tokens or USD 0.09, are not in the result file, and that T037 would send the over-limit request a third time. Check: the strict form of the tests command exits 0 (each file has exactly four level-two headings, all four names). Two figures were corrected after a first draft: the advisory sizes in tokens.md and the probe token total in context-window.md.",
     "parallel": 0,
     "phase": "Phase 5: US3 Tokens and the context window",
     "requirements": [
       "FR-015"
     ],
-    "run_key": null,
+    "run_key": "implement-001-20261222-2",
     "seq": 1,
-    "status": "pending",
+    "status": "done",
     "story": "US3",
-    "tests_command": "`for f in notes/tokens.md notes/context-window.md; do test $(grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" $f) -eq 4 || exit 1; done`",
+    "tests_command": "for f in notes/tokens.md notes/context-window.md; do test $(grep -c -E \"^## (Result|What went wrong|How it was found|What the fix changed)$\" $f) -eq 4 || exit 1; done",
     "title": "Write the notes in notes/tokens.md and notes/context-window.md",
-    "updated_at": "2026-12-22T15:29:03Z"
+    "updated_at": "2026-12-22T20:23:41Z"
   },
   {
     "blocked_reason": null,
