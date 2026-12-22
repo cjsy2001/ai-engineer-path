@@ -118,7 +118,41 @@ not installed by default.
 
 The per-call token figures in research.md R-12.
 
-Pending: replaced by measured figures in T037.
+Measured on 2026-12-22 by T037: **USD 0.513784 for one full live set, under the USD 1.00 ceiling of NFR-004.**
+The estimate in R-12 (USD 0.86 to USD 1.02) was too high, because it assumed 250 to 350 output tokens per
+call and the calls used 18 to 78.
+
+| Exercise | Run at (UTC) | Billed calls | Input tokens | Output tokens | Cost (USD) |
+|---|---|---|---|---|---|
+| `tokens` | 2026-12-22T20:04:06Z | 0 | 0 | 0 | 0 |
+| `context_window` | 2026-12-22T20:22:18Z | 1 | 2,016 | 4 | 0.008144 |
+| `embeddings` | 2026-12-22T20:32:31Z | 0 | 0 | 0 | 0 |
+| `hallucination` | 2026-12-22T20:40:25Z | 48 | 26,524 | 871 | 0.123516 |
+| `prompt_compare` | 2026-12-22T20:46:57Z | 48 | 65,766 | 3,754 | 0.338144 |
+| `live_extract` | 2026-12-22T19:59:51Z | 5 | 9,050 | 389 | 0.043980 |
+| Total | | 102 | 103,356 | 5,018 | 0.513784 |
+
+Per call, against the 1,200 input and 250 to 350 output tokens assumed in R-12:
+
+| Call | Input tokens | Output tokens |
+|---|---|---|
+| Extraction through the service (`live_extract`) | 1,810 | 78 |
+| Prompt comparison, both variants together | 1,370 | 78 |
+| Hallucination question | 553 | 18 |
+
+- The call count is 102 against the 87 estimated: both sets have 24 documents, where R-12 assumed 20.
+- **How it was measured, and how that departs from the task plan.** The plan asks for one `make live` from a
+  clean state. That was not done, by the user's decision of 2026-12-22. The figures are the sum of
+  `usage.cost_usd` over the six files in `results/`, each written by one live run of the same command that
+  `make live` uses, all on 2026-12-22. Two reasons: `make live` stops at the embedding exercise, which exits 1
+  at 7 of 10 pairs (SC-009); and a fresh run sends the over-limit request of the context-window exercise a
+  third time.
+- **What the total leaves out.**
+  - The two over-limit requests (AV-03). They returned HTTP 400 with no `usage`. Whether they were billed is
+    not verified; if they were, each costs about USD 4, which alone is above the ceiling.
+  - Calls made while building and probing that wrote no result file: the SDK spike (T004, run three times),
+    and the context-window probes and refused chunk (about 21,000 input tokens, about USD 0.09).
+  - A `v2` reply that the SDK cannot parse is recorded with zero usage (plan.md risk R7). None occurred.
 
 ## AV-09
 
