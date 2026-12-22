@@ -156,26 +156,26 @@ Notes for every task:
 
 ## Phase 8: US6 Prompt comparison
 
-- [ ] T032 [US6] Write the labelled set in data/labelled.jsonl (FR-014) {sonnet/high}
+- [X] T032 [US6] Write the labelled set in data/labelled.jsonl (FR-014) {sonnet/high}
   - objective: at least 20 advisories with expected field values to score prompt variants against
   - plan: for at least 20 files in data/advisories/, write `id` and `expected` (an `AdvisoryExtraction`) from the record in data/advisories/osv/, not from a model reply; check each value by hand against the text file and keep it only when the text states it, otherwise use the schema's empty value (`unknown`, an empty list or `null`); validate every `expected` against the schema
   - tests: `uv run python -c "import json; from foundations.schemas import AdvisoryExtraction as A; rows=[json.loads(l) for l in open('data/labelled.jsonl')]; [A.model_validate(r['expected']) for r in rows]; assert len(rows)>=20; print(len(rows))"`
-- [ ] T033 [US6] Implement the prompt comparison in exercises/prompt_compare.py with the variant in src/foundations/prompts/extract_v1.md (FR-014) {sonnet/high}
+- [X] T033 [US6] Implement the prompt comparison in exercises/prompt_compare.py with the variant in src/foundations/prompts/extract_v1.md (FR-014) {sonnet/high}
   - objective: measure a prompt change: schema-valid rate and field accuracy for each variant, saved to a file
   - plan: write extract_v1.md (JSON asked for in the prompt, no schema enforcement); add a test in tests/test_exercises.py for field accuracy (exact match after normalising case and whitespace, list fields as sets, 0 on every field for a reply that is not schema-valid), the schema-valid rate, and a refused document, which counts as not schema-valid and is counted in `refused`; implement the script over data/labelled.jsonl, running `v2` through `extraction.extract(..., repair=False)`, and `v1` by sending the document wrapped with `wrap_document()` through `ModelClient.complete`, parsing the reply as JSON and passing it to `validate_reply()`, so the first reply of each variant is what is scored; on any service error other than a refusal exit non-zero and write no result file; print both metrics per variant, usage and cost; write results/prompt_compare.json with `metrics` keyed `v1` and `v2`
   - tests: `uv run pytest tests/test_exercises.py && uv run --env-file .env python -m exercises.prompt_compare` (results file holds both metrics for 2 variants over at least 20 documents)
-- [ ] T034 [US6] Write the note in notes/prompt-comparison.md (FR-015) {sonnet/medium}
+- [X] T034 [US6] Write the note in notes/prompt-comparison.md (FR-015) {sonnet/medium}
   - objective: close the comparison with the measured difference between the variants
   - plan: record both metrics per variant, the fields that differed most, and what changed after each problem, under the four headings
   - tests: `grep -c -E "^## (Result|What went wrong|How it was found|What the fix changed)$" notes/prompt-comparison.md` (prints 4)
 
 ## Phase 9: Polish
 
-- [ ] T035 [P] Add the notes test in tests/test_notes.py (FR-015) {haiku/low}
+- [X] T035 [P] Add the notes test in tests/test_notes.py (FR-015) {haiku/low}
   - objective: keep SC-012 true in CI
   - plan: assert that the six files under notes/ exist and each holds the four headings
   - tests: `uv run pytest tests/test_notes.py`
-- [ ] T036 [P] Document the commands in README.md (FR-001) {sonnet/medium}
+- [X] T036 [P] Document the commands in README.md (FR-001) {sonnet/medium}
   - objective: a stranger can install, test, run and run the live exercises from the README alone (NFR-007)
   - plan: add a spec 001 section with `make install`, `make test`, `make lint`, `make run`, `make live`, saying which need a credential and that `make live` needs the service running; credential setup is copying .env.example to .env and setting `ANTHROPIC_API_KEY`, and nothing else (research.md R-07); the 30-day retention requirement of the default model; that the service binds 127.0.0.1 and has no authentication; keep the existing content
   - tests: `grep -q "make install" README.md && grep -q "make test" README.md && grep -q "make run" README.md && grep -q "make live" README.md && grep -q "ANTHROPIC_API_KEY" README.md && ! grep -q "ant auth login" README.md`
