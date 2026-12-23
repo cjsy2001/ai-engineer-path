@@ -196,5 +196,23 @@
     "skill": "stf:status",
     "status": "picked_up",
     "updated_at": "2026-12-23T14:59:16Z"
+  },
+  {
+    "archived_reason": null,
+    "continues": null,
+    "created_at": "2026-12-23T16:42:23Z",
+    "effort": "high",
+    "emitted_session": "dc74781d-9092-4a85-b9b8-175786fa7b4f",
+    "fresh_session": 1,
+    "invocation": "/stf:spec-lifecycle analyze 2",
+    "local_id": "H-012",
+    "model_tier": "opus",
+    "picked_up_at": null,
+    "prompt": "## Position\n- Spec 002 (agent-loop) is at phase analyze with the session gate set by run lifecycle-002-20261223-1. Specify, clarify, plan and tasks are complete; 41 tasks are imported and all pending; no open question; no open run. (probe: `stf_status {seq: 2}`, `stf_get_spec {seq: 2}`)\n- The artefacts are specs/002-agent-loop/spec.md, research.md, plan.md, data-model.md and tasks.md. There is no contracts/ folder and no verification.md yet (T001 creates it). (probe: `ls specs/002-agent-loop`, `stf_verify {seq: 2, apply: false}` for lifecycle drift)\n- Decisions for this spec: D-014 (advisory triage tools), D-015 (terminal prompt with deny as the default, plus a pre-approval flag), D-016 (claude-opus-5-6), D-017 (plan design). Clarify was reopened once in the same session to amend assumption A-005 only. (probe: `stf_list_knowledge {kind: \"decision\", seq: 2}`)\n- Branch `feat/002-agent-loop` is cut from 8e70e02. When this handoff was written nothing on it was committed: specs/002-agent-loop/ was untracked and the plane export was modified. Check whether that changed. (probe: `git status -sb`, `git log -3 --oneline`)\n- Pull requests 1 (spec 001) and 2 (retro fixes) are merged into main at b779091. Spec 001 is done, 38 of 38. (probe: `git log --oneline -3 origin/main`, `stf_status {seq: 1}`)\n\n## Next step\n/stf:spec-lifecycle analyze 2\n\nRun the six read-only passes over spec.md, plan.md, research.md, data-model.md and tasks.md, write the report to specs/002-agent-loop/analysis/cross-artifact-analysis-YYYY-MM-DD.md, and advance or reopen by the score. Points the author already knows and that the analysis should judge for itself, not take as settled:\n- Spec A-008 says `refused` covers a reply in which the model declines the task; research.md R-03 narrows it to the provider's `stop_reason == \"refusal\"` and lets a plain-text decline end as `completed`.\n- The loop is built across US2 to US7 in one file, and the permission step is wired in at T028, after the loop exists (T017). No command can run the loop before T034.\n- FR-009 (unknown tool) is implemented in T017 and tested again in T020.\n- Numeric figures that are unmeasured are recorded as assumptions with a confirming task (A-005, A-009, A-011; AV-05 to AV-07), as .claude/rules/factory.md requires. Check that each has both.\n- API facts in research.md come from the reference bundled with Claude Code (cached 2026-12-10) and from introspection of the installed anthropic 2.24.0, not from a live fetch of the docs; AV-01 to AV-04 and AV-08 are left to the live spike T007.\n\n## Gates\n- Analyze must run in a fresh session; the server refuses it in the session that wrote the tasks.\n- Analyze is read-only on the artefacts. A fix goes through `stf_reopen_phase` to the earliest phase at fault.\n- Do not run any live task (T007, T036, T037) or `make live` without the user's agreement: they make billed calls.\n- Commit, push or open a pull request only when the user asks. Never bypass the gitleaks hook.\n\n## Operator context\n- The user's instructions in this session, in order: \"/stf:handoff pickup 1\"; \"yes, update the SC-103. How do we correct what went wrong?\"; \"yes\"; \"yes\"; \"merge pull request 1 first, then open a pull request for this branch into main. and then run /stf:spec-lifecycle specify 2\"; \"merge PR 2\"; \"/stf:spec-lifecycle resume 2\".\n- The user chose all three recommended options at clarify (D-014, D-015, D-016).\n- Still open from spec 001: whether the two over-limit requests were billed (AV-03 in specs/001-ai-engineer-path/verification.md).\n- MEM-005: spec 003 must carry the harder hallucination question set that D-013 left for it.\n\n## Provenance\n- emitted by stf:spec-lifecycle in run lifecycle-002-20261223-1, commit 8e70e02, branch feat/002-agent-loop",
+    "prompt_sha256": "7261d873e2b231fc74d6251e22260c33006b3720647eacc8d55c68efd135dbd1",
+    "seq": 2,
+    "skill": "stf:spec-lifecycle",
+    "status": "sent",
+    "updated_at": "2026-12-23T16:42:23Z"
   }
 ]

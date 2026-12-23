@@ -222,5 +222,80 @@
     "supersedes": [],
     "title": "SC-010 is amended: the grounded rate must not be higher than the baseline's, and both rates are recorded",
     "updated_at": "2026-12-22T22:32:13Z"
+  },
+  {
+    "consequences": "The scenario set of FR-026 is written over the same advisories. Exact tool names and schemas are fixed in plan. No new sample data is needed beyond the scenarios.",
+    "corrects": [],
+    "created_at": "2026-12-23T16:11:44Z",
+    "local_id": "D-014",
+    "rationale": "Chosen by the user at clarify on 2026-12-23. It reuses data already in the repo and fits the security portfolio.",
+    "rejects": [
+      "ALT-011",
+      "ALT-012"
+    ],
+    "resolves": [
+      "OQ-004"
+    ],
+    "seq": 2,
+    "statement": "The sample toolset of the agent loop (FR-024) serves advisory triage over the 24 local security advisories of spec 001. The read-only tools list, read and search advisories and compare versions; the one side-effecting tool writes a triage note inside the tool root.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Sample tools of spec 002 serve advisory triage over the local advisories of spec 001",
+    "updated_at": "2026-12-23T16:11:44Z"
+  },
+  {
+    "consequences": "The approver has at least three implementations: prompt, pre-approved list, and none. The scenario script names the tools it pre-approves, and the results file records them. The flag is set by the person who starts the run, never by a model reply or a tool result (FR-018).",
+    "corrects": [],
+    "created_at": "2026-12-23T16:11:47Z",
+    "local_id": "D-015",
+    "rationale": "Chosen by the user at clarify on 2026-12-23. The prompt shows interactive approval; the flag lets the scenario script run side-effecting tasks unattended.",
+    "rejects": [
+      "ALT-013",
+      "ALT-014"
+    ],
+    "resolves": [
+      "OQ-005"
+    ],
+    "seq": 2,
+    "statement": "When one task is run from the command line (FR-025), an ask decision is answered by a prompt at the terminal whose default is deny, or by a flag that pre-approves named tools. A run that is not interactive and has no such flag denies.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Ask decisions in spec 002 are approved by a terminal prompt with deny as the default, or by a pre-approval flag",
+    "updated_at": "2026-12-23T16:11:47Z"
+  },
+  {
+    "consequences": "The USD 1.00 ceiling of NFR-005 is not measured (A-009). Plan estimates it from published prices; the first live scenario run confirms it, and if the cost is over the ceiling the user decides between the ceiling, the model and the set.",
+    "corrects": [],
+    "created_at": "2026-12-23T16:11:50Z",
+    "local_id": "D-016",
+    "rationale": "Chosen by the user at clarify on 2026-12-23, so that results are comparable with spec 001.",
+    "rejects": [
+      "ALT-015",
+      "ALT-016"
+    ],
+    "resolves": [
+      "OQ-006"
+    ],
+    "seq": 2,
+    "statement": "The single-task command and the scenario script of spec 002 (FR-025, FR-026) use claude-opus-5-6 by default, read from the environment, as spec 001 does under D-004.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Live runs of spec 002 use claude-opus-5-6",
+    "updated_at": "2026-12-23T16:11:50Z"
+  },
+  {
+    "consequences": "A timed-out side-effecting handler may still finish, and the error result says so. The path check and the open are two steps. A plain-text decline by the model ends as completed; only stop_reason refusal ends as refused. Token budget (60,000), time limit (120 s), the USD 1.00 ceiling, the 6-of-8 threshold and effort low are unmeasured and confirmed by the live spike and the first scenario run (AV-01 to AV-08). Files: specs/002-agent-loop/research.md, plan.md, data-model.md.",
+    "corrects": [],
+    "created_at": "2026-12-23T16:38:40Z",
+    "local_id": "D-017",
+    "rationale": "FR-027 asks for a hand-written loop; the manual loop is what the API reference names for human approval and custom logging. Loop-owned retry is testable with the scripted fake and visible in the trace (FR-011, SC-009, FR-022). On claude-opus-5-6, thinking blocks must be returned unchanged and a changed prefix is a 400, which forces the append-only design. Probes on 2026-12-23 showed that lax Pydantic validation accepts \"12\" for an int, that a running thread cannot be stopped, and that Path.resolve with is_relative_to refuses .., absolute paths and outward symlinks. Sources are in research.md R-01 to R-13.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 2,
+    "statement": "The agent loop is a new package src/agentloop in the same project, with its own AgentModel interface (one method, respond) and no change to src/foundations. It calls client.messages.create directly: no Tool Runner, no Managed Agents, no tool_choice, no strict tools, no server-side fallback. The SDK retry is switched off (max_retries=0) and the loop retries transient model errors itself (0.5 s doubling, capped at 8 s). A tool's input schema is a Pydantic model with extra=forbid, validated in strict mode. Handlers run in a daemon thread with a timeout. The conversation is append-only: system prompt and tool list are fixed for a run, assistant content is passed back unchanged, and a tool result is cut to size before it is first sent. A step is one model call; when a limit ends the run, the tool calls of the last reply are not executed. Effort defaults to low.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 002 design: a manual loop on the Messages API in a new package, with loop-owned retry, Pydantic tool schemas and an append-only conversation",
+    "updated_at": "2026-12-23T16:38:40Z"
   }
 ]
