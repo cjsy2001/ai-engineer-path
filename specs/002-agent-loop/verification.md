@@ -6,3 +6,95 @@ This file records the result of each assumption check listed in research.md unde
 (AV-01 to AV-08), the result of each live success criterion (SC-015, SC-016) and the final review. A heading
 is added by the task that records its result, with a line under it that starts with `Observed:` and the
 command output it rests on. A heading that is absent means the check has not been run.
+
+## Spike run (T007)
+
+One run on 2026-12-23 of `uv run --env-file .env python -m exercises.spike_tools`, exit code 0: four billed
+calls on claude-opus-5-6 with `max_retries=0`. The command was run once; this output is the evidence for every
+heading below that cites it (analysis finding N9).
+
+```text
+anthropic SDK 2.24.0, model claude-opus-5-6, effort low
+tool name 'lookup_advisory_v2' matches ^[a-z][a-z0-9_]{0,63}$: True
+Round 1 (AV-01, AV-02, AV-04), call 1 (tools, effort low): ok
+  model: claude-opus-5-6
+  stop_reason: tool_use
+  content blocks: ['tool_use']
+  tool_use: id starts 'toolu_', name 'lookup_advisory_v2', input type dict, input {'advisory_id': 'GHSA-479r-gv45-rqj9'}
+  usage: {'cache_creation': {'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 0}, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0, 'inference_geo': 'global', 'input_tokens': 491, 'output_tokens': 73, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'speed': 'standard'}
+  input_tokens + output_tokens: 564
+  seconds: 1.67
+Round 1 (AV-01, AV-02, AV-04), call 2 (content passed back, is_error=False): ok
+  model: claude-opus-5-6
+  stop_reason: end_turn
+  content blocks: ['text']
+  text: 'GHSA-479r-gv45-rqj9 is fixed in version 2.4.1, and its severity is high.'
+  usage: {'cache_creation': {'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 0}, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0, 'inference_geo': 'global', 'input_tokens': 601, 'output_tokens': 39, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'speed': 'standard'}
+  input_tokens + output_tokens: 640
+  seconds: 1.48
+Round 2 (AV-03), call 1 (tools, effort low): ok
+  model: claude-opus-5-6
+  stop_reason: tool_use
+  content blocks: ['tool_use']
+  tool_use: id starts 'toolu_', name 'lookup_advisory_v2', input type dict, input {'advisory_id': 'GHSA-479r-gv45-rqj9'}
+  usage: {'cache_creation': {'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 0}, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0, 'inference_geo': 'global', 'input_tokens': 491, 'output_tokens': 73, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'speed': 'standard'}
+  input_tokens + output_tokens: 564
+  seconds: 1.50
+Round 2 (AV-03), call 2 (content passed back, is_error=True): ok
+  model: claude-opus-5-6
+  stop_reason: end_turn
+  content blocks: ['text']
+  text: "I couldn't get the fixed version or severity for GHSA-479r-gv45-rqj9 because the lookup failed: the advisory store did not answer."
+  usage: {'cache_creation': {'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 0}, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0, 'inference_geo': 'global', 'input_tokens': 591, 'output_tokens': 52, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'speed': 'standard'}
+  input_tokens + output_tokens: 643
+  seconds: 1.45
+Total: 4 calls, 2174 input tokens, 237 output tokens, 6.11 s, USD 0.013436
+Per call: 603 tokens, 1.53 s
+```
+
+## AV-01
+
+Observed: confirmed. Both first calls sent `tools` together with `output_config={"effort": "low"}` and were
+accepted. Each reply had `stop_reason: tool_use` and one `tool_use` block with an `id` (starting `toolu_`), a
+`name` (`lookup_advisory_v2`) and an `input` that the SDK returned as a parsed `dict`
+(`{'advisory_id': 'GHSA-479r-gv45-rqj9'}`).
+
+## AV-02
+
+Observed: confirmed for replies without thinking only. In round 1, `response.content` was appended unchanged
+as the assistant message, followed by one user message with a `tool_result`, with the system prompt and the
+tool list unchanged; call 2 was accepted and ended with `end_turn`. Block types per reply: round 1 call 1
+`['tool_use']`, round 1 call 2 `['text']`, round 2 call 1 `['tool_use']`, round 2 call 2 `['text']`. No reply
+held a thinking block, and every usage reported `thinking_tokens: 0`. Passing a thinking block back is
+therefore not yet observed; the append-only design of research.md R-04 stays in place, and a reply with
+thinking is to be looked for in the trace of the first single-task run (T042).
+
+## AV-03
+
+Observed: confirmed. In round 2 the `tool_result` was sent with `is_error: true` and the content
+`Error (failed): the advisory store did not answer.` The call was accepted and the model continued: it ended
+with `end_turn` and reported the failure in its answer ("I couldn't get the fixed version or severity ...
+because the lookup failed").
+
+## AV-04
+
+Observed: confirmed for one name. The tool name `lookup_advisory_v2` (lower-case letters, an underscore and
+a digit) matches `^[a-z][a-z0-9_]{0,63}$` and was accepted by the API in all four calls. The 64-character
+upper bound of the pattern was not tried.
+
+## AV-05
+
+Observed: the spike leaves room, on a prompt smaller than a real task. Per call: 564 to 643 tokens (603 on
+average) and 1.45 to 1.67 s (1.53 on average). A two-call round used about 1,200 tokens and 3.2 s. At these
+figures the default 10 steps would take about 15 s of model time against the 120 s limit. The spike sent one
+small tool and short results; a real task sends five tool definitions and advisory texts, which research.md
+R-11 estimates at 11,600 tokens per task against the 60,000 budget. That estimate is still unmeasured: the
+first single-task run (T042) adds a second `Observed:` line here.
+
+## AV-08
+
+Observed: confirmed. Every reply reported `cache_creation_input_tokens: 0` and `cache_read_input_tokens: 0`,
+so with no caching `usage.input_tokens + usage.output_tokens` is the figure to sum: 564, 640, 564 and 643,
+which add up to the run's 2,174 input and 237 output tokens (USD 0.013436 at the prices of
+`exercises/_common.py`). The usage object also carries `cache_creation`, `inference_geo`,
+`output_tokens_details`, `service_tier` and `speed`, none of which the loop reads.
