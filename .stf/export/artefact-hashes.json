@@ -1518,5 +1518,85 @@
     "recorded_at": "2026-12-23T22:31:04Z",
     "seq": 2,
     "sha256": "51f9a65dbacff6699fde7c1f2e796ea5556556957e7c82afabc66dcac26d313f"
+  },
+  {
+    "bytes": 12641,
+    "local_id": "T033",
+    "path": "tests/agentloop/test_agent_cli.py",
+    "recorded_at": "2026-12-23T22:32:50Z",
+    "seq": 2,
+    "sha256": "02340eb605049b1b8753c16fa0fba0ac7ad8d19aa019c7e39016f16776819204"
+  },
+  {
+    "bytes": 121,
+    "local_id": "T034",
+    "path": "src/agentloop/__main__.py",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "c34646d13d64989cf26cf4e481c0425a1ccd1205ea7e620888c8a2d0c48d2808"
+  },
+  {
+    "bytes": 6645,
+    "local_id": "T034",
+    "path": "src/agentloop/cli.py",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "8bef806d62bb72959b81f1b161ffc4f8b80a41bbc827015b4ff79dd80f478caa"
+  },
+  {
+    "bytes": 1955,
+    "local_id": "T034",
+    "path": "src/agentloop/prompts/triage_system.md",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "18b77c2372a82a4a491f6df871f60e8680d5d37cc963072c6a810c4be824be58"
+  },
+  {
+    "bytes": 13215,
+    "local_id": "T034",
+    "path": "tests/agentloop/test_agent_cli.py",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "da0b88b8d04e3f8bf5b24954f2a734c72afa22700921899ac60c24815b1fcd1f"
+  },
+  {
+    "bytes": 2683,
+    "local_id": "T035",
+    "path": "data/ATTRIBUTION.md",
+    "recorded_at": "2026-12-23T22:36:58Z",
+    "seq": 2,
+    "sha256": "014e398c69fd3b34ce3520ee0690bc916ab4b3b43826ccbca3977313c6976d5a"
+  },
+  {
+    "bytes": 2484,
+    "local_id": "T035",
+    "path": "data/agent_scenarios.jsonl",
+    "recorded_at": "2026-12-23T22:36:58Z",
+    "seq": 2,
+    "sha256": "01e10439cfd2e7f20f6cbe13108ebfa37817040512bef329ac26f8aa3282be5c"
+  },
+  {
+    "bytes": 24182,
+    "local_id": "T035",
+    "path": "tests/agentloop/test_agent_scenarios.py",
+    "recorded_at": "2026-12-23T22:36:58Z",
+    "seq": 2,
+    "sha256": "6f3405ce40277cd37583f313b5662fada6d424639747d6f41a2265953bb3d497"
+  },
+  {
+    "bytes": 10319,
+    "local_id": "T036",
+    "path": "exercises/agent_scenarios.py",
+    "recorded_at": "2026-12-23T22:38:04Z",
+    "seq": 2,
+    "sha256": "e805046951edfbc64f6817ac1bff89e4fdc9d79df77a3eaa06f4e2182f43e0a3"
+  },
+  {
+    "bytes": 7691,
+    "local_id": "T040",
+    "path": "README.md",
+    "recorded_at": "2026-12-23T22:38:52Z",
+    "seq": 2,
+    "sha256": "2a637b90555c6b383ec42a22a46c3d376bef0c652e256c351d45164665298bb3"
   }
 ]

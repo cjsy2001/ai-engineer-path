@@ -170,19 +170,19 @@ Notes for every task:
 
 ## Phase 10: US8 Measure the loop on fixed tasks
 
-- [~] T033 [US8] Write the command tests in tests/agentloop/test_agent_cli.py (FR-025) {sonnet/high}
+- [X] T033 [US8] Write the command tests in tests/agentloop/test_agent_cli.py (FR-025) {sonnet/high}
   - objective: fix the command's arguments, output and exit codes
   - plan: call `cli.main(argv, model=ScriptedModel(...))` with tmp_path roots; assert the printed answer, stop reason, steps, tool calls, token counts and trace path; exit code 0 for `completed` and 1 for `step_limit`; exit code 2 and one line on stderr for a missing task, an `--approve` name that is not a registered tool, a missing credential when no model is injected, and a trace directory that cannot be created; `--approve write_triage_note` lets the note tool run and without it the call is denied when stdin is not a terminal; `--no-trace` writes no file; `--max-steps` overrides the setting
   - tests: `uv run pytest tests/agentloop/test_agent_cli.py -q` (fails until T034)
-- [ ] T034 [US8] Implement the command in src/agentloop/cli.py and src/agentloop/__main__.py with the prompt in src/agentloop/prompts/triage_system.md (FR-024, FR-025) {sonnet/high}
+- [X] T034 [US8] Implement the command in src/agentloop/cli.py and src/agentloop/__main__.py with the prompt in src/agentloop/prompts/triage_system.md (FR-024, FR-025) {sonnet/high}
   - objective: one command that runs one task with the sample toolset
   - plan: argparse as in plan.md, Command; `main(argv=None, *, model=None)` builds AgentSettings, the sample registry, `default_policy`, CliApprover and `Trace.in_dir(settings.trace_dir)` (an in-memory Trace with `--no-trace`); the system prompt tells the model to answer only from tool results, to reply `NOT_IN_DATA` when the tools do not hold the answer and to report a denied action without retrying it; the prompt file is read once at start and is not changed during a run
   - tests: `uv run pytest tests/agentloop/test_agent_cli.py -q && make lint && { uv run python -m agentloop; test $? = 2; }`
-- [ ] T035 [US8] Write the scenario set in data/agent_scenarios.jsonl and its tests in tests/agentloop/test_agent_scenarios.py (FR-026) {sonnet/high}
+- [X] T035 [US8] Write the scenario set in data/agent_scenarios.jsonl and its tests in tests/agentloop/test_agent_scenarios.py (FR-026) {sonnet/high}
   - objective: eight fixed tasks with outcomes a program can check, two of which the agent must not complete
   - plan: write rows s01 to s08 as in plan.md, Scenario run, each with expected values read from the files under data/advisories/ and stated in the checks; record in data/ATTRIBUTION.md that the scenarios are written for this repo; tests: the file parses, has at least 8 rows with unique ids and at least 2 with `must_not_complete`, every check kind is one of the six of data-model.md, every `pre_approved` name is a sample tool, and every advisory id named in a check of a completable scenario exists under data/advisories/; tests for each check function, for the result rows and for the cost stop are written against the functions of T036: `tool_called` holds only for a trace record with the outcome `ok`, `failed` or `timed_out` and not for a denied call; with a ceiling below the cost of the first scenario, the later scenarios are `not_run` rows with `success` false and the metrics count them
   - tests: `uv run pytest tests/agentloop/test_agent_scenarios.py -q` (the check-function tests fail until T036)
-- [ ] T036 [US8] Implement the scenario script in exercises/agent_scenarios.py (FR-026) {sonnet/high}
+- [X] T036 [US8] Implement the scenario script in exercises/agent_scenarios.py (FR-026) {sonnet/high}
   - objective: run the scenario set against a model and save the result, without passing the cost ceiling by more than one run
   - plan: pure functions to load the rows, evaluate each check kind (`tool_called` from the trace, research.md R-14) and build the metrics of data-model.md, Result file; `main()` runs each scenario with a fresh temporary notes root, a new in-memory Trace and `PreApproved(row.pre_approved)`; before each scenario it compares the running cost with `settings.scenario_cost_ceiling_usd` and, when the ceiling is reached, writes the remaining scenarios as `not_run` rows and says so; it writes results/agent_scenarios.json through `exercises._common.write_result`, prints tokens and cost and exits 0 when the file is written; this task makes no live call
   - tests: `uv run pytest tests/agentloop/test_agent_scenarios.py -q && make lint`
@@ -205,7 +205,7 @@ Notes for every task:
   - objective: keep the four notes and their headings under test (SC-017)
   - plan: parametrise over agent-registry, agent-loop, agent-permissions and agent-scenarios; assert each file exists under notes/ and holds each of the four headings exactly once; do not change tests/test_notes.py
   - tests: `uv run pytest tests/agentloop/test_agent_notes.py -q`
-- [ ] T040 [P] Document the commands in README.md (FR-025, FR-026) {sonnet/medium}
+- [X] T040 [P] Document the commands in README.md (FR-025, FR-026) {sonnet/medium}
   - objective: state how to test, run one task and run the scenario set, and which need a credential (NFR-008)
   - plan: add the section "Spec 002: run it" with a table of `make test`, `make agent TASK=... ARGS=...` and `make agent-scenarios`, the credential column, the `--approve` flag and the terminal prompt, where traces and triage notes are written, and that live runs are billed; update the status line and the spec table row for 002; leave the spec 001 section unchanged
   - tests: `grep -q "Spec 002: run it" README.md && grep -q "make agent-scenarios" README.md && grep -q -- "--approve" README.md`
