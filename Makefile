@@ -16,9 +16,10 @@ install: ## install the locked dependencies (runtime and dev)
 test: ## offline test suite; needs no credential and no network
 	uv run pytest
 
-lint: ## lint and format check
-	uv run ruff check .
-	uv run ruff format --check .
+# --no-cache: a stale .ruff_cache once hid an import-order error that CI then caught.
+lint: ## lint and format check, with no cache so the result matches CI
+	uv run ruff check --no-cache .
+	uv run ruff format --check --no-cache .
 
 run: ## start the service on 127.0.0.1:8000
 	uv run $(ENV_FILE) uvicorn foundations.app:create_app --factory --host 127.0.0.1 --port 8000

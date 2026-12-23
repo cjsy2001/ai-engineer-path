@@ -1,1 +1,107 @@
-[]
+[
+  {
+    "archived_reason": null,
+    "body": "In spec 001, SC-009 (at least 8 of 10 known sentence pairs ranked first) and SC-010 (grounded hallucination rate lower than the baseline's) were written before anything was measured. The first embedding model reached 7 of 10, and both hallucination rates came out at 0.0, so neither criterion could be met as written. The fixes were D-012 (swap to bge-base, 9 of 10) and D-013 (reword SC-010 to \"not higher\"), plus a full lifecycle reopen after implementation. Rule for later specs: in the plan phase, every criterion with a number has either a small spike result cited in research.md, or an Assumption marked \"confirm at first run\" naming the task that confirms it.",
+    "created_at": "2026-12-23T15:25:21Z",
+    "evidence": ".stf/export/events.jsonl: T027 blocked 2026-12-22T20:32Z (7 of 10), lifecycle reopened at specify 2026-12-22T22:32Z; decisions D-012 and D-013",
+    "kind": "lesson",
+    "local_id": "MEM-001",
+    "seq": 1,
+    "source": "user-initiated",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "success-criteria",
+      "thresholds",
+      "plan-phase",
+      "retro",
+      "spec-001"
+    ],
+    "title": "Success criteria with a numeric threshold need a spike result or a recorded Assumption before plan advances",
+    "updated_at": "2026-12-23T15:25:21Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "In spec 001, decision D-013 amended SC-010 so that equal hallucination rates meet it. The spec artefacts were updated, but exercises/hallucination.py still printed \"SC-010 is not met\" for equal rates, its test still asserted the old line, and notes/hallucination.md still gave the old result. Only the fourth cross-artifact analysis found this (findings I-01 and I-02), and T038 fixed it. Rule: when a decision changes a requirement or success criterion, search the code, tests, notes and result files for the criterion id and its old wording in the same change, and list the files touched in the decision.",
+    "created_at": "2026-12-23T15:25:25Z",
+    "evidence": "specs/001-ai-engineer-path/analysis/cross-artifact-analysis-2026-12-22-4.md (I-01, I-02); verification.md \"Final review (T038)\"; commit 0c476d5",
+    "kind": "lesson",
+    "local_id": "MEM-002",
+    "seq": 1,
+    "source": "user-initiated",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "decisions",
+      "amendment",
+      "drift",
+      "retro",
+      "spec-001"
+    ],
+    "title": "When a decision amends a criterion, grep code, tests and notes for the old wording in the same change",
+    "updated_at": "2026-12-23T15:25:25Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "Spec 001 failed the analyze gate twice (health 62, then 76; the gate needs 80) and its plan was reopened three times on 2026-12-22. The Medium findings were of three types, all in plan.md, research.md or data-model.md: an error path outside the middleware (the 500 response got no request id header and no log line), an import path the test runner could not resolve (pytest could not import the exercises package), and a task told to regenerate a hashed contract file, which would cause lifecycle drift. Before stf_advance_phase on plan, read the plan artefacts against these three types. Analyze stays the independent gate in a fresh session.",
+    "created_at": "2026-12-23T15:25:29Z",
+    "evidence": ".stf/export/events.jsonl: lifecycle reopened at plan 2026-12-22T14:45Z, 15:27Z and 15:40Z; analysis reports 2026-12-22, -2 and -3",
+    "kind": "lesson",
+    "local_id": "MEM-003",
+    "seq": 1,
+    "source": "user-initiated",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "plan-phase",
+      "analyze-gate",
+      "self-check",
+      "retro",
+      "spec-001"
+    ],
+    "title": "Self-check the plan for error paths, import paths and hashed-file regeneration before advancing; analyze failed twice on these",
+    "updated_at": "2026-12-23T15:25:29Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "In spec 001, local `make lint` passed while CI failed on an import-order error, because a stale .ruff_cache held an old result. The Makefile lint target now runs `ruff check --no-cache .` and `ruff format --check --no-cache .` (branch fix/retro-001), so the local gate matches CI, which starts with no cache. In a new project repo, set the lint target up the same way from the start.",
+    "created_at": "2026-12-23T15:25:33Z",
+    "evidence": ".stf/export/events.jsonl: run implement-001-20261222-3 \"CI lint failure fixed (import order hidden by a stale ruff cache)\"; make lint with --no-cache passes, 2026-12-23",
+    "kind": "lesson",
+    "local_id": "MEM-004",
+    "seq": 1,
+    "source": "user-initiated",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "ruff",
+      "lint",
+      "ci",
+      "retro",
+      "spec-001"
+    ],
+    "title": "A stale .ruff_cache can hide lint errors locally; make lint now runs ruff with --no-cache",
+    "updated_at": "2026-12-23T15:25:33Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "Decision D-013 amended SC-010 of spec 001 because the baseline and grounded hallucination rates were both 0.0 over 24 questions: the question set was too easy to separate the two prompts. The spec 001 Clarifications say \"the harder set is left for spec 003\". When spec 003 (rag-pipeline) is specified, its spec.md must include a harder question set on which an ungrounded answer can fail, so that the effect of grounding is measurable. This was finding I-06 of the fourth analysis and is not yet written into spec 003.",
+    "created_at": "2026-12-23T15:25:36Z",
+    "evidence": "D-013; specs/001-ai-engineer-path/analysis/cross-artifact-analysis-2026-12-22-4.md (I-06); verification.md \"Still open\"",
+    "kind": "constraint",
+    "local_id": "MEM-005",
+    "seq": 3,
+    "source": "user-initiated",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "spec-003",
+      "hallucination",
+      "eval-set",
+      "carry-over",
+      "retro"
+    ],
+    "title": "Spec 003 must carry the harder hallucination question set that D-013 left for it",
+    "updated_at": "2026-12-23T15:25:36Z"
+  }
+]
