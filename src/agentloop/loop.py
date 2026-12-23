@@ -8,14 +8,18 @@ The model's reply is untrusted. Tool calls run only when the stop reason is `too
 (research.md R-02), and every call gets exactly one result, in order, in a single user message.
 """
 
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal
 
+from pydantic import BaseModel, ValidationError
+
 from agentloop.config import RunLimits
+from agentloop.errors import ToolError
 from agentloop.model.base import AgentModel, ToolCall
-from agentloop.tools.registry import ToolContext, ToolRegistry
+from agentloop.tools.registry import Tool, ToolContext, ToolRegistry
 
 ToolResultKind = Literal[
     "ok", "unknown_tool", "invalid_arguments", "denied", "failed", "timed_out", "not_run"
@@ -31,6 +35,7 @@ StopReason = Literal[
 ]
 
 MAX_NAME_CHARS = 64
+MAX_VALIDATION_ERRORS = 10
 
 
 @dataclass(frozen=True)
@@ -78,25 +83,101 @@ class _Handled:
     reached_handler: bool = False
 
 
-def _error(call: ToolCall, kind: ToolResultKind, message: str) -> ToolResult:
-    return ToolResult(call.id, kind, f"Error ({kind}): {message}", is_error=True)
+def _cut(text: str, limit: int) -> tuple[str, bool]:
+    """Cut text to `limit` characters and append the marker, which does not count (FR-020)."""
+    if len(text) <= limit:
+        return text, False
+    marker = f"[cut: the result was {len(text)} characters, the limit is {limit}]"
+    return f"{text[:limit]}\n{marker}", True
 
 
-def _handle(call: ToolCall, registry: ToolRegistry, context: ToolContext) -> _Handled:
-    """Handle one tool call. The handler runs only after every step before it has passed."""
+def _result(call: ToolCall, kind: ToolResultKind, text: str, limits: RunLimits) -> ToolResult:
+    """The result of one call. An error is `Error (<kind>): <message>`; either is cut to size.
+
+    The cut happens here, before the text is first sent, and never afterwards (research.md R-04).
+    """
+    content = text if kind == "ok" else f"Error ({kind}): {text}"
+    content, cut = _cut(content, limits.max_result_chars)
+    return ToolResult(call.id, kind, content, is_error=kind != "ok", cut=cut)
+
+
+def _printable(text: object, limit: int = MAX_NAME_CHARS) -> str:
+    """Text written by the model, made safe to echo: cut to size, nothing unprintable."""
+    return "".join(char if char.isprintable() else "?" for char in str(text)[:limit])
+
+
+def _validation_message(error: ValidationError) -> str:
+    """`field: error type` for each error. The invalid value itself is never echoed."""
+    errors = error.errors(include_url=False, include_context=False, include_input=False)
+    parts = [
+        f"{'.'.join(_printable(item) for item in entry['loc']) or '(arguments)'}: {entry['type']}"
+        for entry in errors[:MAX_VALIDATION_ERRORS]
+    ]
+    if len(errors) > MAX_VALIDATION_ERRORS:
+        parts.append(f"and {len(errors) - MAX_VALIDATION_ERRORS} more")
+    return "; ".join(parts)
+
+
+def _execute(tool: Tool, arguments: BaseModel, context: ToolContext, limits: RunLimits):
+    """Run the handler once under the timeout. Returns `(kind, text)`.
+
+    The handler runs in a daemon thread and the loop waits `tool_timeout_seconds` for it. Python
+    cannot stop a running thread (research.md R-07): a timed-out handler may still finish, which
+    is why the message of a side-effecting tool says so. A daemon thread is not joined at exit,
+    so a hung handler cannot hang the process.
+    """
+    box: dict[str, object] = {}
+
+    def target() -> None:
+        try:
+            box["value"] = tool.handler(arguments, context)
+        except Exception as error:  # noqa: BLE001 - every handler failure becomes a result
+            box["error"] = error
+
+    thread = threading.Thread(target=target, name=f"tool-{tool.name}", daemon=True)
+    thread.start()
+    thread.join(limits.tool_timeout_seconds)
+    if thread.is_alive():
+        message = f"the tool did not finish in {limits.tool_timeout_seconds:g} s"
+        if tool.side_effect == "side_effecting":
+            message += "; the action may still have taken effect"
+        return "timed_out", message
+
+    error = box.get("error")
+    if isinstance(error, ToolError):
+        # Written by the tool author for the model.
+        return "failed", error.message
+    if error is not None:
+        # Never str(error): it can hold a host path or a stack trace.
+        return "failed", f"internal error in tool ({type(error).__name__})"
+    value = box.get("value")
+    if not isinstance(value, str):
+        return "failed", f"internal error in tool (returned {type(value).__name__}, not text)"
+    return "ok", value
+
+
+def _handle(
+    call: ToolCall, registry: ToolRegistry, context: ToolContext, limits: RunLimits
+) -> _Handled:
+    """Handle one tool call. The order is fixed, each step can end the call with an error
+    result, and the handler runs only after every step before it has passed."""
     # 1. Lookup. The name is the model's text: it is echoed only after it is cut to size.
     tool = registry.get(call.name) if isinstance(call.name, str) else None
     if tool is None:
         name = str(call.name)[:MAX_NAME_CHARS]
         known = ", ".join(registry.names())
-        return _Handled(
-            _error(call, "unknown_tool", f"there is no tool named {name!r}; the tools are: {known}")
-        )
+        message = f"there is no tool named {name!r}; the tools are: {known}"
+        return _Handled(_result(call, "unknown_tool", message, limits))
 
-    # 4. Execution.
-    arguments = tool.input_model.model_validate(call.input, strict=True)
-    text = tool.handler(arguments, context)
-    return _Handled(ToolResult(call.id, "ok", text, is_error=False), reached_handler=True)
+    # 2. Validation. Strict, so a string is not accepted for a number (research.md R-06).
+    try:
+        arguments = tool.input_model.model_validate(call.input, strict=True)
+    except ValidationError as error:
+        return _Handled(_result(call, "invalid_arguments", _validation_message(error), limits))
+
+    # 4. Execution, then 5. the size of the result.
+    kind, text = _execute(tool, arguments, context, limits)
+    return _Handled(_result(call, kind, text, limits), reached_handler=True)
 
 
 def run_agent(
@@ -176,7 +257,7 @@ def run_agent(
 
         results: list[ToolResult] = []
         for call in turn.tool_calls:
-            handled = _handle(call, registry, context)
+            handled = _handle(call, registry, context, limits)
             tool_calls += handled.reached_handler
             results.append(handled.result)
 
