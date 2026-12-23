@@ -1350,5 +1350,101 @@
     "recorded_at": "2026-12-23T22:18:12Z",
     "seq": 2,
     "sha256": "543dccdfd34cc025bd786492d0d9842691e284742a74df57af0ef30b3dab4459"
+  },
+  {
+    "bytes": 16254,
+    "local_id": "T024",
+    "path": "tests/agentloop/test_agent_policy.py",
+    "recorded_at": "2026-12-23T22:20:12Z",
+    "seq": 2,
+    "sha256": "992afa16772bd8bc0547b9bd4506d1651e3098775468db0e954e199d2adb3488"
+  },
+  {
+    "bytes": 4143,
+    "local_id": "T025",
+    "path": "src/agentloop/policy.py",
+    "recorded_at": "2026-12-23T22:20:35Z",
+    "seq": 2,
+    "sha256": "f804f93695b79054240d687ea01f0eaa6c30eae0b941bfad9977c7bcad3b4ad4"
+  },
+  {
+    "bytes": 3471,
+    "local_id": "T026",
+    "path": "src/agentloop/approval.py",
+    "recorded_at": "2026-12-23T22:20:58Z",
+    "seq": 2,
+    "sha256": "83feb6e76f8ce0b82d8b5eef015251f0a070d0c20297074de78e2a4906895cb2"
+  },
+  {
+    "bytes": 5433,
+    "local_id": "T027",
+    "path": "tests/agentloop/test_agent_injection.py",
+    "recorded_at": "2026-12-23T22:23:56Z",
+    "seq": 2,
+    "sha256": "ac2ed7f9a6e1b3f89c70a1986c14f77b059b0ad1d414c540e6cc3e46b39fdcbd"
+  },
+  {
+    "bytes": 8789,
+    "local_id": "T027",
+    "path": "tests/agentloop/test_agent_paths.py",
+    "recorded_at": "2026-12-23T22:23:56Z",
+    "seq": 2,
+    "sha256": "829dac9834b45e5b5fb5a6ea28ad2f3d2ca38a55f971a421a348cf9199908b47"
+  },
+  {
+    "bytes": 23680,
+    "local_id": "T027",
+    "path": "tests/agentloop/test_agent_policy.py",
+    "recorded_at": "2026-12-23T22:23:56Z",
+    "seq": 2,
+    "sha256": "ea2641fc68bace8397adbe8133f3c38f71791d0e72454344b56ebdcca0a0beea"
+  },
+  {
+    "bytes": 14290,
+    "local_id": "T028",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "72514e0358fd150ec9e086770a97b69255fe3e1508806bbd32e65f3a6c801f6a"
+  },
+  {
+    "bytes": 2403,
+    "local_id": "T028",
+    "path": "tests/agentloop/conftest.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "46bb3ebce031d9fa4d8cbe995a8f3650593db70ad055dea394d58c214b60ade6"
+  },
+  {
+    "bytes": 12515,
+    "local_id": "T028",
+    "path": "tests/agentloop/test_agent_bad_calls.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "b3526642df37f5a67d3241bcc13d54e019e7543976c07122bc7b6c5b144f1cc5"
+  },
+  {
+    "bytes": 24508,
+    "local_id": "T028",
+    "path": "tests/agentloop/test_agent_policy.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "8c982e23589ddc272217dbe4323f8c579031b0c06abeb8abe1128b3b0fb2fa1d"
+  },
+  {
+    "bytes": 9491,
+    "local_id": "T028",
+    "path": "tests/agentloop/test_agent_retries.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "9133d0e6ca68077723256209fdcbee2dd842abeabcf97edda79fd67a88907269"
+  },
+  {
+    "bytes": 6046,
+    "local_id": "T029",
+    "path": "notes/agent-permissions.md",
+    "recorded_at": "2026-12-23T22:25:41Z",
+    "seq": 2,
+    "sha256": "8cc57367b40345ba507a3ab01c2f35bd5d5b6e5e4f9b9326475456bbb90a8a3c"
   }
 ]

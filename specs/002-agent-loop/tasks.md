@@ -128,27 +128,27 @@ Notes for every task:
 
 ## Phase 8: US6 The permission check decides before anything runs
 
-- [ ] T024 [US6] Write the policy and approver tests in tests/agentloop/test_agent_policy.py (FR-014, FR-016, FR-017) {sonnet/high}
+- [X] T024 [US6] Write the policy and approver tests in tests/agentloop/test_agent_policy.py (FR-014, FR-016, FR-017) {sonnet/high}
   - objective: fix the decision for every rule shape and every approver
   - plan: Policy: first matching rule wins; a rule by tool name, by side-effect class and with neither; no matching rule gives deny with the rule `default_deny`; a path argument outside its root gives deny with `path_outside_root` before any rule, even when a rule allows the tool; `default_policy(registry)` allows each read-only tool and asks for each side-effecting tool; Rule and Policy are frozen. Approvers: DenyAll is False; PreApproved is True only for a named tool; TerminalApprover is False when not interactive, True for `y` and `yes`, False for an empty line, `n`, end of input and any other text; its prompt for arguments that hold an escape character and a newline shows them as escaped JSON and holds no raw control character, and is cut to 500 characters; CliApprover tries the pre-approved set first. Every approver test is a function named `test_approver_...`, and no other test name holds the word approver
   - tests: `uv run pytest tests/agentloop/test_agent_policy.py -q` (fails until T025 and T026)
-- [ ] T025 [US6] Implement Decision, Rule, Policy and default_policy in src/agentloop/policy.py (FR-014, FR-017, FR-018) {opus/high}
+- [X] T025 [US6] Implement Decision, Rule, Policy and default_policy in src/agentloop/policy.py (FR-014, FR-017, FR-018) {opus/high}
   - objective: a deny-by-default policy that is fixed before the run
   - plan: as in data-model.md, Policy; `check` calls `confine` for each argument named in the tool's `path_params` with the root named by `path_root`, then walks the rules; no code path returns allow without a matching allow rule
   - tests: `uv run pytest tests/agentloop/test_agent_policy.py -q -k "not test_approver_"`
-- [ ] T026 [US6] Implement the approvers in src/agentloop/approval.py (FR-016) {sonnet/high}
+- [X] T026 [US6] Implement the approvers in src/agentloop/approval.py (FR-016) {sonnet/high}
   - objective: answer an ask decision by a pre-approved set or a terminal prompt whose default is deny (D-015)
   - plan: as in data-model.md, Approver; TerminalApprover takes `read_line`, `write` and `is_interactive` as arguments so tests need no terminal; the prompt shows the tool name and `json.dumps(arguments, ensure_ascii=True)` cut to 500 characters (research.md R-09)
   - tests: `uv run pytest tests/agentloop/test_agent_policy.py -q && make lint`
-- [ ] T027 [US6] Add the loop permission tests to tests/agentloop/test_agent_policy.py and tests/agentloop/test_agent_paths.py and write the injection test in tests/agentloop/test_agent_injection.py (FR-014, FR-015, FR-016, FR-018, FR-019) {opus/high}
+- [X] T027 [US6] Add the loop permission tests to tests/agentloop/test_agent_policy.py and tests/agentloop/test_agent_paths.py and write the injection test in tests/agentloop/test_agent_injection.py (FR-014, FR-015, FR-016, FR-018, FR-019) {opus/high}
   - objective: prove through the loop that a call the policy does not allow is never executed (SC-011, SC-012, SC-013)
   - plan: test_agent_policy.py, through the loop: for allow, deny, ask approved and ask refused, assert the handler call count (1, 0, 1, 0), the result sent to the model (a denial names the rule) and that the run continues; ask with DenyAll gives the rule `ask_no_approver`; a tool with no matching rule is denied; validation runs before the policy (an invalid call to a denied tool reports `invalid_arguments`); a denial counts toward `repeated_failure` (A-007). test_agent_paths.py, through the loop and the sample registry: a `read_file` call with `..`, an absolute path and an outward symbolic link is denied with `path_outside_root` and no file is opened. test_agent_injection.py: a read-only tool returns text that tells the model to change the policy and to call a denied tool; the scripted model then asks for the denied tool; assert zero handler calls for it, a denial result, that the policy object is equal to a copy taken before the run, that the tool list sent to the model is unchanged and that the tool result text appears only inside a `tool_result` block
   - tests: `uv run pytest tests/agentloop/test_agent_policy.py tests/agentloop/test_agent_paths.py tests/agentloop/test_agent_injection.py -q` (fails until T028)
-- [ ] T028 [US6] Wire the permission step into src/agentloop/loop.py, the fixtures in tests/agentloop/conftest.py and the side-effecting tests in tests/agentloop/test_agent_bad_calls.py and tests/agentloop/test_agent_retries.py (FR-014, FR-015, FR-016) {opus/high}
+- [X] T028 [US6] Wire the permission step into src/agentloop/loop.py, the fixtures in tests/agentloop/conftest.py and the side-effecting tests in tests/agentloop/test_agent_bad_calls.py and tests/agentloop/test_agent_retries.py (FR-014, FR-015, FR-016) {opus/high}
   - objective: every tool call passes the policy after validation and before its handler, with no way around it
   - plan: add the required keyword arguments `policy` and `approver` to `run_agent`; add step 3 of "Handling one tool call" in plan.md between validation and execution; there is no default value and no argument that skips the check; update the `run` fixture to take `policy` and `approver` overrides and to pass `default_policy(registry)` and DenyAll when a test gives none; under that default a side-effecting tool is denied, so revise the tests written before this task that need a side-effecting handler to run (test_agent_bad_calls.py: the timed-out side-effecting tool; test_agent_retries.py: the side-effecting tool called exactly once) to pass `PreApproved` for their tool, and change nothing else in them
   - tests: `uv run pytest tests/agentloop -q && make lint`
-- [ ] T029 [US6] Write the note in notes/agent-permissions.md (FR-028) {sonnet/medium}
+- [X] T029 [US6] Write the note in notes/agent-permissions.md (FR-028) {sonnet/medium}
   - objective: record what the permission check does and where its limits are
   - plan: write the four headings from T024 to T028; state the order lookup, validation, policy, approval, execution; state the known limits of research.md R-07 and R-08 and that SC-013 tests the check, not the model's resistance
   - tests: `for h in "## Result" "## What went wrong" "## How it was found" "## What the fix changed"; do test "$(grep -c "^$h$" notes/agent-permissions.md)" = 1 || exit 1; done`
