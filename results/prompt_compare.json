@@ -1,0 +1,44 @@
+{
+  "exercise": "prompt_compare",
+  "run_at": "2026-12-22T20:46:57Z",
+  "model": "claude-opus-5-6",
+  "variant": null,
+  "metrics": {
+    "v1": {
+      "documents": 24,
+      "schema_valid": 24,
+      "schema_valid_rate": 1.0,
+      "refused": 0,
+      "field_accuracy": 0.975,
+      "field_accuracy_by_field": {
+        "product": 0.9583333333333334,
+        "affected_versions": 0.9166666666666666,
+        "severity": 1.0,
+        "cve_ids": 1.0,
+        "fix_version": 1.0
+      }
+    },
+    "v2": {
+      "documents": 24,
+      "schema_valid": 24,
+      "schema_valid_rate": 1.0,
+      "refused": 0,
+      "field_accuracy": 0.975,
+      "field_accuracy_by_field": {
+        "product": 0.9583333333333334,
+        "affected_versions": 0.9166666666666666,
+        "severity": 1.0,
+        "cve_ids": 1.0,
+        "fix_version": 1.0
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 65766,
+    "output_tokens": 3754,
+    "calls": 48,
+    "cost_usd": 0.338144,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "price_date": "2026-12-21"
+  }
+}

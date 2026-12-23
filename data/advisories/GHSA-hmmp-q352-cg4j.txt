@@ -1,0 +1,8 @@
+Koa: Host header validation bypass can poison generated URLs
+
+Severity: low
+Package: koa (npm)
+Affected versions: <= 3.3.0
+CVE ids: CVE-2026-142247
+
+Koa through 3.3.0 fails to properly validate Host header values containing URL delimiters, allowing remote attackers to bypass hostname allowlists in request.host and request.hostname. Attackers can send a Host header with a backslash, slash, question mark, or hash so ctx.hostname ends with a trusted domain while ctx.href resolves to an attacker host, poisoning redirects and password reset links.

@@ -1,0 +1,33 @@
+protobufjs: Denial of service from oversized integer literals in ProtoJSON and Text Format
+
+Severity: moderate
+Package: protobufjs (npm)
+Affected versions: >= 8.2.0, < 8.8.0
+First patched version: 8.8.0
+CVE ids: CVE-2026-137192
+
+## Summary
+
+Affected versions of protobufjs did not bound the length of textual integer values before passing them to the native `BigInt` constructor. A crafted ProtoJSON or Text Format message containing an oversized integer value or map key could therefore consume disproportionate CPU time during parsing.
+
+This affects the optional `ext/protojson` and `ext/textformat` extensions. Binary protobuf decoding is not affected.
+
+## Impact
+
+An attacker who can provide ProtoJSON or Text Format input parsed by an application may be able to block the JavaScript event loop, degrading availability for other work handled by the same process.
+
+Applications that do not parse untrusted ProtoJSON or Text Format input are not directly affected.
+
+## Preconditions
+
+* The application must parse ProtoJSON or Text Format input influenced by an attacker.
+* The target schema must contain an affected integer field or integer-keyed map.
+* The crafted input must contain an oversized integer value or map key.
+* The runtime must provide the native `BigInt` implementation.
+* The application must accept sufficiently large input for parsing to consume meaningful CPU time.
+
+## Workarounds
+
+Upgrade to protobufjs 8.7.3 or newer.
+
+If immediate upgrade is not possible, avoid parsing untrusted ProtoJSON or Text Format input. Apply appropriate input-size and concurrency limits, and reject oversized textual integer values and map keys before protobuf conversion where feasible.

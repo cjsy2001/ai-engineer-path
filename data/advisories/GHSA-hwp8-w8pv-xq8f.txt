@@ -1,0 +1,23 @@
+go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON ("billion laughs") (DoS)
+
+Severity: high
+Package: github.com/go-openapi/swag/yamlutils (Go)
+Affected versions: < 0.27.1
+First patched version: 0.27.1
+CVE ids: CVE-2026-85280
+
+### Summary
+  `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding
+  the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than
+  memoizing already-resolved aliases. A YAML document with a short chain of anchors, each
+  does not benefit from the stdlib decoder's built-in max-nesting-depth guard (in place since
+  Go 1.15). The same payload that crashes swag is rejected cleanly by `encoding/json.Unmarshal`.
+
+
+
+### Impact
+  Denial of Service: an unauthenticated remote attacker who can get a YAML document parsed by
+YAMLToJSON `(directly, or via any go-openapi/go-swagger consumer that
+  validates or imports specs) can crash the serving process with a single request. Because the
+  crash is a runtime `fatal error`, it is not recoverable within the process and takes down all
+  in-flight requests being served by that process, not just the attacker's own request.

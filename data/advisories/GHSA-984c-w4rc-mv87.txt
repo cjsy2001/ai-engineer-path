@@ -1,0 +1,33 @@
+vllm explicit truncation-side handling can cause excessive tokenizer resource consumption
+
+Severity: moderate
+Package: vllm (PyPI)
+Affected versions: >= 0.22.0, < 0.25.0
+First patched version: 0.25.0
+CVE ids: CVE-2026-59718
+
+## Summary
+
+An explicit prompt truncation side can cause the vLLM frontend to tokenize more text than the configured context requires.
+
+## Details
+
+The frontend performed truncation after tokenization when a request selected a truncation side explicitly. That path skipped an earlier text-length check, leaving the amount of tokenizer work dependent on the full prompt text.
+
+## Impact
+
+Excessive tokenizer work can consume frontend CPU and memory and delay or interrupt other requests.
+
+## Affected versions
+
+This affects `vllm` versions `>= 0.22.0, < 0.25.0`. The first fixed release is `0.25.0`.
+
+## Remediation
+
+Before tokenization, the frontend now trims the prompt text to a character bound derived from the model's input-token limit. It retains the requested side and performs exact token truncation afterward.
+
+## Related
+
+The explicit truncation-side option was introduced by [PR #43260](https://github.com/vllm-project/vllm/pull/43260).
+
+A fix for this was introduced in https://github.com/vllm-project/vllm/pull/47007.

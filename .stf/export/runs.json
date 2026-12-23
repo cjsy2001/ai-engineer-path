@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "completed_at": "2026-12-22T14:39:36Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-001-20261221-1",
+    "seq": 1,
+    "session_id": "639b617e-e379-47f5-8928-3bcc6988a992",
+    "started_at": "2026-12-21T23:04:02Z",
+    "status": "completed",
+    "summary": "Spec 001 taken through specify, clarify, plan and tasks (38 tasks imported); session gate set, analyze pending in a fresh session."
+  },
+  {
+    "completed_at": "2026-12-22T14:46:01Z",
+    "kind": "analyze",
+    "run_key": "analyze-001-20261222-1",
+    "seq": 1,
+    "session_id": "1c0d45a4-2648-4a66-bedf-1ca6acb31db9",
+    "started_at": "2026-12-22T14:42:17Z",
+    "status": "completed",
+    "summary": "Analyze ran and failed the gate: health 62, 0 High, 7 Medium, 10 Low. Spec 001 reopened to plan. Report in analysis/cross-artifact-analysis-2026-12-22.md"
+  },
+  {
+    "completed_at": "2026-12-22T15:29:14Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-001-20261222-1",
+    "seq": 1,
+    "session_id": "1c0d45a4-2648-4a66-bedf-1ca6acb31db9",
+    "started_at": "2026-12-22T15:17:52Z",
+    "status": "completed",
+    "summary": "Revised plan, research, data model, contracts and tasks for spec 001 after the failed analyze (F-01 to F-16); D-007 to D-009 recorded; plan and tasks advanced; session gate set for analyze"
+  },
+  {
+    "completed_at": "2026-12-22T15:40:40Z",
+    "kind": "analyze",
+    "run_key": "analyze-001-20261222-2",
+    "seq": 1,
+    "session_id": "8ab56a58-7f92-4969-9fb3-dc63c7c7c95b",
+    "started_at": "2026-12-22T15:34:57Z",
+    "status": "completed",
+    "summary": "Second analyze of spec 001: fail, health 76, 0 High, 2 Medium (G-01 500 path outside the middleware, G-02 pytest cannot import exercises), 16 Low. Reopened plan. Report: analysis/cross-artifact-analysis-2026-12-22-2.md"
+  },
+  {
+    "completed_at": "2026-12-22T15:44:20Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-001-20261222-2",
+    "seq": 1,
+    "session_id": "8ab56a58-7f92-4969-9fb3-dc63c7c7c95b",
+    "started_at": "2026-12-22T15:40:40Z",
+    "status": "completed",
+    "summary": "Revised plan.md, research.md, data-model.md, contracts/openapi.yaml and tasks.md for G-01 to G-16 and G-18 of the second analyze; D-010 recorded; plan and tasks re-hashed; gate set for a third analyze. spec.md unchanged (G-17 open)."
+  },
+  {
+    "completed_at": "2026-12-22T16:03:27Z",
+    "kind": "analyze",
+    "run_key": "analyze-001-20261222-3",
+    "seq": 1,
+    "session_id": "b57fd440-248e-40cc-a3cf-9373396eb78e",
+    "started_at": "2026-12-22T15:59:17Z",
+    "status": "completed",
+    "summary": "Third analyze of spec 001 passed: health 88, 0 High, 0 Medium, 12 Low (H-01 to H-12); spec is done and ready for implementation"
+  },
+  {
+    "completed_at": "2026-12-22T17:26:40Z",
+    "kind": "implement",
+    "run_key": "implement-001-20261222-1",
+    "seq": 1,
+    "session_id": "b57fd440-248e-40cc-a3cf-9373396eb78e",
+    "started_at": "2026-12-22T17:19:27Z",
+    "status": "completed",
+    "summary": "Spec 001: T001 to T003 and T005 to T011 done (10 of 38); Phases 1 and 3 complete, Phase 2 partial (T004 needs a key); 101 tests pass, lint clean; nothing committed"
+  },
+  {
+    "completed_at": "2026-12-22T22:07:20Z",
+    "kind": "implement",
+    "run_key": "implement-001-20261222-2",
+    "seq": 1,
+    "session_id": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
+    "started_at": "2026-12-22T19:43:22Z",
+    "status": "completed",
+    "summary": "Spec 001: T004 and T012 to T037 captured (36 of 38 done); T027 blocked on SC-009 (7 of 10) and T038 blocked on the user's decisions for SC-009 and SC-010 and on a pull request for CI. Gates pass at 6248239: 448 tests, lint, full-history gitleaks. Live cost USD 0.513784 from six separate runs."
+  },
+  {
+    "completed_at": "2026-12-22T22:32:00Z",
+    "kind": "implement",
+    "run_key": "implement-001-20261222-3",
+    "seq": 1,
+    "session_id": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
+    "started_at": "2026-12-22T22:28:25Z",
+    "status": "completed",
+    "summary": "T027 done under D-012 (bge-base, 9 of 10, SC-009 met); T028 and T036 re-captured; CI lint failure fixed (import order hidden by a stale ruff cache); draft PR 1 open with lint-and-test and gitleaks passing. T038 stays blocked until SC-010 is amended through the lifecycle."
+  },
+  {
+    "completed_at": "2026-12-22T22:33:09Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-001-20261222-3",
+    "seq": 1,
+    "session_id": "c4e8dc9a-633e-4372-bb3a-2d37df35ad96",
+    "started_at": "2026-12-22T22:32:01Z",
+    "status": "completed",
+    "summary": "Spec 001 reopened at specify for an amendment after implementation: SC-010 reworded (D-013), research R-09 and R-14, plan risk R2 and two task lines brought in line with D-012 and D-013; phases specify to tasks advanced; analyze gate set for a fresh session."
+  },
+  {
+    "completed_at": "2026-12-22T22:39:30Z",
+    "kind": "analyze",
+    "run_key": "analyze-001-20261222-4",
+    "seq": 1,
+    "session_id": "bde86d94-1fcf-43e2-ac88-04e702d5262f",
+    "started_at": "2026-12-22T22:37:42Z",
+    "status": "completed",
+    "summary": "Fourth analyze of spec 001 passed: score 88, 0 High, 2 Medium (I-01, I-02: hallucination.py message, its test and notes/hallucination.md still state the old SC-010), 4 Low. Phase is done."
+  },
+  {
+    "completed_at": "2026-12-22T22:46:32Z",
+    "kind": "implement",
+    "run_key": "implement-001-20261222-4",
+    "seq": 1,
+    "session_id": "bde86d94-1fcf-43e2-ac88-04e702d5262f",
+    "started_at": "2026-12-22T22:44:15Z",
+    "status": "completed",
+    "summary": "T038 captured: I-01, I-02 and I-05 fixed, gates pass (449 tests, lint clean, gitleaks clean), SC-001 to SC-013 checked. Spec 001 is 38 of 38 done. The changes are uncommitted and unpushed, waiting for the user."
+  }
+]

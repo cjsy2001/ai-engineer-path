@@ -1,16 +1,41 @@
 [
   {
-    "artefacts": {},
+    "artefacts": {
+      "analyze": {
+        "specs/001-ai-engineer-path/analysis/cross-artifact-analysis-2026-12-22-4.md": "eab9e4d017a40fdfe0920d48ff9b59f87676b8b38d71e90a88ab8daf23376ef5"
+      },
+      "clarify": {
+        "specs/001-ai-engineer-path/spec.md": "f2bce22b79ad48b868e1a7091f6275c81338a3e98079bb11455fafd41e5ed564"
+      },
+      "plan": {
+        "specs/001-ai-engineer-path/contracts/advisory-extraction.schema.json": "a04bf18d3f1070663519077bdddb50b8fe0289d90d50d31f5f41d3e3e1452336",
+        "specs/001-ai-engineer-path/contracts/openapi.yaml": "00b5acb042cb01b3418947fc739f36d5773150ef253bdff196b2ba32ed3a448e",
+        "specs/001-ai-engineer-path/data-model.md": "91b15103a3a7ae971ebf2c45adf1027f04be0318b788fdbed1bfec8f6fde44fd",
+        "specs/001-ai-engineer-path/plan.md": "ec5db735c0240789f6c50ed6177c550475158e7320acfd21eb9f9f8e35d40abd",
+        "specs/001-ai-engineer-path/research.md": "67e76bbf65c491a5cfd607d1227a51f059f478ae9ff3475d413d64004507007d"
+      },
+      "specify": {
+        "specs/001-ai-engineer-path/spec.md": "f2bce22b79ad48b868e1a7091f6275c81338a3e98079bb11455fafd41e5ed564"
+      },
+      "tasks": {
+        "specs/001-ai-engineer-path/tasks.md": "1ed2fe64ebc08e802cf791f5a20d0dd87976192c9816713d5f63494846a383c6"
+      }
+    },
     "created_at": "2026-12-21T22:28:49Z",
     "gate": null,
-    "health": null,
+    "health": {
+      "at": "2026-12-22T22:39:25Z",
+      "highFindings": 0,
+      "report": "specs/001-ai-engineer-path/analysis/cross-artifact-analysis-2026-12-22-4.md",
+      "score": 88
+    },
     "moved": null,
-    "phase": "specify",
+    "phase": "done",
     "seq": 1,
     "slug": "ai-engineer-path",
     "summary": "A learning path to AI engineering: model foundations, a hand-written agent loop, RAG, agent systems with memory, MCP and skills, evals and delivery, and LLM security. Every task closes with running code and a short note.",
     "title": "Foundations",
-    "updated_at": "2026-12-21T22:28:49Z"
+    "updated_at": "2026-12-22T22:39:25Z"
   },
   {
     "artefacts": {},

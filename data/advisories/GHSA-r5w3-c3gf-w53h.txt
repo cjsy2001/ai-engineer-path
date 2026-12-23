@@ -1,0 +1,9 @@
+YamlDotNet: recursive node hashing can cause stack exhaustion
+
+Severity: high
+Package: YamlDotNet (NuGet)
+Affected versions: < 18.1.2
+First patched version: 18.1.2
+CVE ids: CVE-2026-142212
+
+YamlDotNet before 18.1.2 contains an uncontrolled recursion vulnerability in YamlSequenceNode and YamlMappingNode GetHashCode that allows unauthenticated remote attackers to crash applications using YamlStream.Load. Attackers can supply a tiny YAML document with a self-aliasing anchored sequence used as a mapping key, triggering an uncatchable StackOverflowException that terminates the hosting process.

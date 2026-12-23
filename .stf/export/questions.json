@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "context": "Blocks FR-007 (real client implementation) and the cost check in NFR-004.",
+    "created_at": "2026-12-21T23:04:55Z",
+    "local_id": "OQ-001",
+    "question": "Which model provider does the Foundations service call (for example the Claude API, Azure OpenAI, or a local model), and is a credential for it already available?",
+    "resolution": "The Foundations service's real model client (FR-007) calls the Claude API, with one API key read from a gitignored .env.",
+    "resolved_by": "D-001",
+    "seq": 1,
+    "spec_ref": "Q-001",
+    "status": "resolved",
+    "updated_at": "2026-12-21T23:11:09Z"
+  },
+  {
+    "context": "Blocks FR-012. The choice also sets the starting point for spec 003.",
+    "created_at": "2026-12-21T23:04:56Z",
+    "local_id": "OQ-002",
+    "question": "Where are embeddings computed for the embedding exercise (FR-012): a local open-source embedding model, or a hosted embedding API that may need a second provider and credential?",
+    "resolution": "The embedding exercise (FR-012) computes embeddings with an open-source embedding model run on the local machine, with no hosted embedding API and no second credential.",
+    "resolved_by": "D-002",
+    "seq": 1,
+    "spec_ref": "Q-002",
+    "status": "resolved",
+    "updated_at": "2026-12-21T23:11:12Z"
+  },
+  {
+    "context": "Blocks FR-003 (the published schema) and the labelled set for FR-014.",
+    "created_at": "2026-12-21T23:04:56Z",
+    "local_id": "OQ-003",
+    "question": "Which document type and fields does the extraction task cover: a security-themed task that fits the portfolio (for example fields from a security advisory), or a neutral one?",
+    "resolution": "The extraction endpoint (FR-003) takes the text of a public security advisory and returns product, affected versions, severity, CVE ids and fix version.",
+    "resolved_by": "D-003",
+    "seq": 1,
+    "spec_ref": "Q-003",
+    "status": "resolved",
+    "updated_at": "2026-12-21T23:11:15Z"
+  }
+]

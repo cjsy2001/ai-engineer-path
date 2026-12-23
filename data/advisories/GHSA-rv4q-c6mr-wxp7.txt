@@ -1,0 +1,39 @@
+OpenDJ has unauthenticated stack exhaustion when decoding an LDAP search filter (DoS)
+
+Severity: high
+Package: org.openidentityplatform.opendj:opendj-core (Maven)
+Affected versions: < 5.1.2
+First patched version: 5.1.2
+CVE ids: CVE-2026-62366
+
+## Summary
+
+The LDAP search-filter BER decoder recurses over nested `AND`/`OR`/`NOT`
+components without a depth limit. The existing nesting limit is enforced only
+during filter *evaluation*, which runs **after** decoding. An unauthenticated
+client can send a single small `SearchRequest` with a deeply nested filter that
+overflows the JVM stack (`StackOverflowError`) at message-decode time, before
+any authorization check.
+
+## Impact
+
+Because `StackOverflowError` is an `Error` rather than an `Exception`, it
+bypasses the normal catch blocks and kills the shared request-handler thread. A
+few crafted requests can take the LDAP/LDAPS listener offline until the server
+is restarted. Availability impact only — no disclosure or modification of data.
+
+## Exploitation conditions
+
+Network access to the LDAP(S) port. No authentication and no pre-existing
+directory data are required.
+
+## Remediation
+
+Upgrade to the patched build. The decoder now bounds filter nesting depth (the
+same limit already applied during evaluation) and rejects excess nesting as a
+protocol error; error handling was additionally hardened so such a failure can
+no longer take down the request-handler thread.
+
+## Workaround
+
+Restrict network access to the LDAP/LDAPS ports until the patch is applied.

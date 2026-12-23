@@ -1,0 +1,47 @@
+DevGuard: Missing server-side validation of dependency-proxy "Minimum release age" allows silently disabling the cooldown supply-chain protection
+
+Severity: moderate
+Package: github.com/l3montree-dev/devguard (Go)
+Affected versions: < 1.9.1
+First patched version: 1.9.1
+CVE ids: CVE-2026-77527
+
+### Impact
+
+The “Minimum release age” (cooldown period) of the dependency proxy / dependency firewall
+is a supply-chain protection: it blocks package versions that were published more recently
+than the configured number of hours, mitigating attacks that rely on freshly published
+malicious package versions. The value is range-checked only in the UI (`min={0}`) and is
+not validated server-side.
+
+As a result, a value of `-1` (or `0`) submitted via the API is accepted, stored, and
+displayed as the "Minimum release age", but **causes every cooldown check to be skipped**,
+silently nullifying the protection.
+
+**Who is impacted:** DevGuard deployments that rely on the dependency proxy's
+"Minimum release age" cooldown as a supply-chain defense.
+
+### Preconditions
+
+- An authenticated account permitted to update the dependency-proxy configuration for the
+  target organization/project/asset.
+
+### Patches
+
+https://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde
+
+### Workarounds
+
+None.
+
+### Related
+
+- Affected source:
+  - `controllers/dependencyfirewall/controller.go:78-81` (`MinReleaseAge int`, no range)
+  - `controllers/dependencyfirewall/controller.go:312-319` (`LoadConfigs`, no bounds check)
+  - Enforcement gated on `> 0`: `controllers/dependencyfirewall/golang.go:185,227,303`,
+    `npm.go:169,210,311`, `python.go:178`
+    
+### Credit
+
+A huge thank you to [Laokoon Security](https://laokoon-security.com/) for finding and responsibly reporting this vulnerability as part of a joint penetration test!

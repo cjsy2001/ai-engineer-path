@@ -1,0 +1,24 @@
+{"id": "GHSA-479r-gv45-rqj9", "expected": {"product": "github.com/l3montree-dev/devguard", "affected_versions": ["<1.9.1"], "severity": "medium", "cve_ids": ["CVE-2026-77527"], "fix_version": "1.9.1"}}
+{"id": "GHSA-4fjg-2h4q-fwg3", "expected": {"product": "github.com/cli/cli/v2", "affected_versions": ["<2.97.0"], "severity": "low", "cve_ids": ["CVE-2026-64653"], "fix_version": "2.97.0"}}
+{"id": "GHSA-4mjw-xr5x-prpc", "expected": {"product": "Apache.NMS.AMQP", "affected_versions": ["<2.4.0"], "severity": "critical", "cve_ids": ["CVE-2025-54539"], "fix_version": "2.4.0"}}
+{"id": "GHSA-4pxc-9x5p-39fc", "expected": {"product": "@circleci/mcp-server-circleci", "affected_versions": ["<0.19.1"], "severity": "high", "cve_ids": ["CVE-2026-95857"], "fix_version": "0.19.1"}}
+{"id": "GHSA-5rg2-xv9j-gv5p", "expected": {"product": "nimiq-primitives", "affected_versions": ["<1.6.0"], "severity": "low", "cve_ids": ["CVE-2026-54542"], "fix_version": "1.6.0"}}
+{"id": "GHSA-6wmf-3r64-vcwv", "expected": {"product": "crass", "affected_versions": ["<1.0.7"], "severity": "high", "cve_ids": ["CVE-2026-61845"], "fix_version": "1.0.7"}}
+{"id": "GHSA-8g3h-c45c-7pg3", "expected": {"product": "ultrajson", "affected_versions": [">=4.2.0, <6.0.0"], "severity": "low", "cve_ids": ["CVE-2026-145573"], "fix_version": "6.0.0"}}
+{"id": "GHSA-97x5-8pm7-xfp7", "expected": {"product": "org.openidentityplatform.opendj:opendj-dsml-servlet", "affected_versions": [">=5.1.2, <5.2.0"], "severity": "medium", "cve_ids": ["CVE-2026-102648"], "fix_version": "5.2.0"}}
+{"id": "GHSA-984c-w4rc-mv87", "expected": {"product": "vllm", "affected_versions": [">=0.22.0, <0.25.0"], "severity": "medium", "cve_ids": ["CVE-2026-59718"], "fix_version": "0.25.0"}}
+{"id": "GHSA-g38r-8gmr-ghrf", "expected": {"product": "mysten-metrics", "affected_versions": ["all versions"], "severity": "critical", "cve_ids": [], "fix_version": null}}
+{"id": "GHSA-gx55-p8g7-p3fh", "expected": {"product": "org.jenkins-ci.plugins:active-directory", "affected_versions": ["<2.41.2"], "severity": "low", "cve_ids": ["CVE-2026-57288"], "fix_version": "2.41.2"}}
+{"id": "GHSA-hmmp-q352-cg4j", "expected": {"product": "koa", "affected_versions": ["<=3.3.0"], "severity": "low", "cve_ids": ["CVE-2026-142247"], "fix_version": null}}
+{"id": "GHSA-hwp8-w8pv-xq8f", "expected": {"product": "github.com/go-openapi/swag/yamlutils", "affected_versions": ["<0.27.1"], "severity": "high", "cve_ids": ["CVE-2026-85280"], "fix_version": "0.27.1"}}
+{"id": "GHSA-m823-94r5-rmmj", "expected": {"product": "dragonfly", "affected_versions": ["<1.4.2"], "severity": "medium", "cve_ids": ["CVE-2026-97379"], "fix_version": "1.4.2"}}
+{"id": "GHSA-pjj3-3jg9-6632", "expected": {"product": "org.apache.struts:struts2-core", "affected_versions": [">=6.9.0, <6.10.0"], "severity": "critical", "cve_ids": ["CVE-2026-133649"], "fix_version": "6.10.0"}}
+{"id": "GHSA-qwr2-h49j-j5m8", "expected": {"product": "log4net", "affected_versions": [">=1.2.9, <3.6.0"], "severity": "medium", "cve_ids": ["CVE-2026-129512"], "fix_version": "3.6.0"}}
+{"id": "GHSA-r5w3-c3gf-w53h", "expected": {"product": "YamlDotNet", "affected_versions": ["<18.1.2"], "severity": "high", "cve_ids": ["CVE-2026-142212"], "fix_version": "18.1.2"}}
+{"id": "GHSA-rv4q-c6mr-wxp7", "expected": {"product": "org.openidentityplatform.opendj:opendj-core", "affected_versions": ["<5.1.2"], "severity": "high", "cve_ids": ["CVE-2026-62366"], "fix_version": "5.1.2"}}
+{"id": "GHSA-v773-3wx6-qc35", "expected": {"product": "protobufjs", "affected_versions": [">=8.2.0, <8.8.0"], "severity": "medium", "cve_ids": ["CVE-2026-137192"], "fix_version": "8.8.0"}}
+{"id": "GHSA-vxwm-8m4v-3m2w", "expected": {"product": "pypdf", "affected_versions": ["<7.2.0"], "severity": "high", "cve_ids": ["CVE-2026-150312"], "fix_version": "7.2.0"}}
+{"id": "GHSA-w757-4qv9-mghp", "expected": {"product": "openc3", "affected_versions": [">=5.0.6, <6.10.2"], "severity": "critical", "cve_ids": ["CVE-2025-68271"], "fix_version": "6.10.2"}}
+{"id": "GHSA-x24x-6cph-g679", "expected": {"product": "orjson", "affected_versions": [">=3.10.6, <=3.13.0"], "severity": "critical", "cve_ids": ["CVE-2026-120506"], "fix_version": null}}
+{"id": "GHSA-x786-6gw9-p85p", "expected": {"product": "node", "affected_versions": [">=26.0.0, <26.15.1"], "severity": "critical", "cve_ids": ["CVE-2026-143945"], "fix_version": "26.15.1"}}
+{"id": "GHSA-xj2x-f8qw-37mr", "expected": {"product": "bcrypt", "affected_versions": [">=0.19.0, <0.19.2"], "severity": "medium", "cve_ids": [], "fix_version": "0.19.2"}}

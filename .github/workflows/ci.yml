@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # astral-sh/setup-uv v10.4.2 = 36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      # (third-party action, pinned to the commit; resolved with git ls-remote on 2026-12-22)
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      # uv installs the Python version named in .python-version and the locked dependencies.
+      - name: install (locked)
+        run: uv sync --locked
+      - name: lint
+        run: uv run ruff check .
+      - name: format check
+        run: uv run ruff format --check .
+      # Offline suite: no credential and no network call to a model.
+      - name: tests
+        run: uv run pytest
