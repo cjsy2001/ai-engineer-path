@@ -155,22 +155,22 @@ Notes for every task:
 
 ## Phase 9: US7 See what a run did
 
-- [ ] T030 [US7] Write the trace tests in tests/agentloop/test_agent_trace.py (FR-022) {sonnet/medium}
+- [X] T030 [US7] Write the trace tests in tests/agentloop/test_agent_trace.py (FR-022) {sonnet/medium}
   - objective: fix the records of a run (SC-014)
   - plan: for a scripted run with two model calls, three tool calls of different outcomes and one `not_run`, assert one `model_call` record per model call, one `tool_call` record per call with the fields of data-model.md, exactly one `run` record and that it is last; assert `decision` and `rule` for an allowed, a denied and an unknown call; assert `cut` and `result_chars` for a cut result and that result text is not in any record; assert arguments are cut to `max_result_chars`; with a key set in AgentSettings, assert its value is in no record; assert the JSON Lines file holds the same records, one object per line; assert that `Trace()` mints a UUID4 hex `run_id`, that `Trace.in_dir(directory)` creates the directory and the file `<run_id>.jsonl`, and that `RunResult.run_id` is the trace's id
   - tests: `uv run pytest tests/agentloop/test_agent_trace.py -q` (fails until T031)
-- [ ] T031 [US7] Implement Trace in src/agentloop/trace.py, write the records from src/agentloop/loop.py and pass a trace in tests/agentloop/conftest.py (FR-022) {sonnet/high}
+- [X] T031 [US7] Implement Trace in src/agentloop/trace.py, write the records from src/agentloop/loop.py and pass a trace in tests/agentloop/conftest.py (FR-022) {sonnet/high}
   - objective: one structured record per model call, per tool call and per run
   - plan: Trace keeps records in memory and, when given a path, appends each as one JSON line; Trace mints `run_id` when created and has `in_dir(directory)`, as in data-model.md; add the required keyword argument `trace` to `run_agent`, with no default, and set `RunResult.run_id` from it; update the `run` fixture in tests/agentloop/conftest.py to pass a new `Trace()` when a test gives none; write the records at the points named in plan.md; the `run` record is written on every exit
   - tests: `uv run pytest tests/agentloop -q && make lint`
-- [ ] T032 [US7] Write the note in notes/agent-loop.md (FR-028) {sonnet/medium}
+- [X] T032 [US7] Write the note in notes/agent-loop.md (FR-028) {sonnet/medium}
   - objective: record what the loop, its limits, its error handling and its retries showed
   - plan: write the four headings from T016 to T023 and T030 to T031; include the table of API stop reasons and run stop reasons, what a step is, and why the tool calls of the last reply are not executed
   - tests: `for h in "## Result" "## What went wrong" "## How it was found" "## What the fix changed"; do test "$(grep -c "^$h$" notes/agent-loop.md)" = 1 || exit 1; done`
 
 ## Phase 10: US8 Measure the loop on fixed tasks
 
-- [ ] T033 [US8] Write the command tests in tests/agentloop/test_agent_cli.py (FR-025) {sonnet/high}
+- [~] T033 [US8] Write the command tests in tests/agentloop/test_agent_cli.py (FR-025) {sonnet/high}
   - objective: fix the command's arguments, output and exit codes
   - plan: call `cli.main(argv, model=ScriptedModel(...))` with tmp_path roots; assert the printed answer, stop reason, steps, tool calls, token counts and trace path; exit code 0 for `completed` and 1 for `step_limit`; exit code 2 and one line on stderr for a missing task, an `--approve` name that is not a registered tool, a missing credential when no model is injected, and a trace directory that cannot be created; `--approve write_triage_note` lets the note tool run and without it the call is denied when stdin is not a terminal; `--no-trace` writes no file; `--max-steps` overrides the setting
   - tests: `uv run pytest tests/agentloop/test_agent_cli.py -q` (fails until T034)

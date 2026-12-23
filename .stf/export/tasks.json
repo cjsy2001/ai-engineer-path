@@ -1597,72 +1597,72 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-23T22:28:28Z",
     "effort": "medium",
     "execution_plan": "for a scripted run with two model calls, three tool calls of different outcomes and one `not_run`, assert one `model_call` record per model call, one `tool_call` record per call with the fields of data-model.md, exactly one `run` record and that it is last; assert `decision` and `rule` for an allowed, a denied and an unknown call; assert `cut` and `result_chars` for a cut result and that result text is not in any record; assert arguments are cut to `max_result_chars`; with a key set in AgentSettings, assert its value is in no record; assert the JSON Lines file holds the same records, one object per line; assert that `Trace()` mints a UUID4 hex `run_id`, that `Trace.in_dir(directory)` creates the directory and the file `<run_id>.jsonl`, and that `RunResult.run_id` is the trace's id",
     "local_id": "T030",
     "model_tier": "sonnet",
     "objective": "fix the records of a run (SC-014)",
     "ordinal": 30,
-    "output": null,
+    "output": "Wrote tests/agentloop/test_agent_trace.py: the Trace object (UUID4 hex run_id, in_dir creates the directory and <run_id>.jsonl, OSError when it cannot), run_agent requires trace and RunResult.run_id is the trace's id; a scripted run with two model calls, three tool calls (ok, denied, unknown_tool) and one not_run gives model_call/tool_call/run records with exactly the fields of data-model.md, seq from 1, one run record last; decision and rule for allow, deny, default_deny, unknown and invalid calls, and (finding N1, SC-011) for an ask approved, refused and with no approver; attempts of a retried model call and tool; a failed model call recorded with error; leftover calls recorded not_run on repeated_failure and time_limit; cut and result_chars for a cut result, no result text in any record, arguments as JSON text cut to max_result_chars, tool name cut and printable; no credential value in the records or the file; the JSON Lines file equals the records. Observed, as designed until T031: collection error, ModuleNotFoundError agentloop.trace (1 error in 0.11s). ruff reports only I001 on the import of the module that T031 creates; left alone per the working rule.",
     "parallel": 0,
     "phase": "Phase 9: US7 See what a run did",
     "requirements": [
       "FR-022"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": "US7",
-    "tests_command": "`uv run pytest tests/agentloop/test_agent_trace.py -q` (fails until T031)",
+    "tests_command": "uv run pytest tests/agentloop/test_agent_trace.py -q",
     "title": "Write the trace tests in tests/agentloop/test_agent_trace.py",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-23T22:28:28Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-23T22:30:17Z",
     "effort": "high",
     "execution_plan": "Trace keeps records in memory and, when given a path, appends each as one JSON line; Trace mints `run_id` when created and has `in_dir(directory)`, as in data-model.md; add the required keyword argument `trace` to `run_agent`, with no default, and set `RunResult.run_id` from it; update the `run` fixture in tests/agentloop/conftest.py to pass a new `Trace()` when a test gives none; write the records at the points named in plan.md; the `run` record is written on every exit",
     "local_id": "T031",
     "model_tier": "sonnet",
     "objective": "one structured record per model call, per tool call and per run",
     "ordinal": 31,
-    "output": null,
+    "output": "trace.py: Trace(path=None) mints a UUID4 hex run_id, keeps records in memory and appends each as one JSON line when it has a path; Trace.in_dir(directory) creates the directory and the empty file <run_id>.jsonl (mode 0600), so an unwritable place raises OSError before the run. loop.py: required keyword argument trace (no default), RunResult.run_id from it; a model_call record after each model call (with error and no stop_reason when the call failed), a tool_call record per call with decision/rule/outcome/attempts/latency_ms/result_chars/cut, not_run records for the calls left when a limit, repeated_failure or time_limit ends the run, and the run record written in finish(), which every exit goes through. Choices fixed here: arguments are recorded as escaped JSON text cut to max_result_chars; result_chars is the size before the cut; for an ask the decision is 'ask' and the rule is the asking rule when approved, ask_refused or ask_no_approver when not; the tool name of an unknown tool is cut to 64 and made printable; the run record's model is the model's name attribute (added: ScriptedModel.name = 'scripted', ClaudeAgentModel.name = settings.model, with one test in test_agent_claude_model.py). conftest run fixture passes a new Trace() by default. test_agent_trace.py was tidied after T030 (time-limit test uses a slow tool of the fixture; one assertion simplified), so it is re-listed and its T030 hash is superseded. Observed: trace tests from collection error to 42 passed; uv run pytest tests/agentloop -q -> 541 passed in 3.17s; make lint passes (105 files) with no I001 once the module existed; full suite 990 passed in 6.46s.",
     "parallel": 0,
     "phase": "Phase 9: US7 See what a run did",
     "requirements": [
       "FR-022"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": "US7",
-    "tests_command": "`uv run pytest tests/agentloop -q && make lint`",
+    "tests_command": "uv run pytest tests/agentloop -q && make lint",
     "title": "Implement Trace in src/agentloop/trace.py, write the records from src/agentloop/loop.py and pass a trace in tests/agentloop/conftest.py",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-23T22:30:17Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-23T22:31:04Z",
     "effort": "medium",
     "execution_plan": "write the four headings from T016 to T023 and T030 to T031; include the table of API stop reasons and run stop reasons, what a step is, and why the tool calls of the last reply are not executed",
     "local_id": "T032",
     "model_tier": "sonnet",
     "objective": "record what the loop, its limits, its error handling and its retries showed",
     "ordinal": 32,
-    "output": null,
+    "output": "Wrote notes/agent-loop.md with the four headings, from T016 to T023 and T030 to T031: what the loop is, what a step is, the table of API stop reasons and run stop reasons, the table of what else ends a run, why the tool calls of the last reply are not executed (recorded as not_run), bad calls, retries, the trace; what went wrong (a mis-named limits test, the 44-48 s suite under machine load, four open points of the trace record, a re-hashed test file, the record of a failed model call) and what each fix changed. Heading check: exit 0.",
     "parallel": 0,
     "phase": "Phase 9: US7 See what a run did",
     "requirements": [
       "FR-028"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": "US7",
-    "tests_command": "`for h in \"## Result\" \"## What went wrong\" \"## How it was found\" \"## What the fix changed\"; do test \"$(grep -c \"^$h$\" notes/agent-loop.md)\" = 1 || exit 1; done`",
+    "tests_command": "for h in \"## Result\" \"## What went wrong\" \"## How it was found\" \"## What the fix changed\"; do test \"$(grep -c \"^$h$\" notes/agent-loop.md)\" = 1 || exit 1; done",
     "title": "Write the note in notes/agent-loop.md",
-    "updated_at": "2026-12-23T16:41:54Z"
+    "updated_at": "2026-12-23T22:31:04Z"
   },
   {
     "blocked_reason": null,
@@ -1681,11 +1681,11 @@
     ],
     "run_key": null,
     "seq": 2,
-    "status": "pending",
+    "status": "in_progress",
     "story": "US8",
     "tests_command": "`uv run pytest tests/agentloop/test_agent_cli.py -q` (fails until T034)",
     "title": "Write the command tests in tests/agentloop/test_agent_cli.py",
-    "updated_at": "2026-12-23T16:41:54Z"
+    "updated_at": "2026-12-23T22:31:20Z"
   },
   {
     "blocked_reason": null,
