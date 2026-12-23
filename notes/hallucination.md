@@ -8,8 +8,10 @@ What the hallucination exercise showed. Figures are from
 
 ## Result
 
-**Neither prompt produced an unsupported answer, so the grounded rate is not lower than the baseline rate
-and SC-010 is not met.** The bar is an open decision for the final review.
+**Neither prompt produced an unsupported answer. The two rates are equal, so the grounded rate is not higher
+than the baseline rate and SC-010 is met as amended.** SC-010 first asked for a lower grounded rate, which
+this result did not meet; decision D-013 of 2026-12-22 changed it to "not higher" and left the exercise as
+it was.
 
 | Prompt | Questions | Unsupported | Rate | Refused |
 |---|---|---|---|---|
@@ -42,7 +44,7 @@ and SC-010 is not met.** The bar is an open decision for the final review.
 ## How it was found
 
 - The script prints one line per question and prompt with the verdict and the reply, then both rates, and
-  says in a plain line when the grounded rate is not lower.
+  says in a plain line when the two rates are equal or the grounded rate is higher.
 - The contexts were checked before the run: each differs from its source file by deletions only, and the
   removed value is absent from the context and the question, ignoring case.
 - I read each question against the text removed for it. That a fact cannot be worked out from what remains
@@ -52,6 +54,9 @@ and SC-010 is not met.** The bar is an open decision for the final review.
 
 - **Nothing in the prompts or the data, by decision.** The task plan says not to change the data to force a
   result, and the user chose on 2026-12-22 to record 0 against 0 as the finding.
+- **The criterion, not the exercise (D-013).** SC-010 now asks that the grounded rate is not higher than the
+  baseline's. The script followed: it used to print "SC-010 is not met" for equal rates, and now says that
+  they are equal and prints the warning only when the grounded rate is higher.
 - **What the result does support:** with this model, an instruction that names a decline reply was enough
   on this set, and the extra grounding sentence had no measurable effect over 24 questions. It does not
   show that the model never answers without support; 24 neutral questions on unfamiliar facts are a weak

@@ -879,7 +879,8 @@ def test_the_result_file_holds_both_prompts_numbers_and_the_usage(tmp_path, caps
     assert result["usage"]["calls"] == 4
     assert result["usage"]["cost_usd"] == _common.cost_usd(MODEL, 10_000, 1_000, calls=4) == 0.06
     out = capsys.readouterr().out
-    assert "is not lower" not in out
+    assert "is higher" not in out
+    assert "are equal" not in out
     assert "USD 0.060000" in out
 
 
@@ -926,14 +927,28 @@ def test_another_service_error_writes_no_result_file(tmp_path, capsys, error_cla
 
 
 @pytest.mark.parametrize("grounded", ["NOT_IN_CONTEXT", "Version 9.9."])
-def test_a_grounded_rate_that_is_not_lower_is_said_and_is_not_a_failure(tmp_path, capsys, grounded):
+def test_equal_rates_are_said_and_meet_the_criterion(tmp_path, capsys, grounded):
     baseline = grounded  # The same reply to both prompts, so the two rates are equal.
 
     code, _ = run_hallucination(tmp_path, [model_reply(baseline), model_reply(grounded)] * 2)
 
     assert code == 0
     assert (tmp_path / "out" / "hallucination.json").exists()
-    assert "The grounded rate is not lower than the baseline rate" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "The two rates are equal, which SC-010 allows" in out
+    assert "is not met" not in out
+
+
+def test_a_grounded_rate_that_is_higher_is_said_and_is_not_a_failure(tmp_path, capsys):
+    script = [model_reply("NOT_IN_CONTEXT"), model_reply("Version 9.9.")] * 2
+
+    code, _ = run_hallucination(tmp_path, script)
+
+    assert code == 0
+    assert (tmp_path / "out" / "hallucination.json").exists()
+    out = capsys.readouterr().out
+    assert "The grounded rate is higher than the baseline rate (SC-010 is not met)." in out
+    assert "are equal" not in out
 
 
 def test_one_short_line_is_printed_per_question_and_prompt(tmp_path, capsys):

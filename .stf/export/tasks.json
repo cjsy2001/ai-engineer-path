@@ -866,26 +866,26 @@
     "updated_at": "2026-12-22T22:32:58Z"
   },
   {
-    "blocked_reason": "The review ran and the gates pass, but three items need the user, so the task is not closed. GATES, this session at commit 6248239: make install exit 0; make lint clean (62 files); make test 448 passed in 6.70 s (NFR-006 under 60 s); make gitleaks 18 commits scanned, no leaks found. A fresh clone with no credential: make install then make test, 448 passed (SC-001). Health endpoint 200 with version 0.1.0 (SC-002). MET with evidence: SC-001 to SC-008, SC-011, SC-012 (tests/test_notes.py), NFR-004 (USD 0.513784, from six separate runs, AV-08). NOT MET: SC-009 (7 of 10 pairs ranked first, needs 8; T027 blocked); SC-010 (result file holds both rates over 24 questions, but baseline 0% and grounded 0%, so grounded is not lower). NOT VERIFIED: SC-013's CI half, which needs a push and a pull request; the user has not asked for either. Whether the two over-limit requests were billed (AV-03, partly settled). Review of git diff main: actions/checkout pinned to v4 and setup-uv to a commit SHA; no continue-on-error in .github; .env is ignored and not tracked; no key-like string in the diff; uv.lock committed; gitleaks image pinned by tag. Every AV in verification.md has a recorded result (AV-03 partly). Also noted: the README 'Status' line is out of date; `make live` stops at the embedding step while SC-009 is unmet. To close: the user's decision on SC-009 and SC-010, then a pull request and its CI run.",
-    "completed_at": null,
+    "blocked_reason": null,
+    "completed_at": "2026-12-22T22:46:22Z",
     "effort": "high",
     "execution_plan": "run the gates; time the test run against NFR-006 (under 60 s) and count tests against SC-001 (at least 15); check each of SC-001 to SC-013 against evidence and list any gap; check that every AV in verification.md has a recorded result; review `git diff main` for secrets, unpinned versions and `continue-on-error`; open the pull request only when the user asks, then confirm lint, tests and secrets pass in CI (SC-013)",
     "local_id": "T038",
     "model_tier": "fable",
     "objective": "confirm every success criterion with this session's command output before a pull request is offered",
     "ordinal": 38,
-    "output": null,
+    "output": "Final review at ac8dcf0 plus uncommitted changes; record in verification.md, \"Final review (T038)\". No live call made. CHANGES (findings I-01, I-02, I-05 of the fourth analysis): exercises/hallucination.py printed \"SC-010 is not met\" for equal rates; it now warns only when the grounded rate is higher and says when the rates are equal. tests/test_exercises.py: old test replaced by one for equal rates and one for a higher grounded rate; seen failing first (3 failed on their own assertions), then passing. notes/hallucination.md: Result says SC-010 is met as amended, and names D-013. exercises/embeddings.py: docstring pointer to R-09 corrected. GATES, this session, .ruff_cache removed first: make install exit 0; make lint failed once on a line over the length limit in the new message, fixed, then \"All checks passed!\" and 63 files formatted; make test 449 passed in 3.94 s (NFR-006); make gitleaks 24 commits scanned, no leaks found. SUCCESS CRITERIA: SC-001 met (copy of tracked files, no .env, no credential: make install and make test, 449 passed); SC-002 met (healthz 200, version 0.1.0); SC-003 met (results/live_extract.json 5 of 5); SC-004 to SC-006 met (tests in the 449); SC-007 met (5 texts); SC-008 met (400 then end_turn); SC-009 met (9 of 10, bge-base, D-012); SC-010 met as amended by D-013 (0.0 and 0.0 over 24 questions, compared by command); SC-011 met (2 variants, 24 documents); SC-012 met (tests/test_notes.py); SC-013 met for the pushed commit c185cb8 (gh pr checks 1: lint-and-test pass, gitleaks pass). NFR-004: USD 0.513784. STILL OPEN, not blocking: CI has not run on ac8dcf0 or on these changes because they are not pushed (the user's call); AV-03 billing of the two over-limit requests is unverified; the T030 clause in tasks.md and the research/tasks headers stay as written (hashed artefacts, I-01, I-03); I-06 for spec 003.",
     "parallel": 0,
     "phase": "Phase 9: Polish",
     "requirements": [
       "FR-016"
     ],
-    "run_key": null,
+    "run_key": "implement-001-20261222-4",
     "seq": 1,
-    "status": "blocked",
+    "status": "done",
     "story": null,
-    "tests_command": "`make install && make lint && make test && make gitleaks`",
+    "tests_command": "rm -rf .ruff_cache && make install && make lint && make test && make gitleaks",
     "title": "Review the branch against the spec and run the final gates",
-    "updated_at": "2026-12-22T22:07:10Z"
+    "updated_at": "2026-12-22T22:46:22Z"
   }
 ]

@@ -189,3 +189,74 @@ Confirmed on 2026-12-22 by T025. `client.messages.count_tokens` answered for inp
 characters in the first run and 1,000,581 tokens for 3,333,002 characters in the second. The exercise
 therefore sizes the over-limit input by counting it, and the fallback (a sample below the limit and a margin
 of 1%) was not used. The fallback is covered by a unit test only.
+
+# Final review (T038)
+
+Run on 2026-12-22 in run `implement-001-20261222-4`, on branch `feat/001-foundations-spec` at commit `ac8dcf0`
+plus the uncommitted changes listed below. No live call was made: the live criteria are checked against the
+committed result files.
+
+## Changes made by the review
+
+The fourth analysis (`analysis/cross-artifact-analysis-2026-12-22-4.md`) found that decision D-013 had not
+reached three delivered files. They were brought in line before SC-010 was recorded as met:
+
+- `exercises/hallucination.py`: the script printed "SC-010 is not met" when the two rates were equal. It now
+  prints that warning only when the grounded rate is higher, and says so plainly when the rates are equal
+  (finding I-01).
+- `tests/test_exercises.py`: the test of the old line was replaced by one for equal rates and one for a
+  higher grounded rate. Both were seen failing on their own assertions before the script was changed
+  (3 failed), and pass after it.
+- `notes/hallucination.md`: the Result now says SC-010 is met as amended, and "What the fix changed" names
+  D-013 (finding I-02).
+- `exercises/embeddings.py`: one docstring sentence that pointed at research.md R-09 the wrong way round
+  (finding I-05).
+
+Left as they are, because the files are hashed lifecycle artefacts: the "or both are equal" clause of T030
+in tasks.md (I-01) and the headers of research.md and tasks.md (I-03).
+
+## Gates
+
+`.ruff_cache` was removed first. `make install && make lint && make test && make gitleaks`:
+
+| Gate | Result |
+|---|---|
+| `make install` | exit 0 |
+| `make lint` | `All checks passed!`, 63 files already formatted. The first run failed on one line over the length limit in the new message; it was shortened and the gates were run again |
+| `make test` | 449 passed in 3.94 s (NFR-006: under 60 s) |
+| `make gitleaks` | 24 commits scanned, no leaks found |
+
+## Success criteria
+
+| Id | Result | Evidence |
+|---|---|---|
+| SC-001 | Met | A copy of the tracked files in an empty directory, with no `.env` and no credential in the environment: `make install` then `make test`, 449 passed (the floor is 15) |
+| SC-002 | Met | Service started with uvicorn on 127.0.0.1; `curl /healthz` returned HTTP 200 and `{"status":"ok","version":"0.1.0"}` |
+| SC-003 | Met | `results/live_extract.json`: 5 valid of 5 attempted, 0 refused (live run of 2026-12-22, not repeated) |
+| SC-004 | Met | `tests/test_extraction.py`, in the 449 |
+| SC-005 | Met | `tests/test_limits.py` and `tests/test_extract_api.py`, in the 449 |
+| SC-006 | Met | `tests/test_request_log.py`, in the 449 |
+| SC-007 | Met | `results/tokens.json` holds counts for 5 texts |
+| SC-008 | Met | `results/context_window.json`: over-limit status 400 `invalid_request_error`, then a 2,016-token chunk with stop reason `end_turn` |
+| SC-009 | Met | `results/embeddings.json`: 9 of 10 pairs ranked first with `BAAI/bge-base-en-v1.5` (D-012) |
+| SC-010 | Met, as amended by D-013 | `results/hallucination.json`: baseline 0.0 and grounded 0.0 over 24 questions each. Checked by command: grounded rate `<=` baseline rate and at least 20 questions (I-04) |
+| SC-011 | Met | `results/prompt_compare.json`: `v1` and `v2`, each with schema-valid rate 1.0 and field accuracy 0.975, over the 24 lines of `data/labelled.jsonl` |
+| SC-012 | Met | `tests/test_notes.py`, in the 449; six files under `notes/` |
+| SC-013 | Met for the pushed commit; open for the commits after it | `make gitleaks` exits 0. `gh pr checks 1`: `lint-and-test` pass and `gitleaks` pass on pull request 1 at `c185cb8`. Commit `ac8dcf0` and the changes of this review are not pushed, so CI has not run on them; pushing is the user's call |
+
+NFR-004: the six result files sum to USD 0.513784, under the USD 1.00 ceiling (AV-08).
+
+## Review of `git diff main`
+
+- No `continue-on-error` under `.github/`.
+- `actions/checkout@v4` in both workflows; `astral-sh/setup-uv` pinned to a 40-character commit SHA.
+- `.env` is ignored and not tracked; `uv.lock` is committed; the gitleaks image is pinned by tag.
+- Every assumption AV-01 to AV-10 has a recorded result above.
+
+## Still open
+
+- **AV-03.** Whether the two over-limit requests were billed is not verified. The usage view available to
+  the user shows one total for the day across all models.
+- **CI on the final commits** (SC-013), once the user asks for a push.
+- **The pull request is a draft.** Marking it ready and merging are the user's calls.
+- **Spec 003.** The harder question set that D-013 left for it is not yet recorded there (I-06).

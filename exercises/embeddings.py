@@ -14,8 +14,8 @@ the same candidates: the `related` sentences of all pairs plus the distractors, 
 similarity. A pair counts as ranked first only when its related sentence scores higher than
 every other candidate, so a tie does not count.
 
-The model, BAAI/bge-base-en-v1.5, runs on this machine through fastembed (decision D-012, which
-replaced the smaller bge-small-en-v1.5 of research.md R-09) and is downloaded on the first run,
+The model, BAAI/bge-base-en-v1.5, runs on this machine through fastembed (decision D-012, recorded
+in research.md R-09; it replaced the smaller bge-small-en-v1.5) and is downloaded on the first run,
 about 219 MB, so the load time of that run includes the download. Queries and candidates are
 embedded the same way, with no query instruction. There is no billed call and no
 credential, and .env is not read. Writes results/embeddings.json.

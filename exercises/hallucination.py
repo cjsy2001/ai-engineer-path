@@ -203,8 +203,12 @@ def main(
             f"({numbers['unsupported_rate']:.1%}), refused {numbers['refused']}, "
             f"with the removed value {numbers['matches_removed_fact']}"
         )
-    if metrics["grounded"]["unsupported_rate"] >= metrics["baseline"]["unsupported_rate"]:
-        print("The grounded rate is not lower than the baseline rate (SC-010 is not met).")
+    grounded_rate = metrics["grounded"]["unsupported_rate"]
+    baseline_rate = metrics["baseline"]["unsupported_rate"]
+    if grounded_rate > baseline_rate:
+        print("The grounded rate is higher than the baseline rate (SC-010 is not met).")
+    elif grounded_rate == baseline_rate:
+        print("The two rates are equal, which SC-010 allows: grounding made no difference.")
 
     input_tokens = sum(answer.input_tokens for answer in answers)
     output_tokens = sum(answer.output_tokens for answer in answers)

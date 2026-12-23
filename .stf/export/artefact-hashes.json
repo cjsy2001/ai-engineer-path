@@ -1014,5 +1014,45 @@
     "recorded_at": "2026-12-22T22:05:52Z",
     "seq": 1,
     "sha256": "d2e37a803a10c7e624f63be5f42a6443bfc6ac6d94902c8c675eb721e6e87344"
+  },
+  {
+    "bytes": 6969,
+    "local_id": "T038",
+    "path": "exercises/embeddings.py",
+    "recorded_at": "2026-12-22T22:46:22Z",
+    "seq": 1,
+    "sha256": "7a15b623808bca6cda6a4297a683c22ac278460acfdb989b93545f97a7cddcbd"
+  },
+  {
+    "bytes": 9328,
+    "local_id": "T038",
+    "path": "exercises/hallucination.py",
+    "recorded_at": "2026-12-22T22:46:22Z",
+    "seq": 1,
+    "sha256": "cfe6b23c8cca56aab7d6a80752219fc320e433590982611fedcdb26904ea0197"
+  },
+  {
+    "bytes": 3983,
+    "local_id": "T038",
+    "path": "notes/hallucination.md",
+    "recorded_at": "2026-12-22T22:46:22Z",
+    "seq": 1,
+    "sha256": "77d9e996099f9155ea6ff1032877a64b400763201b357c858c97fc0b50831444"
+  },
+  {
+    "bytes": 14478,
+    "local_id": "T038",
+    "path": "specs/001-ai-engineer-path/verification.md",
+    "recorded_at": "2026-12-22T22:46:22Z",
+    "seq": 1,
+    "sha256": "35aa5ab9aa803ba52ec7fc322731c8c10dab35e97a124014c139d012a1ddf3f9"
+  },
+  {
+    "bytes": 51707,
+    "local_id": "T038",
+    "path": "tests/test_exercises.py",
+    "recorded_at": "2026-12-22T22:46:22Z",
+    "seq": 1,
+    "sha256": "3a54f5958244208150e8c0446fe575214edfe699aec621c6e2a6b5209a1b7692"
   }
 ]
