@@ -242,7 +242,7 @@ in tasks.md (I-01) and the headers of research.md and tasks.md (I-03).
 | SC-010 | Met, as amended by D-013 | `results/hallucination.json`: baseline 0.0 and grounded 0.0 over 24 questions each. Checked by command: grounded rate `<=` baseline rate and at least 20 questions (I-04) |
 | SC-011 | Met | `results/prompt_compare.json`: `v1` and `v2`, each with schema-valid rate 1.0 and field accuracy 0.975, over the 24 lines of `data/labelled.jsonl` |
 | SC-012 | Met | `tests/test_notes.py`, in the 449; six files under `notes/` |
-| SC-013 | Met for the pushed commit; open for the commits after it | `make gitleaks` exits 0. `gh pr checks 1`: `lint-and-test` pass and `gitleaks` pass on pull request 1 at `c185cb8`. Commit `ac8dcf0` and the changes of this review are not pushed, so CI has not run on them; pushing is the user's call |
+| SC-013 | Met | `make gitleaks` exits 0. `gh pr checks 1` on 2026-12-23: `lint-and-test` pass and `gitleaks` pass on pull request 1 at `0c476d5`, the commit that holds this review (runs 51362390638 and 51362390441, both with head `0c476d5`). When the review was written the row was open, because `ac8dcf0` and the review's changes were not yet pushed |
 
 NFR-004: the six result files sum to USD 0.513784, under the USD 1.00 ceiling (AV-08).
 
@@ -257,6 +257,5 @@ NFR-004: the six result files sum to USD 0.513784, under the USD 1.00 ceiling (A
 
 - **AV-03.** Whether the two over-limit requests were billed is not verified. The usage view available to
   the user shows one total for the day across all models.
-- **CI on the final commits** (SC-013), once the user asks for a push.
 - **The pull request is a draft.** Marking it ready and merging are the user's calls.
 - **Spec 003.** The harder question set that D-013 left for it is not yet recorded there (I-06).
