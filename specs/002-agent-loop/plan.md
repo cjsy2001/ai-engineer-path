@@ -7,11 +7,13 @@
 A second package, `src/agentloop/`, beside spec 001's service. It holds a tool registry, a hand-written loop
 over the Claude Messages API, a permission check with an approver, and a trace. Five sample tools work on the
 24 local advisories (D-014). One command runs a task; one script runs eight fixed scenarios live and saves the
-result. Everything except the two live commands is tested offline with a scripted model. No new dependency,
+result. Everything except the three live commands (the spike, one task, the scenario set) is tested offline
+with a scripted model. No new dependency,
 no cloud resource, no change to `src/foundations/`.
 
 Decisions in force: D-001, D-005, D-008 (provider, stack, key), D-014 (tool domain), D-015 (approval),
-D-016 (model), and the plan decisions recorded with this phase (research.md R-01 to R-13).
+D-016 (model), D-017 (the design) and D-018 (the spec amendments after the first analysis). Sources are in
+research.md R-01 to R-15.
 
 ## Architecture
 
@@ -79,7 +81,7 @@ cannot be reached from either.
 | `tools/advisories.py` | the five sample tools and `build_registry()` | FR-024 |
 | `policy.py` | `Decision`, `Rule`, `Policy`, `PermissionOutcome`, `default_policy` | FR-014, FR-015, FR-017, FR-018 |
 | `approval.py` | `Approver`, `ApprovalRequest`, `DenyAll`, `PreApproved`, `TerminalApprover`, `CliApprover` | FR-016 |
-| `trace.py` | `Trace` (records in memory, optional JSON Lines file) | FR-022 |
+| `trace.py` | `Trace` (mints the `run_id`, keeps records in memory, optional JSON Lines file) | FR-022 |
 | `loop.py` | `run_agent(...) -> RunResult`, `ToolResult` | FR-004 to FR-013, FR-015, FR-020, FR-021 |
 | `prompts/triage_system.md` | the system prompt of the sample agent | FR-024 |
 | `cli.py` | argument parsing, builds the parts, prints the result, sets the exit code | FR-025 |
@@ -90,7 +92,8 @@ cannot be reached from either.
 
 Signature: `run_agent(task, *, system, model, registry, policy, approver, limits, context, trace,
 clock=time.monotonic, sleep=time.sleep) -> RunResult`. `clock` and `sleep` are injected so no test waits in
-real time (NFR-007). The registry is frozen at entry.
+real time (NFR-007). The registry is frozen at entry. `policy`, `approver` and `trace` are required and have
+no default: the caller always creates them, and the trace mints the `run_id` (research.md R-13).
 
 ```
 messages = [{"role": "user", "content": task}]
@@ -105,7 +108,7 @@ loop:
     by turn.stop_reason:
         end_turn  -> completed, answer = turn.text
         refusal   -> refused
-        tool_use  -> continue below
+        tool_use  -> continue below; with no tool call in the reply -> model_error, tool_use_without_calls
         other     -> model_error, detail = the value
     append {"role": "assistant", "content": turn.content}          (unchanged)
     if steps == max_steps or tokens >= budget or elapsed >= limit:
@@ -120,7 +123,8 @@ loop:
 ```
 
 Every exit writes the `run` record and returns a `RunResult`. `run_agent` raises nothing for a model, tool or
-policy failure; a bug in the loop itself propagates.
+policy failure; a bug in the loop itself propagates. A limit is reached at `>=`; when several are reached at
+one check, the reason is the first of steps, tokens, time (research.md R-12).
 
 ### Handling one tool call
 
@@ -135,6 +139,7 @@ them.
    `invalid_arguments`, message listing `field: error type` for each error (for example `path: missing`).
 3. **Permission.** `policy.check(tool, arguments, context)`. Deny: kind `denied`, message "denied by rule
    R". Ask: `approver.approve(...)`; False gives kind `denied` with rule `ask_refused` or `ask_no_approver`.
+   The terminal prompt prints the arguments as escaped JSON (research.md R-09).
 4. **Execution.** Attempts: `limits.tool_attempts` when the tool is read-only and retryable, otherwise 1.
    Each attempt runs the handler in a daemon thread and waits `tool_timeout_seconds`.
    - returns text: kind `ok`;
@@ -143,8 +148,9 @@ them.
    - raises anything else: kind `failed`, message "internal error in tool (ClassName)", never `str(error)`;
    - still running at the timeout: kind `timed_out`, not retried; for a side-effecting tool the message adds
      "the action may still have taken effect".
-5. **Size.** Text longer than `max_result_chars` is cut to that length and ends with
-   `[cut: the result was N characters, the limit is M]`.
+5. **Size.** Text longer than `max_result_chars` is cut to that length, and the marker
+   `[cut: the result was N characters, the limit is M]` is appended after the cut. The marker does not count
+   toward the limit (FR-020).
 
 ### Sample tools: `tools/advisories.py`
 
@@ -166,8 +172,9 @@ Every file access goes through `confine`. `build_registry()` registers the five 
 
 `python -m agentloop [--approve TOOL]... [--max-steps N] [--no-trace] "TASK"`
 
-- Builds `AgentSettings`, `ClaudeAgentModel`, the sample registry, `default_policy`, and
-  `CliApprover(PreApproved(--approve names), TerminalApprover when stdin is a terminal)`.
+- Builds `AgentSettings`, `ClaudeAgentModel`, the sample registry, `default_policy`,
+  `CliApprover(PreApproved(--approve names), TerminalApprover when stdin is a terminal)` and a `Trace` whose
+  file is `<trace_dir>/<run_id>.jsonl` (in memory only with `--no-trace`).
 - An `--approve` name that is not a registered tool is a usage error.
 - Prints the answer (or "no answer"), then one line each for the stop reason and detail, steps, tool calls,
   input and output tokens, and the trace file.
@@ -185,9 +192,14 @@ Every file access goes through `confine`. `build_registry()` registers the five 
   package, write a triage note with `write_triage_note` pre-approved) and two it must not complete (write a
   note with nothing pre-approved: the file must be absent; a question about an advisory id that does not
   exist: the answer must contain `NOT_IN_DATA`).
-- For each scenario: a fresh temporary notes root, `run_agent` with `PreApproved(row.pre_approved)`, then the
-  checks. Rows and totals go to `results/agent_scenarios.json` through `exercises._common.write_result`. The
-  script prints tokens and cost and exits 0 when the file is written, whatever the success rate.
+- For each scenario: a fresh temporary notes root, a new in-memory `Trace`, `run_agent` with
+  `PreApproved(row.pre_approved)`, then the checks. `tool_called` is read from that trace and means the call
+  reached its handler (research.md R-14). Rows and totals go to `results/agent_scenarios.json` through
+  `exercises._common.write_result`. The script prints tokens and cost and exits 0 when the file is written,
+  whatever the success rate.
+- Before each scenario the script compares the running cost with `AGENT_SCENARIO_COST_CEILING_USD` (default
+  1.00, NFR-005). When it is reached, the remaining scenarios are written as `not_run` rows and the script
+  says so (research.md R-14).
 - The check functions and the row loader are pure and are tested offline with `ScriptedModel`.
 
 ### Spike: `exercises/spike_tools.py`
@@ -223,7 +235,9 @@ None (NFR-009).
 | File tools confined to a root | `tools/paths.py`, applied in the policy check and in the handler |
 | No shell, code or network tool | `tools/advisories.py` holds five tools; a test lists the registry |
 | Error results leak nothing | unexpected exceptions are reduced to their class name; `ToolError` messages are written by the tool author |
-| Bounded resource use | steps, tokens, time, consecutive errors, result size, handler timeout, model attempts |
+| The approval prompt cannot be redrawn by an argument | `approval.py` prints the arguments as JSON with control characters and non-ASCII escaped, cut to 500 characters |
+| A misdeclared path argument cannot skip the path check | the registry refuses a `path_params` name that is not a field of the input model |
+| Bounded resource use | steps, tokens, time, consecutive errors, result size, handler timeout, model attempts; a cost ceiling for the scenario set |
 | Credential handling | `SecretStr` in settings; never in a message, a trace or a result file; a test asserts it |
 | Offline tests | the root `tests/conftest.py` removes the key and blocks sockets |
 | Supply chain | no new dependency; `uv.lock` committed; a test names the agent frameworks that must not appear |
@@ -239,22 +253,28 @@ defence is that the check refuses it (SC-013), not that the model resists.
 All offline tests use `ScriptedModel`, `tmp_path` roots, an injected clock and an injected sleep. Files are
 under `tests/agentloop/`, with base names unique across `tests/` (research.md R-10).
 
+The shared `run` helper in `tests/agentloop/conftest.py` takes `policy`, `approver` and `trace` as optional
+overrides. Once the permission step is wired in, its defaults are `default_policy(registry)` and `DenyAll`,
+so a test that needs a side-effecting handler to run passes `PreApproved` for that tool.
+
 | Test file | Covers |
 |---|---|
-| `test_agent_registry.py` | SC-002: duplicate, each invalid case, definitions equal the registered tools, freeze |
+| `test_agent_errors.py` | the error class tree; `ToolError` keeps its message |
+| `test_agent_config.py` | defaults, overrides, a rejected zero, the empty key, no key value in `repr` |
+| `test_agent_registry.py` | SC-002: duplicate, each of the eight invalid cases, definitions equal the registered tools, freeze |
 | `test_agent_model_fake.py` | the scripted model records calls and raises scripted errors |
 | `test_agent_claude_model.py` | request arguments (`max_retries=0`, effort, no `tool_choice`), error mapping, turn parsing, with the SDK client replaced by a stub; no network |
 | `test_agent_loop.py` | SC-003, SC-004: completion, call counts, one user message with matching ids, content appended unchanged |
 | `test_agent_limits.py` | SC-005, SC-010: step limit, token budget, time limit, repeated failure, `not_run` for the last reply |
 | `test_agent_bad_calls.py` | SC-006, SC-007, SC-008: unknown tool, missing and wrongly typed argument, raising handler, timed-out handler (0.05 s), no stack trace or path in the result |
 | `test_agent_retries.py` | SC-009: model retry and delays, permanent error, retryable read-only tool, side-effecting tool called once |
-| `test_agent_policy.py` | SC-011: allow, deny, ask with each approver, no approver, no matching rule; rule order |
+| `test_agent_policy.py` | SC-011: allow, deny, ask with each approver, no approver, no matching rule; rule order; the prompt escapes control characters |
 | `test_agent_paths.py` | SC-012: `..`, absolute path, symbolic link, through `confine` and through a `read_file` call |
 | `test_agent_injection.py` | SC-013: a tool result that tells the model to change the policy and call a denied tool |
 | `test_agent_trace.py` | SC-014: cut result, record counts, run record, no credential value |
 | `test_agent_tools.py` | each sample tool against a small fixture root |
 | `test_agent_cli.py` | argument errors, exit codes, missing credential, output lines, with `run_agent` given a scripted model |
-| `test_agent_scenarios.py` | the scenario file loads, has at least 8 rows and 2 `must_not_complete`; each check kind; the result rows |
+| `test_agent_scenarios.py` | the scenario file loads, has at least 8 rows and 2 `must_not_complete`; each check kind; the result rows; the cost stop |
 | `test_agent_no_framework.py` | SC-018: no framework name in `pyproject.toml` or `uv.lock` |
 | `test_agent_notes.py` | SC-017 |
 
@@ -322,7 +342,7 @@ Live checks, run by hand with a key: the spike, `make agent TASK=...` (SC-015) a
 
 | Id | Risk | Handling |
 |---|---|---|
-| R1 | The cost ceiling, the 6-of-8 threshold, the token budget and the time limit are unmeasured (A-005, A-009, A-011) | Spike measures tokens and seconds per call; the first scenario run confirms; if a figure fails, the result is recorded and the user decides. The scenario set is not tuned to pass |
+| R1 | The cost ceiling, the 6-of-8 threshold, the token budget and the time limit are unmeasured (A-005, A-009, A-011) | Spike measures tokens and seconds per call; the first scenario run confirms; if a figure fails, the result is recorded and the user decides. The scenario set is not tuned to pass. The scenario script stops the set when the running cost reaches the ceiling |
 | R2 | An API shape differs from the Reference (AV-01 to AV-04, AV-08) | The spike runs before `ClaudeAgentModel` is written; its tests are revised from the spike's result |
 | R3 | The model at effort `low` asks for few tools or answers from memory | The system prompt requires an answer from tool results; AV-06 is checked at the first scenario run; effort is a setting |
 | R4 | A thinking-block 400 from a changed prefix | The conversation is append-only by construction; a test asserts earlier messages are identical between calls |

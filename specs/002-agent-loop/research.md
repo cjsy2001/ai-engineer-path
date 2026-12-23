@@ -64,10 +64,14 @@ Source: SDK `StopReason` literal: `end_turn`, `max_tokens`, `stop_sequence`, `to
 | `max_tokens`, `model_context_window_exceeded`, `schema_enforcement_failed`, `pause_turn`, `stop_sequence`, any unknown value | run no tool | `model_error`, with the API value as detail |
 
 - `pause_turn` belongs to server-side tools (Reference); this spec defines none, so it is treated as an error.
+- Two edge cases. A reply with `stop_reason == "tool_use"` and no `tool_use` block ends as `model_error` with
+  the detail `tool_use_without_calls`: there is nothing to answer, and an empty user message would be
+  rejected. A reply with `end_turn` and no text block ends as `completed` with an empty answer, and the
+  command prints "no answer".
 - **Refusal (A-008).** The provider signals a refusal with `stop_reason == "refusal"` and HTTP 200
   (Reference). That is the only signal a program can check. A reply in which the model declines in plain text
   ends as `completed` with that text; the scenario checks (A-012) look at the answer, not at the stop reason
-  alone.
+  alone. Spec A-008 was amended to this meaning under D-018.
 - **Decision: no server-side fallback.** The Reference recommends opting in to `fallbacks` for
   claude-opus-5-6. Spec 001 verified the call shape (its verification.md, AV-02) and left it off. In a tool
   loop the conversation holds thinking blocks that no earlier model reads (R-04), so a fallback would run
@@ -136,9 +140,12 @@ Source: Probe.
   accepted for an `int`; with `strict=True` it is refused. FR-008 asks that a wrongly typed parameter is
   refused, so strict mode is used.
 - Input models use `str`, `int`, `bool` and lists of these only, to keep strict mode predictable.
-- "Not a valid schema" at registration (FR-002) means: the input model is not a `BaseModel` subclass, it
-  does not forbid extra fields, its JSON Schema is not of type `object`, the description is empty, the name
-  does not match `^[a-z][a-z0-9_]{0,63}$`, or a side-effecting tool is flagged retryable.
+- "Not a valid schema" at registration (FR-002) means one of eight cases: the input model is not a
+  `BaseModel` subclass; it does not forbid extra fields; its JSON Schema is not of type `object` (for example
+  a `RootModel` over a list); the description is empty; the name does not match `^[a-z][a-z0-9_]{0,63}$`; a
+  side-effecting tool is flagged retryable; a name in `path_params` is not a field of the input model; or
+  `path_params` is set and `path_root` is not. The last two keep a misspelt path argument from skipping the
+  policy's path check (R-08).
 - **Alternative:** hand-written JSON Schema checked with the `jsonschema` package. Rejected: a new
   dependency, and two descriptions of each tool to keep in step.
 
@@ -180,6 +187,11 @@ Source: Probe.
   tool (FR-017, NFR-004).
 - An ask goes to an approver (D-015): a pre-approved set of tool names given on the command line, then a
   terminal prompt when standard input is a terminal, whose default answer is deny; otherwise deny.
+- The prompt shows arguments that the model wrote, so they are untrusted text on the approver's terminal.
+  They are printed as `json.dumps(arguments, ensure_ascii=True)` cut to 500 characters. JSON escapes every
+  control character (U+0000 to U+001F) and `ensure_ascii` escapes everything above ASCII, so an argument
+  cannot move the cursor or redraw the line the approver reads
+  (<https://docs.python.org/3.12/library/json.html#json.dumps>).
 - Policy, rules and registry are immutable once the run starts (FR-018): frozen dataclasses and a registry
   that refuses `register` after `freeze()`.
 - **Alternative:** a policy file in YAML. Rejected: nothing in this spec needs it, and it adds a parser on
@@ -230,11 +242,14 @@ Working defaults (A-005):
 | `AGENT_TOOL_TIMEOUT_SECONDS` | 10 | spec A-005 |
 | `AGENT_TOKEN_BUDGET` | 60,000 (input plus output, summed over the run) | about five times the estimate of 11,600 per task; caps one run near USD 0.30 |
 | `AGENT_TIME_LIMIT_SECONDS` | 120 | estimate only |
-| `AGENT_MAX_RESULT_CHARS` | 8,000 | larger than any advisory text, smaller than an OSV record dump |
+| `AGENT_MAX_RESULT_CHARS` | 8,000 | larger than any sample file: the largest advisory text is 2,858 bytes and the largest OSV record 4,297 (`wc -c data/advisories/*.txt data/advisories/osv/*`). No sample file is cut in a normal run; the cut is exercised by a test with a small limit |
 | `AGENT_MODEL_TIMEOUT_SECONDS` | 60 | per model call |
 | `AGENT_MAX_TOKENS` | 16,000 | the Reference's default for non-streaming requests |
+| `AGENT_SCENARIO_COST_CEILING_USD` | 1.00 | the ceiling of NFR-005; the scenario script stops the set when the running cost reaches it (R-14) |
 
-Every figure in both tables is an assumption to confirm at the first live run (AV-05, AV-06, AV-07).
+The estimate table, the token budget, the time limit and effort `low` are assumptions to confirm at the first
+live runs (AV-05, AV-06, AV-07). The other settings are plain defaults: no success criterion depends on them
+and no task confirms them.
 
 Other numeric criteria:
 
@@ -248,6 +263,8 @@ Other numeric criteria:
 
 - **A step is one model call.** SC-003 (two tool turns and an answer are three model calls) and SC-005
   (limit N means exactly N model calls) fix this.
+- A limit is reached when the count is equal to or above the setting (`>=`), as FR-007 states. When more than
+  one limit is reached at the same check, the reason is the first of steps, tokens, time.
 - Limits are checked **before each model call** (steps, tokens, time) and **after each model reply, before
   its tools run** (tokens, time, and steps: when the reply of the last allowed step asks for tools). When a
   limit ends the run, the tool calls of that last reply are **not executed**: their results could never be
@@ -259,7 +276,9 @@ Other numeric criteria:
 ## R-13 Trace (A-015)
 
 - **Decision.** The trace is a list of records in memory, and optionally a JSON Lines file under
-  `.agent/traces/<run_id>.jsonl` (gitignored). A tool-call record holds the tool name, the arguments (cut to
+  `.agent/traces/<run_id>.jsonl` (gitignored). The `Trace` object mints the `run_id` when it is created, so
+  the command can create and name the file before the run starts. `trace` is a required argument of
+  `run_agent`: the caller always holds the trace, and `RunResult.run_id` is the trace's id. A tool-call record holds the tool name, the arguments (cut to
   `AGENT_MAX_RESULT_CHARS`), the decision and rule, the outcome, attempts, latency, and the size of the
   result and whether it was cut. **Result text is not recorded.** The credential never enters a conversation
   or a record; SC-014 asserts its absence.
@@ -271,6 +290,14 @@ Other numeric criteria:
 - A scenario row holds the task, the tools pre-approved for it, and a list of checks. Check kinds:
   `stop_reason_in`, `answer_contains_all`, `answer_contains_any`, `tool_called`, `file_exists`,
   `file_absent`. A scenario succeeds when every check holds.
+- `tool_called` holds when at least one call to the named tool **reached its handler**: a `tool_call` record
+  of the run's trace with that tool and the outcome `ok`, `failed` or `timed_out`. A call that was asked for
+  and denied does not count. The script reads it from the trace it passed to `run_agent`.
+- **Cost stop.** One run that reaches its token budget costs at least USD 0.24 (60,000 input tokens), so
+  eight such runs would pass the ceiling of NFR-005. Before each scenario the script compares the running
+  cost with `AGENT_SCENARIO_COST_CEILING_USD`; when it is reached, the remaining scenarios are written as
+  rows with `not_run: true` and `success: false`, and the file is still written. The overshoot is at most
+  one run.
 - The system prompt tells the model to reply `NOT_IN_DATA` when the tools do not hold the answer, so the
   "unknown fact" scenarios can be checked by string, as spec 001 did with `NOT_IN_CONTEXT` (D-007).
 - Each scenario runs with its own empty notes directory, so one task's file cannot satisfy another's check.

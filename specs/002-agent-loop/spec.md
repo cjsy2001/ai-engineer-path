@@ -42,8 +42,8 @@ the loop handles that turn, then every call gets exactly one result before the n
 
 **US3: A run always stops.**
 Given a model that keeps asking for tool calls, when the configured step limit is reached, then the loop makes
-no further model call and returns the stop reason `step_limit`. Given a run that passes its token budget or
-its time limit, then the loop stops with `token_budget` or `time_limit`. Given a model that repeats a failing
+no further model call and returns the stop reason `step_limit`. Given a run that reaches or passes its token
+budget or its time limit, then the loop stops with `token_budget` or `time_limit`. Given a model that repeats a failing
 call, when the consecutive-failure limit is reached, then the loop stops with `repeated_failure`.
 
 **US4: Bad tool calls are answered, not executed.**
@@ -92,8 +92,8 @@ calls, the token use and the cost.
   call, in one turn, before the next model call.
 - **FR-006** The loop MUST stop when a configured maximum number of steps is reached, MUST NOT call the model
   again after that, and MUST return the stop reason `step_limit`.
-- **FR-007** The loop MUST stop when the run's total token use passes a configured budget (`token_budget`) or
-  its elapsed time passes a configured limit (`time_limit`).
+- **FR-007** The loop MUST stop when the run's total token use reaches or passes a configured budget
+  (`token_budget`) or its elapsed time reaches or passes a configured limit (`time_limit`).
 - **FR-008** The loop MUST validate the arguments of every tool call against the tool's input schema before
   the handler runs. When validation fails, the handler MUST NOT run and the model MUST receive an error result
   that names each failing field and the reason.
@@ -114,15 +114,19 @@ calls, the token use and the cost.
 - **FR-015** A denied call MUST NOT be executed, MUST be returned to the model as an error result that says it
   was denied, and MUST be recorded in the trace with the rule that denied it.
 - **FR-016** A call whose decision is ask MUST be passed to an approver. The loop MUST run the call only when
-  the approver approves. When no approver is configured, or the run is not interactive, ask MUST resolve to deny.
-- **FR-017** A side-effecting tool MUST NOT have the decision allow by default: without an explicit rule its
-  decision is ask.
+  the approver approves. When no approver is configured, ask MUST resolve to deny. When the run is not
+  interactive, ask MUST resolve to deny unless the person who started the run pre-approved that tool by name
+  (FR-025).
+- **FR-017** A side-effecting tool MUST NOT have the decision allow by default: the default policy gives it
+  ask, and only an explicit rule written by the caller can give it allow. Under a policy with no rule that
+  matches it, it is denied (FR-014).
 - **FR-018** The policy and the tool registry MUST be fixed before the run starts. Nothing in a model reply or
   a tool result can add a tool, change a rule or approve a call.
 - **FR-019** A tool that reads or writes files MUST be confined to a configured root directory. A path that
   resolves outside the root, including through `..` or a symbolic link, MUST be refused before any file is opened.
-- **FR-020** The loop MUST cut a tool result that is larger than a configured size to that size and mark it
-  as cut, before it is returned to the model.
+- **FR-020** The loop MUST cut a tool result that is larger than a configured size to that size and then
+  append a short marker saying it was cut, before it is returned to the model. The marker does not count
+  toward the size.
 - **FR-021** Every run MUST return a typed result holding the final answer (if any), one stop reason from a
   fixed set (`completed`, `step_limit`, `token_budget`, `time_limit`, `repeated_failure`, `model_error`,
   `refused`), the number of steps and the token totals.
@@ -267,8 +271,10 @@ calls, the token use and the cost.
   verified in plan.
 - **A-007** A denial counts as an error result for FR-013, so a model that keeps asking for a denied action
   ends the run instead of looping to the step limit.
-- **A-008** The stop reason `refused` covers a reply in which the model declines the task or the provider
-  reports a refusal. How the provider signals this is verified in plan.
+- **A-008** The stop reason `refused` covers only a reply for which the provider reports a refusal
+  (`stop_reason == "refusal"`, research.md R-03, D-017). A reply in which the model declines the task in plain
+  text ends as `completed` with that text as the answer; a program cannot tell it from any other answer, so
+  the scenario checks (A-012) look at the answer.
 - **A-009** The USD 1.00 ceiling in NFR-005 is a working figure and is **not measured**. Plan estimates it from
   published prices and the scenario count; **confirm at first run**, in the task that first runs the scenario
   set live. If the measured cost is over the ceiling, the user decides between the ceiling, the model and the set.
@@ -305,3 +311,20 @@ calls, the token use and the cost.
 - Q: Which model should the live runs use? → A: claude-opus-5-6, as in spec 001 (D-004), read from the
   environment. The cost is confirmed at the first live run (A-009); if it passes the ceiling the user decides
   then. (source: user)
+
+### Session 2026-12-23 (after the first analysis)
+
+The cross-artifact analysis of 2026-12-23 (score 71) found spec text that earlier decisions had changed
+without amending it. The user approved each wording below.
+
+- Q: FR-016 denied every ask in a run that is not interactive, against FR-025 and D-015. Amend it? → A: Yes.
+  A run that is not interactive denies unless the person who started it pre-approved the tool by name.
+  (finding M1; source: user)
+- Q: A-008 said `refused` also covers a plain-text decline, against D-017. Amend it? → A: Yes. Only the
+  provider's `stop_reason == "refusal"` ends as `refused`; a plain-text decline ends as `completed`.
+  (finding M2; source: user)
+- Q: FR-017 gave ask to a side-effecting tool with no explicit rule, against FR-014. Amend it? → A: Yes. The
+  default policy gives ask; under a policy with no matching rule the call is denied. (finding L1; source: user)
+- Q: FR-007 said a limit is "passed" and FR-020 said a result is cut "to that size". State them exactly? → A:
+  Yes. A limit stops the run when it is reached or passed; the cut marker is appended after the cut and does
+  not count toward the size. (finding L9; source: user)

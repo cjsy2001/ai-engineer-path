@@ -15,8 +15,8 @@ stated. Module paths are under `src/agentloop/`.
 | `handler` | `Callable[[BaseModel, ToolContext], str]` | returns the result text; may raise `ToolError` or `TransientToolError` |
 | `side_effect` | `Literal["read_only", "side_effecting"]` | |
 | `retryable` | `bool` | must be False when `side_effect == "side_effecting"` |
-| `path_params` | `tuple[str, ...]` | names of arguments that are paths relative to a root; default empty |
-| `path_root` | `Literal["advisories", "notes"] \| None` | which root of `ToolContext` the path arguments belong to |
+| `path_params` | `tuple[str, ...]` | names of arguments that are paths relative to a root; default empty; each must be a field of `input_model` |
+| `path_root` | `Literal["advisories", "notes"] \| None` | which root of `ToolContext` the path arguments belong to; required when `path_params` is not empty |
 
 ## Tool registry (`tools/registry.py`)
 
@@ -82,7 +82,7 @@ Sent to the model as `{"type": "tool_result", "tool_use_id", "content", "is_erro
 |---|---|
 | `DenyAll` | always False; used when no approver is configured |
 | `PreApproved(names: frozenset[str])` | True when the tool name is in the set |
-| `TerminalApprover(read_line, write, is_interactive)` | False when not interactive; otherwise prompts and returns True only for `y` or `yes` |
+| `TerminalApprover(read_line, write, is_interactive)` | False when not interactive; otherwise prompts and returns True only for `y` or `yes`. The prompt shows the tool name and `json.dumps(arguments, ensure_ascii=True)` cut to 500 characters, so no control character reaches the terminal |
 | `CliApprover(pre_approved, terminal)` | `pre_approved` first, then `terminal` |
 
 When an ask is refused the outcome's rule name is `ask_refused`; with `DenyAll` it is `ask_no_approver`.
@@ -92,21 +92,26 @@ When an ask is refused the outcome's rule name is `ask_refused`; with `DenyAll` 
 `RunLimits(max_steps, max_consecutive_errors, model_attempts, tool_attempts, tool_timeout_seconds,
 token_budget, time_limit_seconds, max_result_chars)`, built from `AgentSettings` (environment prefix
 `AGENT_`, defaults in research.md R-11). `AgentSettings` also holds `anthropic_api_key`, `model`, `effort`,
-`max_tokens`, `model_timeout_seconds`, `advisory_root`, `notes_root`, `trace_dir`.
+`max_tokens`, `model_timeout_seconds`, `advisory_root`, `notes_root`, `trace_dir` and
+`scenario_cost_ceiling_usd` (default 1.00, used only by the scenario script).
 
 ## Run result (`loop.py`)
 
 | Field | Type | Meaning |
 |---|---|---|
-| `run_id` | `str` | a UUID4 hex string |
-| `answer` | `str \| None` | set only for `completed` |
+| `run_id` | `str` | the `run_id` of the trace passed to `run_agent` |
+| `answer` | `str \| None` | set only for `completed`; an empty string when the reply held no text |
 | `stop_reason` | `Literal["completed", "step_limit", "token_budget", "time_limit", "repeated_failure", "model_error", "refused"]` | FR-021 |
-| `detail` | `str \| None` | for `model_error`: the API stop reason or the error class |
+| `detail` | `str \| None` | for `model_error`: the API stop reason, the error class, or `tool_use_without_calls` |
 | `steps` | `int` | model calls made, failed attempts not counted |
 | `input_tokens`, `output_tokens` | `int` | totals over the run |
 | `tool_calls` | `int` | calls that reached a handler |
 
 ## Trace (`trace.py`)
+
+`Trace(path: Path | None = None)` mints `run_id` (a UUID4 hex string) when it is created and keeps the
+records in memory. `Trace.in_dir(directory)` creates the directory and a trace whose file is
+`<directory>/<run_id>.jsonl`. `run_agent` takes the trace as a required argument.
 
 One JSON object per record. Every record has `run_id`, `seq` (from 1) and `type`.
 
@@ -133,7 +138,8 @@ One JSON object per line.
 
 `Check` is `{"kind": ..., "value": ...}` with kinds `stop_reason_in` (list), `answer_contains_all` (list),
 `answer_contains_any` (list), `tool_called` (name), `file_exists` (path relative to the notes root),
-`file_absent` (same).
+`file_absent` (same). `tool_called` holds when the run's trace has a `tool_call` record for that tool with the
+outcome `ok`, `failed` or `timed_out`, that is, the call reached its handler; a denied call does not count.
 
 ## Result file (`results/agent_scenarios.json`)
 
@@ -146,7 +152,9 @@ The shape of spec 001's result files (`exercises/_common.write_result`): `exerci
 | `succeeded` | count whose checks all hold |
 | `success_rate` | `succeeded / scenarios` |
 | `effort` | the effort setting of the run |
-| `rows` | per scenario: `id`, `success`, `stop_reason`, `steps`, `tool_calls`, `input_tokens`, `output_tokens`, `cost_usd`, `pre_approved`, `failed_checks` |
+| `not_run` | count of scenarios skipped because the running cost reached the ceiling |
+| `cost_ceiling_usd` | the ceiling of the run |
+| `rows` | per scenario: `id`, `success`, `not_run`, `stop_reason`, `steps`, `tool_calls`, `input_tokens`, `output_tokens`, `cost_usd`, `pre_approved`, `failed_checks`. A `not_run` row has `success` false, a null `stop_reason` and zero counts |
 
 ## Note (`notes/agent-*.md`)
 
