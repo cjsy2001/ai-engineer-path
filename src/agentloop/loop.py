@@ -17,7 +17,12 @@ from typing import Literal
 from pydantic import BaseModel, ValidationError
 
 from agentloop.config import RunLimits
-from agentloop.errors import ToolError
+from agentloop.errors import (
+    PermanentModelError,
+    ToolError,
+    TransientModelError,
+    TransientToolError,
+)
 from agentloop.model.base import AgentModel, ToolCall
 from agentloop.tools.registry import Tool, ToolContext, ToolRegistry
 
@@ -36,6 +41,9 @@ StopReason = Literal[
 
 MAX_NAME_CHARS = 64
 MAX_VALIDATION_ERRORS = 10
+# The delay before model attempt n + 1 is base * 2^(n - 1), capped: the SDK's own figures.
+RETRY_BASE_SECONDS = 0.5
+RETRY_CAP_SECONDS = 8.0
 
 
 @dataclass(frozen=True)
@@ -81,6 +89,8 @@ class _Handled:
 
     result: ToolResult
     reached_handler: bool = False
+    # Handler attempts made; 0 when the call never reached its handler.
+    attempts: int = 0
 
 
 def _cut(text: str, limit: int) -> tuple[str, bool]:
@@ -118,8 +128,8 @@ def _validation_message(error: ValidationError) -> str:
     return "; ".join(parts)
 
 
-def _execute(tool: Tool, arguments: BaseModel, context: ToolContext, limits: RunLimits):
-    """Run the handler once under the timeout. Returns `(kind, text)`.
+def _attempt(tool: Tool, arguments: BaseModel, context: ToolContext, limits: RunLimits):
+    """Run the handler once under the timeout. Returns `(kind, text, transient)`.
 
     The handler runs in a daemon thread and the loop waits `tool_timeout_seconds` for it. Python
     cannot stop a running thread (research.md R-07): a timed-out handler may still finish, which
@@ -141,19 +151,38 @@ def _execute(tool: Tool, arguments: BaseModel, context: ToolContext, limits: Run
         message = f"the tool did not finish in {limits.tool_timeout_seconds:g} s"
         if tool.side_effect == "side_effecting":
             message += "; the action may still have taken effect"
-        return "timed_out", message
+        # Not transient: the first attempt is still running, so it is never retried.
+        return "timed_out", message, False
 
     error = box.get("error")
     if isinstance(error, ToolError):
         # Written by the tool author for the model.
-        return "failed", error.message
+        return "failed", error.message, isinstance(error, TransientToolError)
     if error is not None:
         # Never str(error): it can hold a host path or a stack trace.
-        return "failed", f"internal error in tool ({type(error).__name__})"
+        return "failed", f"internal error in tool ({type(error).__name__})", False
     value = box.get("value")
     if not isinstance(value, str):
-        return "failed", f"internal error in tool (returned {type(value).__name__}, not text)"
-    return "ok", value
+        message = f"internal error in tool (returned {type(value).__name__}, not text)"
+        return "failed", message, False
+    return "ok", value, False
+
+
+def _execute(tool: Tool, arguments: BaseModel, context: ToolContext, limits: RunLimits):
+    """Run the handler with a bounded retry. Returns `(kind, text, attempts)`.
+
+    Only a read-only tool flagged retryable is retried, and only when it raised
+    `TransientToolError`. A side-effecting tool is called exactly once whatever it raises: a
+    second call could repeat the effect (FR-012).
+    """
+    retried = tool.side_effect == "read_only" and tool.retryable
+    allowed = limits.tool_attempts if retried else 1
+    attempts = 0
+    while True:
+        attempts += 1
+        kind, text, transient = _attempt(tool, arguments, context, limits)
+        if not transient or attempts >= allowed:
+            return kind, text, attempts
 
 
 def _handle(
@@ -176,8 +205,8 @@ def _handle(
         return _Handled(_result(call, "invalid_arguments", _validation_message(error), limits))
 
     # 4. Execution, then 5. the size of the result.
-    kind, text = _execute(tool, arguments, context, limits)
-    return _Handled(_result(call, kind, text, limits), reached_handler=True)
+    kind, text, attempts = _execute(tool, arguments, context, limits)
+    return _Handled(_result(call, kind, text, limits), reached_handler=True, attempts=attempts)
 
 
 def run_agent(
@@ -231,7 +260,20 @@ def run_agent(
         if (reason := limit_reached()) is not None:
             return finish(reason)
 
-        turn = model.respond(system, messages, tools)
+        # The loop owns the retry (the SDK's is off), so the attempts are bounded once and a
+        # failed attempt is not a step (research.md R-05).
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                turn = model.respond(system, messages, tools)
+                break
+            except PermanentModelError as error:
+                return finish("model_error", detail=str(error))
+            except TransientModelError as error:
+                if attempt >= limits.model_attempts:
+                    return finish("model_error", detail=str(error))
+                sleep(min(RETRY_BASE_SECONDS * 2 ** (attempt - 1), RETRY_CAP_SECONDS))
         steps += 1
         input_tokens += turn.usage.input_tokens
         output_tokens += turn.usage.output_tokens
