@@ -1278,5 +1278,77 @@
     "recorded_at": "2026-12-23T22:07:26Z",
     "seq": 2,
     "sha256": "fe392fff510906471a3c2300daa0293a1994c2dc449b01fcc49f9a08b368f37c"
+  },
+  {
+    "bytes": 2056,
+    "local_id": "T016",
+    "path": "tests/agentloop/conftest.py",
+    "recorded_at": "2026-12-23T22:11:08Z",
+    "seq": 2,
+    "sha256": "816a0b063d256f7d0881c2d5b8d13691d3cbadee8828cfafd81c25a5a59ccbe4"
+  },
+  {
+    "bytes": 9389,
+    "local_id": "T016",
+    "path": "tests/agentloop/test_agent_loop.py",
+    "recorded_at": "2026-12-23T22:11:08Z",
+    "seq": 2,
+    "sha256": "331dbfce5b0f6c2fe78365fb1d6b3be9e5369c0ffce6e0ae728d9eeff8e484ef"
+  },
+  {
+    "bytes": 5512,
+    "local_id": "T017",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:11:54Z",
+    "seq": 2,
+    "sha256": "70d23a1977088c3a3a76942e55af9b05570ccac2c43c4720a14a66d7e6026889"
+  },
+  {
+    "bytes": 9074,
+    "local_id": "T018",
+    "path": "tests/agentloop/test_agent_limits.py",
+    "recorded_at": "2026-12-23T22:13:35Z",
+    "seq": 2,
+    "sha256": "2debd40d6b8235f6863811624077be10e7097e83f1cb7f89dd30a9eda5bada7b"
+  },
+  {
+    "bytes": 6957,
+    "local_id": "T019",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:14:07Z",
+    "seq": 2,
+    "sha256": "0c9138472127d1017e2e8cfd76679a001228a5b44cb9092d2c07613db919acbd"
+  },
+  {
+    "bytes": 12402,
+    "local_id": "T020",
+    "path": "tests/agentloop/test_agent_bad_calls.py",
+    "recorded_at": "2026-12-23T22:15:36Z",
+    "seq": 2,
+    "sha256": "cb696d22e19a5598816731e91506491545d76710c0a91a231a68128c07b11d6e"
+  },
+  {
+    "bytes": 10639,
+    "local_id": "T021",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:16:34Z",
+    "seq": 2,
+    "sha256": "aed5517d987fb8b4cbafafafb2e4e69459a56da055adca076af3744733e9a60e"
+  },
+  {
+    "bytes": 9409,
+    "local_id": "T022",
+    "path": "tests/agentloop/test_agent_retries.py",
+    "recorded_at": "2026-12-23T22:17:31Z",
+    "seq": 2,
+    "sha256": "85a2dff6ebaed99aaaa7d0460a96c5aa1999905a405271c299cfd6dbd84eaf04"
+  },
+  {
+    "bytes": 12547,
+    "local_id": "T023",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:18:12Z",
+    "seq": 2,
+    "sha256": "543dccdfd34cc025bd786492d0d9842691e284742a74df57af0ef30b3dab4459"
   }
 ]

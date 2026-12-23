@@ -84,44 +84,44 @@ Notes for every task:
 
 ## Phase 4: US2 Run a task to an answer
 
-- [ ] T016 [US2] Write the loop completion tests in tests/agentloop/test_agent_loop.py and the shared fixtures in tests/agentloop/conftest.py (FR-004, FR-005, FR-009, FR-021) {sonnet/high}
+- [X] T016 [US2] Write the loop completion tests in tests/agentloop/test_agent_loop.py and the shared fixtures in tests/agentloop/conftest.py (FR-004, FR-005, FR-009, FR-021) {sonnet/high}
   - objective: fix the loop's contract for a run that ends with an answer (SC-003, SC-004)
   - plan: conftest.py provides fixtures for a small registry with a read-only echo tool, RunLimits with the defaults, a ToolContext on tmp_path and a `run` helper that calls `run_agent` with them, so a later change of the signature touches one place; tests: two tool turns then an answer give `completed`, the answer text, exactly three model calls and two handler calls; one reply with two calls is followed by one user message with exactly two `tool_result` blocks whose ids match, in order; the assistant content passed back is equal to the content the model returned (the fake records a deep copy, so the comparison is by equality); earlier messages are identical between consecutive model calls; the tool list sent equals `registry.definitions()` on every call; `refusal` gives `refused` and runs no tool; `max_tokens` gives `model_error` with that detail and runs no tool; `tool_use` with no tool call gives `model_error` with the detail `tool_use_without_calls`; `end_turn` with no text gives `completed` with an empty answer; a call to an unregistered tool runs no handler and the run does not crash (the content of that error result is fixed by T020); RunResult carries steps and token totals
   - tests: `uv run pytest tests/agentloop/test_agent_loop.py -q` (fails until T017)
-- [ ] T017 [US2] Implement run_agent, ToolResult and RunResult in src/agentloop/loop.py (FR-004, FR-005, FR-009, FR-021) {opus/high}
+- [X] T017 [US2] Implement run_agent, ToolResult and RunResult in src/agentloop/loop.py (FR-004, FR-005, FR-009, FR-021) {opus/high}
   - objective: the core loop: send, run the calls, return one result per call, repeat until the model answers
   - plan: implement the loop of plan.md for the stop reasons `end_turn`, `refusal`, `tool_use` and every other value; freeze the registry at entry; append the assistant content unchanged; handle calls in order with the lookup step and a direct handler call; build one user message with one `tool_result` per call; return a RunResult for every exit; the lookup step returns the `unknown_tool` error result of plan.md; signature at this task `run_agent(task, *, system, model, registry, limits, context, clock=time.monotonic, sleep=time.sleep)`; limits, validation, timeouts, retries, permission and trace (with `RunResult.run_id`) are added by T019, T021, T023, T028 and T031
   - tests: `uv run pytest tests/agentloop/test_agent_loop.py -q && make lint`
 
 ## Phase 5: US3 A run always stops
 
-- [ ] T018 [US3] Write the limit tests in tests/agentloop/test_agent_limits.py (FR-006, FR-007, FR-013) {sonnet/high}
+- [X] T018 [US3] Write the limit tests in tests/agentloop/test_agent_limits.py (FR-006, FR-007, FR-013) {sonnet/high}
   - objective: fix every limit that ends a run (SC-005, SC-010)
   - plan: with a model scripted to ask for a tool every time and a step limit N, assert `step_limit`, exactly N model calls and that the calls of the Nth reply did not run; with turn usage that reaches the token budget exactly, and in a second case goes above it, assert `token_budget` and no further model call; with an injected clock that reaches the time limit before a model call and, in a second test, between two tool calls of one reply, assert `time_limit` and that the remaining calls did not run; with three consecutive calls to an unregistered tool, assert `repeated_failure`; assert that a successful call resets the count; assert that an answer on the last allowed step is `completed`
   - tests: `uv run pytest tests/agentloop/test_agent_limits.py -q` (fails until T019)
-- [ ] T019 [US3] Implement the step, token, time and consecutive-error limits in src/agentloop/loop.py (FR-006, FR-007, FR-013) {opus/high}
+- [X] T019 [US3] Implement the step, token, time and consecutive-error limits in src/agentloop/loop.py (FR-006, FR-007, FR-013) {opus/high}
   - objective: no run continues past a configured limit
   - plan: add the checks before each model call and after each reply, before its tools run, as in research.md R-12 and plan.md; count error results in a row per call and reset on `ok`; calls that are skipped get the kind `not_run` and are not sent to the model; use the injected clock only
   - tests: `uv run pytest tests/agentloop/test_agent_limits.py tests/agentloop/test_agent_loop.py -q && make lint`
 
 ## Phase 6: US4 Bad tool calls are answered, not executed
 
-- [ ] T020 [US4] Write the bad-call tests in tests/agentloop/test_agent_bad_calls.py (FR-008, FR-009, FR-010, FR-020) {sonnet/high}
+- [X] T020 [US4] Write the bad-call tests in tests/agentloop/test_agent_bad_calls.py (FR-008, FR-009, FR-010, FR-020) {sonnet/high}
   - objective: fix the error result for each kind of bad call (SC-006, SC-007, SC-008)
   - plan: unknown tool (this extends the crash test of T016 with the content): the result is an error that lists the registered names, no handler runs and the run continues to `completed`; a missing required argument and a wrongly typed one (the string "12" for an int) each give an error naming the field, with zero handler calls; an extra argument is refused; a handler that raises ToolError returns its message; a handler that raises another exception whose text holds a host path returns only the class name, with no "Traceback" and no path; a handler blocked on an event with `tool_timeout_seconds=0.05` gives `timed_out` and the run continues, and the test releases the event in teardown; a timed-out side-effecting tool's message says the action may still have taken effect; a result over `max_result_chars` is cut to that length and then followed by the cut marker, which is not counted toward the limit; a result of exactly that length is not cut
   - tests: `uv run pytest tests/agentloop/test_agent_bad_calls.py -q` (fails until T021)
-- [ ] T021 [US4] Implement argument validation, handler error handling, the handler timeout and the result cut in src/agentloop/loop.py (FR-008, FR-010, FR-020) {opus/high}
+- [X] T021 [US4] Implement argument validation, handler error handling, the handler timeout and the result cut in src/agentloop/loop.py (FR-008, FR-010, FR-020) {opus/high}
   - objective: a bad call is answered with an error result and its handler never runs
   - plan: add step 2 (strict `model_validate`, message from field paths and error types), step 4's error handling and daemon-thread timeout (research.md R-07) and step 5 of "Handling one tool call" in plan.md; an unexpected exception is reduced to "internal error in tool (ClassName)"
   - tests: `uv run pytest tests/agentloop/test_agent_bad_calls.py tests/agentloop/test_agent_loop.py tests/agentloop/test_agent_limits.py -q && make lint`
 
 ## Phase 7: US5 Transient failures are retried, within bounds
 
-- [ ] T022 [US5] Write the retry tests in tests/agentloop/test_agent_retries.py (FR-011, FR-012) {sonnet/high}
+- [X] T022 [US5] Write the retry tests in tests/agentloop/test_agent_retries.py (FR-011, FR-012) {sonnet/high}
   - objective: fix which failures are retried and how often (SC-009)
   - plan: a model that raises TransientModelError twice and then answers gives `completed`, with the injected sleep called with 0.5 and 1.0; one that raises it `model_attempts` times gives `model_error` and exactly that many calls; PermanentModelError gives `model_error` after one call and no sleep; the delay is capped at 8; a read-only retryable tool that raises TransientToolError once succeeds with two handler calls; with the error on every attempt the result is `failed` after `tool_attempts` calls; a read-only tool not flagged retryable and a side-effecting tool that raise TransientToolError each have exactly one handler call; a timed-out retryable tool is not retried
   - tests: `uv run pytest tests/agentloop/test_agent_retries.py -q` (fails until T023)
-- [ ] T023 [US5] Implement the model retry and the tool retry in src/agentloop/loop.py (FR-011, FR-012) {sonnet/high}
+- [X] T023 [US5] Implement the model retry and the tool retry in src/agentloop/loop.py (FR-011, FR-012) {sonnet/high}
   - objective: bounded retries owned by the loop, never for a side-effecting tool
   - plan: retry `model.respond` on TransientModelError with the delay `min(0.5 * 2 ** (attempt - 1), 8)` through the injected sleep; retry a handler only when the tool is read-only, flagged retryable and raised TransientToolError; failed model attempts do not count as steps
   - tests: `uv run pytest tests/agentloop/test_agent_retries.py tests/agentloop -q && make lint`
