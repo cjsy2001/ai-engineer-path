@@ -1054,5 +1054,141 @@
     "recorded_at": "2026-12-22T22:46:22Z",
     "seq": 1,
     "sha256": "3a54f5958244208150e8c0446fe575214edfe699aec621c6e2a6b5209a1b7692"
+  },
+  {
+    "bytes": 1159,
+    "local_id": "T001",
+    "path": "pyproject.toml",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "e79b8951b12ab8c99ec1dcf5c4902a26f22ec462cb687ea6a98134c20d90a758"
+  },
+  {
+    "bytes": 490,
+    "local_id": "T001",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "0f851a128b81b0e7c617875ded2a2d0b82987ca0c5a9828310edbbba0acdbc06"
+  },
+  {
+    "bytes": 95,
+    "local_id": "T001",
+    "path": "src/agentloop/__init__.py",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "9174d7d22fcad830c6a52082bafc5944362bac6780a875059589c5ab78d3c067"
+  },
+  {
+    "bytes": 0,
+    "local_id": "T001",
+    "path": "src/agentloop/model/__init__.py",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 0,
+    "local_id": "T001",
+    "path": "src/agentloop/tools/__init__.py",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 1591,
+    "local_id": "T002",
+    "path": ".env.example",
+    "recorded_at": "2026-12-23T21:38:03Z",
+    "seq": 2,
+    "sha256": "1f9664046b92885779cfbc0b363600aac80e08a3bc2c87e6ba52c8bb197f6316"
+  },
+  {
+    "bytes": 444,
+    "local_id": "T002",
+    "path": ".gitignore",
+    "recorded_at": "2026-12-23T21:38:03Z",
+    "seq": 2,
+    "sha256": "504baefd38d61bbb7f97a0abcb5b0fb9b1388608ddaf31917d88c095fcf404c7"
+  },
+  {
+    "bytes": 2218,
+    "local_id": "T002",
+    "path": "Makefile",
+    "recorded_at": "2026-12-23T21:38:03Z",
+    "seq": 2,
+    "sha256": "be7f91d4d743e3bd34015f5ab1b7316c74b41794546d84addf7b4518d0c29d95"
+  },
+  {
+    "bytes": 2370,
+    "local_id": "T003",
+    "path": "tests/agentloop/test_agent_no_framework.py",
+    "recorded_at": "2026-12-23T21:38:33Z",
+    "seq": 2,
+    "sha256": "63090c3bdc3be19ee9a4be23c343ce4a2e36dc4cba7b341acbb410bade79d5e6"
+  },
+  {
+    "bytes": 1609,
+    "local_id": "T004",
+    "path": "src/agentloop/errors.py",
+    "recorded_at": "2026-12-23T21:39:12Z",
+    "seq": 2,
+    "sha256": "8db1117ce8032edbf744c7e74398dabb7ed7a38503148f1ad6c8d1d363c8d279"
+  },
+  {
+    "bytes": 2632,
+    "local_id": "T004",
+    "path": "tests/agentloop/test_agent_errors.py",
+    "recorded_at": "2026-12-23T21:39:12Z",
+    "seq": 2,
+    "sha256": "61f3f1f033b3d6a81009d29117549fe17aec11facd125ee6feaaeab67937f939"
+  },
+  {
+    "bytes": 3302,
+    "local_id": "T005",
+    "path": "src/agentloop/config.py",
+    "recorded_at": "2026-12-23T21:40:18Z",
+    "seq": 2,
+    "sha256": "87ad38ba8b1dce8930260859cf843119879e5fb149051e81a54b70c4a7cdb75b"
+  },
+  {
+    "bytes": 6584,
+    "local_id": "T005",
+    "path": "tests/agentloop/test_agent_config.py",
+    "recorded_at": "2026-12-23T21:40:18Z",
+    "seq": 2,
+    "sha256": "b1dbb85d8246d45e3d5f79951a1f32a28ee6ea87807169eabd18daea8a9bfb85"
+  },
+  {
+    "bytes": 1354,
+    "local_id": "T006",
+    "path": "src/agentloop/model/base.py",
+    "recorded_at": "2026-12-23T21:41:30Z",
+    "seq": 2,
+    "sha256": "49c4514263e7ea036ee6f6aadec56b1e59ba0b513c9fb33cb05748bbcabefa97"
+  },
+  {
+    "bytes": 2588,
+    "local_id": "T006",
+    "path": "src/agentloop/model/fake.py",
+    "recorded_at": "2026-12-23T21:41:30Z",
+    "seq": 2,
+    "sha256": "86d61bf3366a5bfcb746449545407ceb82a2f3ec8b09b1c30d6caa794cb77164"
+  },
+  {
+    "bytes": 5700,
+    "local_id": "T006",
+    "path": "tests/agentloop/test_agent_model_fake.py",
+    "recorded_at": "2026-12-23T21:41:30Z",
+    "seq": 2,
+    "sha256": "fde75a52a055b62ae4f1df7f4985cf8ae2219ec6d240768c33f4ccdc489333b0"
+  },
+  {
+    "bytes": 13852,
+    "local_id": "T008",
+    "path": "tests/agentloop/test_agent_claude_model.py",
+    "recorded_at": "2026-12-23T21:43:46Z",
+    "seq": 2,
+    "sha256": "6b0c201e4739d64a56b78b7de0df4b4399be8549c0818b905a6ba5d3cbd37dcd"
   }
 ]

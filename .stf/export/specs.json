@@ -39,36 +39,39 @@
   },
   {
     "artefacts": {
+      "analyze": {
+        "specs/002-agent-loop/analysis/cross-artifact-analysis-2026-12-23-2.md": "6c4da2d5cc5a740a3dd2b5b1864e8f012472ebe02b8a1e217ad7d9dd76455422"
+      },
       "clarify": {
-        "specs/002-agent-loop/spec.md": "db64a22c0573ebc931719ed12fba1c3ddae00bbdf1f1247251788fa5d7f74bad"
+        "specs/002-agent-loop/spec.md": "957c4a91fa928607b5b95f1cd923dcff8d17cb9e526f55742512fbb607300214"
       },
       "plan": {
-        "specs/002-agent-loop/data-model.md": "ab5c4ab275a018fdb13d3bd301992bad744b098fadea5020769bc0b855451b8c",
-        "specs/002-agent-loop/plan.md": "c1ee92001958a4d2534ff220b442f1a673156dc30c6410f6b7592dd1716d0b6e",
-        "specs/002-agent-loop/research.md": "7b6732e794a93a3629af4179d94c0509950d5564f5d8c9120848404be22b5a45"
+        "specs/002-agent-loop/data-model.md": "2c976a6fb0a3754dd94d4768bc461e455414cc605a50743d34f01ae6d67998df",
+        "specs/002-agent-loop/plan.md": "55ae5424891065d100528ebe85fcba4d7b8b470a50cac799fd810c041f3fe8c2",
+        "specs/002-agent-loop/research.md": "3e6b017a3743cb513c41a11f69cfdf7f675c089bacb8e072ae1d9bca4fb97490"
       },
       "specify": {
         "specs/002-agent-loop/spec.md": "b207b7757a61c37f30358a40d7f6f438d69c319dee342039081a0ca313f45166"
       },
       "tasks": {
-        "specs/002-agent-loop/tasks.md": "45feb5099e657e12fd08f7e5b52eef450cde0d6f4a16d1c5ab854c915bb9f8d6"
+        "specs/002-agent-loop/tasks.md": "203fd18b9134b761ef0e3adf812b741b6ca6a259c767bebc61f98cb5ced06bfc"
       }
     },
     "created_at": "2026-12-21T22:28:57Z",
-    "gate": {
-      "reason": "analyze needs fresh eyes",
-      "runKey": "lifecycle-002-20261223-1",
-      "sessionId": "dc74781d-9092-4a85-b9b8-175786fa7b4f",
-      "setAt": "2026-12-23T16:41:58Z"
+    "gate": null,
+    "health": {
+      "at": "2026-12-23T21:33:27Z",
+      "highFindings": 0,
+      "report": "specs/002-agent-loop/analysis/cross-artifact-analysis-2026-12-23-2.md",
+      "score": 91
     },
-    "health": null,
     "moved": null,
-    "phase": "analyze",
+    "phase": "done",
     "seq": 2,
     "slug": "agent-loop",
     "summary": "A hand-written agent loop: tool registry, function calling, step limit, retries, handling for a missing parameter and an unknown tool, and a permission check.",
     "title": "Agent loop",
-    "updated_at": "2026-12-23T16:41:58Z"
+    "updated_at": "2026-12-23T21:33:27Z"
   },
   {
     "artefacts": {},

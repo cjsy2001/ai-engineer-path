@@ -297,5 +297,40 @@
     "supersedes": [],
     "title": "Spec 002 design: a manual loop on the Messages API in a new package, with loop-owned retry, Pydantic tool schemas and an append-only conversation",
     "updated_at": "2026-12-23T16:38:40Z"
+  },
+  {
+    "consequences": "Files touched: specs/002-agent-loop/spec.md (US3, FR-007, FR-016, FR-017, FR-020, A-008, Clarifications). Searched research.md, plan.md, data-model.md and tasks.md for the old wording: the only hit is tasks.md T018 (\"passes the token budget\", \"passes the time limit\"), reworded in the tasks phase of the same rework. No code, test, note or result exists yet for this spec.",
+    "corrects": [
+      "D-015",
+      "D-017"
+    ],
+    "created_at": "2026-12-23T21:23:31Z",
+    "local_id": "D-018",
+    "rationale": "The cross-artifact analysis of 2026-12-23 scored 71 and found that D-015 and D-017 had changed the meaning of FR-016 and A-008 without amending spec.md (findings M1, M2), that FR-017 disagreed with FR-014 (L1), and that FR-007 and FR-020 were less exact than the plan (L9). The user approved each wording on 2026-12-23. No behaviour of the plan changes: the plan already worked this way.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 2,
+    "statement": "FR-016: with no approver an ask resolves to deny; a run that is not interactive denies unless the person who started it pre-approved the tool by name (FR-025). A-008: the stop reason refused covers only the provider's stop_reason refusal; a plain-text decline ends as completed. FR-017: the default policy gives a side-effecting tool ask, only an explicit rule written by the caller gives allow, and under a policy with no matching rule it is denied (FR-014). FR-007: a limit stops the run when it is reached or passed. FR-020: a result is cut to the size and a marker is appended that does not count toward the size.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 002 amendments after the first analysis: FR-007, FR-016, FR-017, FR-020 and A-008 are reworded to match D-015 and D-017",
+    "updated_at": "2026-12-23T21:23:31Z"
+  },
+  {
+    "consequences": "Files touched: specs/002-agent-loop/research.md (R-03, R-06, R-09, R-11, R-12, R-13, R-14), plan.md, data-model.md. One new setting, AGENT_SCENARIO_COST_CEILING_USD. tasks.md is reworked in the same run.",
+    "corrects": [
+      "D-017"
+    ],
+    "created_at": "2026-12-23T21:25:17Z",
+    "local_id": "D-019",
+    "rationale": "Findings L3, L4, L6, L7, L9, L10, L11 and L13 of specs/002-agent-loop/analysis/cross-artifact-analysis-2026-12-23.md. Eight runs that each reach the 60,000 token budget cost at least USD 1.92, above the ceiling of NFR-005. Model-written arguments on the approver's terminal are untrusted text. The largest sample file is 4,297 bytes (wc -c on data/advisories), so the stated basis of the 8,000 character limit was wrong and is corrected.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 2,
+    "statement": "The Trace object mints the run_id and is a required argument of run_agent. The terminal approval prompt prints arguments as json.dumps(..., ensure_ascii=True) cut to 500 characters. The registry refuses a path_params name that is not a field of the input model, and path_params without path_root. The scenario check tool_called means the call reached its handler, read from the trace. The scenario script stops the set when the running cost reaches AGENT_SCENARIO_COST_CEILING_USD (default 1.00) and writes the remaining scenarios as not_run rows. A reply with stop_reason tool_use and no tool call ends as model_error with detail tool_use_without_calls. A limit is reached at greater-or-equal, and the first of steps, tokens, time gives the reason.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 002 plan additions after the first analysis: trace mints the run id, escaped approval prompt, registry checks path_params, scenario cost stop",
+    "updated_at": "2026-12-23T21:25:17Z"
   }
 ]
