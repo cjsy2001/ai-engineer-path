@@ -25,6 +25,9 @@ class ScriptedModel:
     does not catch it and the test fails.
     """
 
+    # What the run record of a trace names as the model.
+    name = "scripted"
+
     def __init__(self, script: Iterable[ModelTurn | BaseException]) -> None:
         self._script = list(script)
         self.calls: list[ModelCall] = []

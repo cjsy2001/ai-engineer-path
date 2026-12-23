@@ -153,6 +153,10 @@ def test_it_satisfies_the_model_interface(model):
     assert isinstance(model, AgentModel)
 
 
+def test_it_is_named_after_the_configured_model(model, monkeypatch):
+    assert model.name == make_settings(monkeypatch).model
+
+
 def test_no_key_raises_not_configured_and_builds_no_sdk_client(sdk):
     with pytest.raises(NotConfigured):
         claude.ClaudeAgentModel(AgentSettings())

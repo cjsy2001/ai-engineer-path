@@ -8,6 +8,7 @@ The model's reply is untrusted. Tool calls run only when the stop reason is `too
 (research.md R-02), and every call gets exactly one result, in order, in a single user message.
 """
 
+import json
 import threading
 import time
 from collections.abc import Callable
@@ -27,6 +28,7 @@ from agentloop.errors import (
 from agentloop.model.base import AgentModel, ToolCall
 from agentloop.policy import Decision, Policy
 from agentloop.tools.registry import Tool, ToolContext, ToolRegistry
+from agentloop.trace import Trace
 
 ToolResultKind = Literal[
     "ok", "unknown_tool", "invalid_arguments", "denied", "failed", "timed_out", "not_run"
@@ -75,6 +77,8 @@ class ToolResult:
 class RunResult:
     """What a run returns, whatever ended it (FR-021)."""
 
+    # The id of the trace that was passed to `run_agent`.
+    run_id: str
     # Set only for `completed`; an empty string when the reply held no text.
     answer: str | None
     stop_reason: StopReason
@@ -90,12 +94,27 @@ class RunResult:
 
 @dataclass(frozen=True)
 class _Handled:
-    """What handling one call produced: the result, and whether its handler was started."""
+    """What handling one call produced: the result, and what the trace records about it."""
 
     result: ToolResult
-    reached_handler: bool = False
+    # The registered name, or the model's text made printable when there is no such tool.
+    tool: str
+    # Size of the result before the cut.
+    result_chars: int
+    # Null when the call never reached the policy.
+    decision: str | None = None
+    rule: str | None = None
     # Handler attempts made; 0 when the call never reached its handler.
     attempts: int = 0
+    latency_ms: int = 0
+
+    @property
+    def reached_handler(self) -> bool:
+        return self.attempts > 0
+
+
+def _ms(seconds: float) -> int:
+    return int(round(seconds * 1000))
 
 
 def _cut(text: str, limit: int) -> tuple[str, bool]:
@@ -106,19 +125,34 @@ def _cut(text: str, limit: int) -> tuple[str, bool]:
     return f"{text[:limit]}\n{marker}", True
 
 
-def _result(call: ToolCall, kind: ToolResultKind, text: str, limits: RunLimits) -> ToolResult:
-    """The result of one call. An error is `Error (<kind>): <message>`; either is cut to size.
+def _result(
+    call: ToolCall, kind: ToolResultKind, text: str, limits: RunLimits
+) -> tuple[ToolResult, int]:
+    """The result of one call and its size before the cut.
 
-    The cut happens here, before the text is first sent, and never afterwards (research.md R-04).
+    An error is `Error (<kind>): <message>`; either is cut to size. The cut happens here, before
+    the text is first sent, and never afterwards (research.md R-04).
     """
-    content = text if kind == "ok" else f"Error ({kind}): {text}"
-    content, cut = _cut(content, limits.max_result_chars)
-    return ToolResult(call.id, kind, content, is_error=kind != "ok", cut=cut)
+    full = text if kind == "ok" else f"Error ({kind}): {text}"
+    content, cut = _cut(full, limits.max_result_chars)
+    return ToolResult(call.id, kind, content, is_error=kind != "ok", cut=cut), len(full)
 
 
 def _printable(text: object, limit: int = MAX_NAME_CHARS) -> str:
     """Text written by the model, made safe to echo: cut to size, nothing unprintable."""
     return "".join(char if char.isprintable() else "?" for char in str(text)[:limit])
+
+
+def _recorded_arguments(arguments: object, limits: RunLimits) -> str:
+    """The arguments of a call as the trace holds them: escaped JSON text, cut to size.
+
+    They are the model's text, recorded before validation, so they can be any JSON value.
+    """
+    try:
+        text = json.dumps(arguments, ensure_ascii=True, default=str)
+    except (TypeError, ValueError):
+        text = "(not JSON)"
+    return text[: limits.max_result_chars]
 
 
 def _validation_message(error: ValidationError) -> str:
@@ -190,27 +224,30 @@ def _execute(tool: Tool, arguments: BaseModel, context: ToolContext, limits: Run
             return kind, text, attempts
 
 
-def _denied_by(
+def _permit(
     tool: Tool, arguments: BaseModel, context: ToolContext, policy: Policy, approver: Approver
-) -> str | None:
-    """The name of the rule that denies this validated call, or None when it may run.
+) -> tuple[Decision, str, bool]:
+    """Decide one validated call: the policy's decision, the rule that settled it, and whether
+    the call may run.
 
-    Only two paths return None: an allow rule, and an ask rule that the approver answered with
-    True. Anything else, an approver that raises included, is a denial.
+    Only two paths say it may run: an allow rule, and an ask rule that the approver answered
+    with True. Anything else, an approver that raises included, is a denial.
     """
     outcome = policy.check(tool, arguments, context)
     if outcome.decision is Decision.ALLOW:
-        return None
+        return outcome.decision, outcome.rule, True
     if outcome.decision is not Decision.ASK:
-        return outcome.rule
+        return Decision.DENY, outcome.rule, False
     if isinstance(approver, DenyAll):
-        return ASK_NO_APPROVER
+        return outcome.decision, ASK_NO_APPROVER, False
     try:
         approved = approver.approve(ApprovalRequest(tool.name, arguments.model_dump()))
     except Exception:  # noqa: BLE001 - an approver that fails has not approved
-        return ASK_REFUSED
+        return outcome.decision, ASK_REFUSED, False
     # `is True`: a truthy value that is not the answer yes does not approve.
-    return None if approved is True else ASK_REFUSED
+    if approved is True:
+        return outcome.decision, outcome.rule, True
+    return outcome.decision, ASK_REFUSED, False
 
 
 def _handle(
@@ -220,33 +257,49 @@ def _handle(
     limits: RunLimits,
     policy: Policy,
     approver: Approver,
+    clock: Callable[[], float],
 ) -> _Handled:
     """Handle one tool call. The order is fixed, each step can end the call with an error
     result, and the handler runs only after every step before it has passed."""
+
+    def done(kind: ToolResultKind, text: str, tool_name: str, **recorded) -> _Handled:
+        result, chars = _result(call, kind, text, limits)
+        return _Handled(result, tool=tool_name, result_chars=chars, **recorded)
+
     # 1. Lookup. The name is the model's text: it is echoed only after it is cut to size.
     tool = registry.get(call.name) if isinstance(call.name, str) else None
     if tool is None:
         name = str(call.name)[:MAX_NAME_CHARS]
         known = ", ".join(registry.names())
         message = f"there is no tool named {name!r}; the tools are: {known}"
-        return _Handled(_result(call, "unknown_tool", message, limits))
+        return done("unknown_tool", message, _printable(call.name))
 
     # 2. Validation. Strict, so a string is not accepted for a number (research.md R-06).
     try:
         arguments = tool.input_model.model_validate(call.input, strict=True)
     except ValidationError as error:
-        return _Handled(_result(call, "invalid_arguments", _validation_message(error), limits))
+        return done("invalid_arguments", _validation_message(error), tool.name)
 
     # 3. Permission. Decided on the validated arguments, before the handler; there is no
     # argument and no branch that skips it (FR-014). The message names the rule and nothing
     # about the arguments.
-    rule = _denied_by(tool, arguments, context, policy, approver)
-    if rule is not None:
-        return _Handled(_result(call, "denied", f"denied by rule {rule}", limits))
+    decision, rule, allowed = _permit(tool, arguments, context, policy, approver)
+    if not allowed:
+        message = f"denied by rule {rule}"
+        return done("denied", message, tool.name, decision=decision.value, rule=rule)
 
     # 4. Execution, then 5. the size of the result.
+    started = clock()
     kind, text, attempts = _execute(tool, arguments, context, limits)
-    return _Handled(_result(call, kind, text, limits), reached_handler=True, attempts=attempts)
+    return done(
+        kind,
+        text,
+        tool.name,
+        decision=decision.value,
+        rule=rule,
+        attempts=attempts,
+        latency_ms=_ms(clock() - started),
+    )
 
 
 def run_agent(
@@ -259,6 +312,7 @@ def run_agent(
     context: ToolContext,
     policy: Policy,
     approver: Approver,
+    trace: Trace,
     clock: Callable[[], float] = time.monotonic,
     sleep: Callable[[float], None] = time.sleep,
 ) -> RunResult:
@@ -273,7 +327,20 @@ def run_agent(
     def finish(
         stop_reason: StopReason, *, answer: str | None = None, detail: str | None = None
     ) -> RunResult:
+        """Every way out of the run: write the `run` record, last, and build the result."""
+        trace.write(
+            "run",
+            stop_reason=stop_reason,
+            detail=detail,
+            steps=steps,
+            tool_calls=tool_calls,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            elapsed_ms=_ms(clock() - started),
+            model=str(getattr(model, "name", type(model).__name__)),
+        )
         return RunResult(
+            run_id=trace.run_id,
             answer=answer,
             stop_reason=stop_reason,
             detail=detail,
@@ -281,6 +348,36 @@ def run_agent(
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             tool_calls=tool_calls,
+        )
+
+    def record_model_call(attempts: int, since: float, turn=None, error=None) -> None:
+        trace.write(
+            "model_call",
+            # A failed call is not a step; its record carries the step it would have been.
+            step=steps if error is None else steps + 1,
+            attempts=attempts,
+            stop_reason=None if turn is None else turn.stop_reason,
+            error=None if error is None else str(error),
+            input_tokens=0 if turn is None else turn.usage.input_tokens,
+            output_tokens=0 if turn is None else turn.usage.output_tokens,
+            latency_ms=_ms(clock() - since),
+        )
+
+    def record_tool_call(call: ToolCall, handled: _Handled | None) -> None:
+        """One record per call. `handled` is None for a call that was not run."""
+        trace.write(
+            "tool_call",
+            step=steps,
+            tool_use_id=str(call.id),
+            tool=_printable(call.name) if handled is None else handled.tool,
+            arguments=_recorded_arguments(call.input, limits),
+            decision=None if handled is None else handled.decision,
+            rule=None if handled is None else handled.rule,
+            outcome="not_run" if handled is None else handled.result.kind,
+            attempts=0 if handled is None else handled.attempts,
+            latency_ms=0 if handled is None else handled.latency_ms,
+            result_chars=0 if handled is None else handled.result_chars,
+            cut=False if handled is None else handled.result.cut,
         )
 
     def out_of_time() -> bool:
@@ -305,20 +402,24 @@ def run_agent(
         # The loop owns the retry (the SDK's is off), so the attempts are bounded once and a
         # failed attempt is not a step (research.md R-05).
         attempt = 0
+        asked = clock()
         while True:
             attempt += 1
             try:
                 turn = model.respond(system, messages, tools)
                 break
             except PermanentModelError as error:
+                record_model_call(attempt, asked, error=error)
                 return finish("model_error", detail=str(error))
             except TransientModelError as error:
                 if attempt >= limits.model_attempts:
+                    record_model_call(attempt, asked, error=error)
                     return finish("model_error", detail=str(error))
                 sleep(min(RETRY_BASE_SECONDS * 2 ** (attempt - 1), RETRY_CAP_SECONDS))
         steps += 1
         input_tokens += turn.usage.input_tokens
         output_tokens += turn.usage.output_tokens
+        record_model_call(attempt, asked, turn=turn)
 
         if turn.stop_reason == "end_turn":
             return finish("completed", answer=turn.text)
@@ -337,18 +438,27 @@ def run_agent(
         # the calls of this reply are not run: their results could never be sent, and a side
         # effect that nobody reads is the worse outcome.
         if (reason := limit_reached()) is not None:
+            for call in turn.tool_calls:
+                record_tool_call(call, None)
             return finish(reason)
 
         results: list[ToolResult] = []
-        for call in turn.tool_calls:
-            handled = _handle(call, registry, context, limits, policy, approver)
+        for position, call in enumerate(turn.tool_calls):
+            handled = _handle(call, registry, context, limits, policy, approver, clock)
             tool_calls += handled.reached_handler
             results.append(handled.result)
+            record_tool_call(call, handled)
 
             # Error results in a row, counted per call across replies; a success resets it.
             errors_in_a_row = 0 if handled.result.kind == "ok" else errors_in_a_row + 1
+            reason = None
             if errors_in_a_row >= limits.max_consecutive_errors:
-                return finish("repeated_failure")
-            if out_of_time():
-                return finish("time_limit")
+                reason = "repeated_failure"
+            elif out_of_time():
+                reason = "time_limit"
+            if reason is not None:
+                # The calls after this one are never run; the trace says so.
+                for left in turn.tool_calls[position + 1 :]:
+                    record_tool_call(left, None)
+                return finish(reason)
         messages.append({"role": "user", "content": [result.block() for result in results]})

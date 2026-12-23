@@ -20,6 +20,8 @@ class ClaudeAgentModel:
             # Without this the SDK would look for a credential of its own.
             raise NotConfigured("ANTHROPIC_API_KEY is not set")
         self._settings = settings
+        # What the run record of a trace names as the model.
+        self.name = settings.model
         self._sdk = anthropic.Anthropic(
             api_key=settings.anthropic_api_key.get_secret_value(),
             timeout=settings.model_timeout_seconds,
