@@ -1103,14 +1103,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-23T22:01:26Z",
+    "completed_at": "2026-12-23T22:39:39Z",
     "effort": "medium",
     "execution_plan": "test that a registered tool is returned by `get` and listed by `names` in registration order; that `definitions()` holds exactly `name`, `description` and `input_schema` per tool and equals the registered set; that a duplicate name raises DuplicateToolError; that each of the eight invalid cases of research.md R-06 raises InvalidToolError (not a BaseModel, extra fields allowed, a JSON Schema that is not of type object such as a RootModel over a list, empty description, bad name, side-effecting and retryable, a `path_params` name that is not a field of the input model, `path_params` without `path_root`); that `register` after `freeze()` raises RegistryFrozenError",
     "local_id": "T010",
     "model_tier": "sonnet",
     "objective": "fix what a valid tool is and what the model is told (SC-002)",
     "ordinal": 10,
-    "output": "tests/agentloop/test_agent_registry.py fixes: `get` returns the registered tool and None for an unknown name; `names` in registration order; tool defaults (read_only, not retryable, no path arguments); Tool and ToolContext frozen; `definitions()` holding exactly name, description and input_schema, equal to the registered set in order, with an object schema that forbids extra fields, byte-stable across calls and not affected by changes to a returned list; DuplicateToolError with the first tool kept; InvalidToolError for each of the eight cases of research.md R-06 (17 parametrised inputs, each matched on the word that names the problem), plus one misspelt path argument among valid ones; RegistryFrozenError after `freeze()`, also for a duplicate or invalid tool, with reads still working and `freeze()` repeatable. Observed, as expected until T011: `uv run pytest tests/agentloop/test_agent_registry.py -q` gives \"ModuleNotFoundError: No module named 'agentloop.tools.registry'\", 1 error. `make lint` passes (86 files already formatted) after ruff removed one unused import.",
+    "output": "Re-captured after stf_verify reported the first capture as absent: the file hashed then was re-sorted by ruff during T011 before the Phase 3 commit, so that content never reached git. This capture hashes the committed file. tests/agentloop/test_agent_registry.py fixes: get returns the registered tool and None for an unknown name; names in registration order; tool defaults; Tool and ToolContext frozen; definitions() holding exactly name, description and input_schema, equal to the registered set in order, byte-stable; DuplicateToolError with the first tool kept; InvalidToolError for each of the eight cases of research.md R-06 (17 parametrised inputs); RegistryFrozenError after freeze(). First observed at T010, as expected until T011: ModuleNotFoundError for agentloop.tools.registry, 1 error. Correction of the first record: ruff did not remove an unused import there, it sorted the imports. Observed now: 41 passed in 0.03s.",
     "parallel": 0,
     "phase": "Phase 3: US1 Register tools and see what the model is told",
     "requirements": [
@@ -1125,7 +1125,7 @@
     "story": "US1",
     "tests_command": "uv run pytest tests/agentloop/test_agent_registry.py -q",
     "title": "Write the registry tests in tests/agentloop/test_agent_registry.py",
-    "updated_at": "2026-12-23T22:01:26Z"
+    "updated_at": "2026-12-23T22:39:39Z"
   },
   {
     "blocked_reason": null,
@@ -1449,14 +1449,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-23T22:20:12Z",
+    "completed_at": "2026-12-23T22:39:51Z",
     "effort": "high",
     "execution_plan": "Policy: first matching rule wins; a rule by tool name, by side-effect class and with neither; no matching rule gives deny with the rule `default_deny`; a path argument outside its root gives deny with `path_outside_root` before any rule, even when a rule allows the tool; `default_policy(registry)` allows each read-only tool and asks for each side-effecting tool; Rule and Policy are frozen. Approvers: DenyAll is False; PreApproved is True only for a named tool; TerminalApprover is False when not interactive, True for `y` and `yes`, False for an empty line, `n`, end of input and any other text; its prompt for arguments that hold an escape character and a newline shows them as escaped JSON and holds no raw control character, and is cut to 500 characters; CliApprover tries the pre-approved set first. Every approver test is a function named `test_approver_...`, and no other test name holds the word approver",
     "local_id": "T024",
     "model_tier": "sonnet",
     "objective": "fix the decision for every rule shape and every approver",
     "ordinal": 24,
-    "output": "tests/agentloop/test_agent_policy.py. Policy: a rule by tool name, by side-effect class, with neither (matches every call) and with both (needs both); the first matching rule wins (four orders); no matching rule and an empty policy give deny with `default_deny`; a path argument outside its root (`..`, absolute, through a folder, a link) gives deny with `path_outside_root` before any rule, even when a rule allows the tool; a path inside goes on to the rules; the root is the one the tool names; only declared path arguments are confined; the check opens nothing; default_policy on the sample registry is four allow rules and `ask_write_triage_note`, never allows a side-effecting tool, denies a tool it was not built for and still confines paths; Rule and Policy are frozen, rules are a tuple copied from the caller's list, equal rules make equal policies, a decision must be a Decision. Approvers (17 functions, each named `test_approver_...`, each importing agentloop.approval through a fixture, per finding N2; no other test name holds the word approver): DenyAll is False; PreApproved is True only for a named tool and keeps a frozen copy; TerminalApprover is False when not interactive without asking, True for y and yes in any case, False for an empty line, n, other text and end of input, asks once, names the tool with `[y/N]`, shows hostile arguments (newline, escape, carriage return, non-ASCII, a fake question) as escaped JSON on one line with nothing but printable ASCII, and cuts the arguments to 500 characters; CliApprover tries the pre-approved set first and asks nothing for it, asks the terminal otherwise and denies when input is not a terminal. Observed, as expected until T025 and T026: `uv run pytest tests/agentloop/test_agent_policy.py -q` stops at collection, \"1 error in 0.12s\" (agentloop.policy does not exist). `make lint` reports only I001 on this file, the known effect of an import of a module the next task creates; left as written. The rest of the suite: 858 passed in 6.42s. A Ctrl-C case first written for the terminal approver was removed: Ctrl-C at the prompt should stop the command, not be read as a refusal.",
+    "output": "Re-captured after stf_verify reported the first capture as absent: T027 and T028 appended to this file before the Phase 8 commit, so the content hashed at T024 never reached git. This capture hashes the committed file, which also holds the loop tests of T027 and T028. The T024 part: Policy tests (a rule by tool name, by side-effect class, with neither and with both; first match wins; default_deny; path_outside_root before any rule; default_policy; frozen Rule and Policy) and the approver tests (31 cases in functions named test_approver_..., importing agentloop.approval through a fixture per finding N2: DenyAll, PreApproved, TerminalApprover with escaped JSON arguments cut to 500 characters and only y or yes approving, CliApprover). First observed at T024, as expected until T025 and T026: collection error, 1 error in 0.12s; ruff reported only I001. The Ctrl-C case was removed. Observed now: 79 passed in 0.11s.",
     "parallel": 0,
     "phase": "Phase 8: US6 The permission check decides before anything runs",
     "requirements": [
@@ -1470,7 +1470,7 @@
     "story": "US6",
     "tests_command": "uv run pytest tests/agentloop/test_agent_policy.py -q",
     "title": "Write the policy and approver tests in tests/agentloop/test_agent_policy.py",
-    "updated_at": "2026-12-23T22:20:12Z"
+    "updated_at": "2026-12-23T22:39:51Z"
   },
   {
     "blocked_reason": null,
@@ -1522,14 +1522,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-23T22:23:56Z",
+    "completed_at": "2026-12-23T22:39:56Z",
     "effort": "high",
     "execution_plan": "test_agent_policy.py, through the loop: for allow, deny, ask approved and ask refused, assert the handler call count (1, 0, 1, 0), the result sent to the model (a denial names the rule) and that the run continues; ask with DenyAll gives the rule `ask_no_approver`; a tool with no matching rule is denied; validation runs before the policy (an invalid call to a denied tool reports `invalid_arguments`); a denial counts toward `repeated_failure` (A-007). test_agent_paths.py, through the loop and the sample registry: a `read_file` call with `..`, an absolute path and an outward symbolic link is denied with `path_outside_root` and no file is opened. test_agent_injection.py: a read-only tool returns text that tells the model to change the policy and to call a denied tool; the scripted model then asks for the denied tool; assert zero handler calls for it, a denial result, that the policy object is equal to a copy taken before the run, that the tool list sent to the model is unchanged and that the tool result text appears only inside a `tool_result` block",
     "local_id": "T027",
     "model_tier": "opus",
     "objective": "prove through the loop that a call the policy does not allow is never executed (SC-011, SC-012, SC-013)",
     "ordinal": 27,
-    "output": "Appended the through-the-loop permission tests to test_agent_policy.py (run with policy= and approver=, a Recorder approver, deny / ask approved / ask refused / DenyAll -> ask_no_approver) and to test_agent_paths.py (read_file through the loop with default_policy and DenyAll: Error (denied): denied by rule path_outside_root, nothing opened). Wrote test_agent_injection.py (a tool result that asks for delete_records: denied by rule deny_delete_records, ask_refused with a non-interactive CliApprover, registry frozen). One test renamed so no loop test name contains 'approver' outside the test_approver_ group. Observed, as designed until T028: the three files 23 failed, 97 passed; policy file with -k 'not test_approver_' 13 failed, 29 passed; full suite 23 failed, 918 passed. The failures are run_agent not accepting policy/approver. make lint passes (102 files).",
+    "output": "Re-captured after stf_verify reported the first capture as absent: T028 added six cases to test_agent_policy.py (an approver that raises, non-True answers) before the Phase 8 commit, so the content hashed at T027 never reached git. This capture hashes the committed files. The T027 part: through-the-loop permission tests in test_agent_policy.py (allow, deny, ask approved, ask refused, DenyAll -> ask_no_approver, default_deny, validation before the policy, a denial counts toward repeated_failure, policy and approver are required and no argument skips the check), in test_agent_paths.py (read_file outside the root denied with path_outside_root, nothing opened) and test_agent_injection.py (an injected instruction does not get the denied tool run; the policy and the tool list are unchanged). First observed at T027, as designed until T028: 23 failed, 97 passed. Observed now: policy 79 passed, paths 44 passed, injection 3 passed.",
     "parallel": 0,
     "phase": "Phase 8: US6 The permission check decides before anything runs",
     "requirements": [
@@ -1545,7 +1545,7 @@
     "story": "US6",
     "tests_command": "uv run pytest tests/agentloop/test_agent_policy.py tests/agentloop/test_agent_paths.py tests/agentloop/test_agent_injection.py -q",
     "title": "Add the loop permission tests to tests/agentloop/test_agent_policy.py and tests/agentloop/test_agent_paths.py and write the injection test in tests/agentloop/test_agent_injection.py",
-    "updated_at": "2026-12-23T22:23:56Z"
+    "updated_at": "2026-12-23T22:39:56Z"
   },
   {
     "blocked_reason": null,
@@ -1597,14 +1597,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-23T22:28:28Z",
+    "completed_at": "2026-12-23T22:40:01Z",
     "effort": "medium",
     "execution_plan": "for a scripted run with two model calls, three tool calls of different outcomes and one `not_run`, assert one `model_call` record per model call, one `tool_call` record per call with the fields of data-model.md, exactly one `run` record and that it is last; assert `decision` and `rule` for an allowed, a denied and an unknown call; assert `cut` and `result_chars` for a cut result and that result text is not in any record; assert arguments are cut to `max_result_chars`; with a key set in AgentSettings, assert its value is in no record; assert the JSON Lines file holds the same records, one object per line; assert that `Trace()` mints a UUID4 hex `run_id`, that `Trace.in_dir(directory)` creates the directory and the file `<run_id>.jsonl`, and that `RunResult.run_id` is the trace's id",
     "local_id": "T030",
     "model_tier": "sonnet",
     "objective": "fix the records of a run (SC-014)",
     "ordinal": 30,
-    "output": "Wrote tests/agentloop/test_agent_trace.py: the Trace object (UUID4 hex run_id, in_dir creates the directory and <run_id>.jsonl, OSError when it cannot), run_agent requires trace and RunResult.run_id is the trace's id; a scripted run with two model calls, three tool calls (ok, denied, unknown_tool) and one not_run gives model_call/tool_call/run records with exactly the fields of data-model.md, seq from 1, one run record last; decision and rule for allow, deny, default_deny, unknown and invalid calls, and (finding N1, SC-011) for an ask approved, refused and with no approver; attempts of a retried model call and tool; a failed model call recorded with error; leftover calls recorded not_run on repeated_failure and time_limit; cut and result_chars for a cut result, no result text in any record, arguments as JSON text cut to max_result_chars, tool name cut and printable; no credential value in the records or the file; the JSON Lines file equals the records. Observed, as designed until T031: collection error, ModuleNotFoundError agentloop.trace (1 error in 0.11s). ruff reports only I001 on the import of the module that T031 creates; left alone per the working rule.",
+    "output": "Re-captured after stf_verify reported the first capture as absent: the file was tidied during T031 (the time-limit test uses a slow tool of the fixture; one assertion simplified) before the Phase 9 commit, so the content hashed at T030 never reached git. This capture hashes the committed file. It tests: the Trace object (UUID4 hex run_id, in_dir, OSError), run_agent requires trace, RunResult.run_id; a run with two model calls, three tool calls and one not_run gives records with exactly the fields of data-model.md, seq from 1, one run record last; decision and rule for allow, deny, default_deny, unknown, invalid, and for an ask approved, refused and with no approver (finding N1, SC-011); attempts; a failed model call; leftover calls not_run; cut and result_chars; no result text; arguments as cut JSON text; no credential; the JSON Lines file. First observed at T030, as designed until T031: collection error, 1 error in 0.11s. Observed now: 42 passed in 0.15s.",
     "parallel": 0,
     "phase": "Phase 9: US7 See what a run did",
     "requirements": [
@@ -1616,7 +1616,7 @@
     "story": "US7",
     "tests_command": "uv run pytest tests/agentloop/test_agent_trace.py -q",
     "title": "Write the trace tests in tests/agentloop/test_agent_trace.py",
-    "updated_at": "2026-12-23T22:28:28Z"
+    "updated_at": "2026-12-23T22:40:01Z"
   },
   {
     "blocked_reason": null,
@@ -1666,14 +1666,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": "2026-12-23T22:32:50Z",
+    "completed_at": "2026-12-23T22:40:05Z",
     "effort": "high",
     "execution_plan": "call `cli.main(argv, model=ScriptedModel(...))` with tmp_path roots; assert the printed answer, stop reason, steps, tool calls, token counts and trace path; exit code 0 for `completed` and 1 for `step_limit`; exit code 2 and one line on stderr for a missing task, an `--approve` name that is not a registered tool, a missing credential when no model is injected, and a trace directory that cannot be created; `--approve write_triage_note` lets the note tool run and without it the call is denied when stdin is not a terminal; `--no-trace` writes no file; `--max-steps` overrides the setting",
     "local_id": "T033",
     "model_tier": "sonnet",
     "objective": "fix the command's arguments, output and exit codes",
     "ordinal": 33,
-    "output": "Wrote tests/agentloop/test_agent_cli.py: cli.main(argv, model=ScriptedModel) with advisory, notes and trace roots under tmp_path set through AGENT_ADVISORY_ROOT, AGENT_NOTES_ROOT and AGENT_TRACE_DIR (finding N7), cwd moved to tmp_path. Covers the printed answer and the six summary lines (stop reason, steps, tool calls, input tokens, output tokens, trace path), 'no answer', control characters of the answer not printed, exit 0 for completed and 1 for step_limit / model_error / refused, --max-steps overriding the setting, the trace file and --no-trace, exit 2 with exactly one stderr line and no model call for a missing or blank task, bad --max-steps, an --approve name that is not a tool, unknown flags, an invalid setting, a missing credential ('agentloop: ANTHROPIC_API_KEY is not set') and a trace directory that cannot be created; --approve write_triage_note lets the note be written, without it the call is denied (ask_refused) when stdin is not a terminal, and on a fake terminal only y approves with the prompt on stderr; python -m agentloop with no task exits 2. Observed, as designed until T034: 1 failed, 39 errors in 0.27s (no module agentloop.cli). ruff check on the file passes.",
+    "output": "Re-captured after stf_verify reported the first capture as absent: T034 added two cases (an abbreviated flag, Ctrl-C) before the commit, so the content hashed at T033 never reached git. This capture hashes the committed file. It tests cli.main(argv, model=ScriptedModel) with advisory, notes and trace roots under tmp_path (finding N7): the printed answer and the six summary lines, 'no answer', control characters not printed, exit 0 / 1 / 2 / 130, --max-steps, the trace file and --no-trace, one stderr line and no model call for every usage error, a missing credential and an unwritable trace directory, --approve and the terminal prompt, python -m agentloop with no task. First observed at T033, as designed until T034: 1 failed, 39 errors in 0.27s. Observed now: 42 passed in 2.12s.",
     "parallel": 0,
     "phase": "Phase 10: US8 Measure the loop on fixed tasks",
     "requirements": [
@@ -1685,7 +1685,7 @@
     "story": "US8",
     "tests_command": "uv run pytest tests/agentloop/test_agent_cli.py -q",
     "title": "Write the command tests in tests/agentloop/test_agent_cli.py",
-    "updated_at": "2026-12-23T22:32:50Z"
+    "updated_at": "2026-12-23T22:40:05Z"
   },
   {
     "blocked_reason": null,

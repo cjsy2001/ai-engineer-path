@@ -318,3 +318,13 @@
 {"at":"2026-12-23T22:38:04Z","id":318,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T036 done (1 artefact(s) hashed)"}
 {"at":"2026-12-23T22:38:52Z","id":319,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T040 done (1 artefact(s) hashed)"}
 {"at":"2026-12-23T22:38:54Z","id":320,"kind":"checkpoint","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"Phase 10: US8 Measure the loop on fixed tasks: partial (4/7 done; tests passed via `uv run pytest -q && make lint`; commit 239a4b6fad45) — Offline part only (T033-T036): 1085 passed in 6.40s, lint clean. T042, T037 (live, billed) wait for the user's agreement; T038 follows them."}
+{"at":"2026-12-23T22:39:23Z","id":321,"kind":"task","run_key":null,"seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T010: done → in_progress"}
+{"at":"2026-12-23T22:39:39Z","id":322,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T010 done (1 artefact(s) hashed)"}
+{"at":"2026-12-23T22:39:40Z","id":323,"kind":"task","run_key":null,"seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T024: done → in_progress"}
+{"at":"2026-12-23T22:39:42Z","id":324,"kind":"task","run_key":null,"seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T027: done → in_progress"}
+{"at":"2026-12-23T22:39:43Z","id":325,"kind":"task","run_key":null,"seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T030: done → in_progress"}
+{"at":"2026-12-23T22:39:44Z","id":326,"kind":"task","run_key":null,"seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T033: done → in_progress"}
+{"at":"2026-12-23T22:39:51Z","id":327,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T024 done (1 artefact(s) hashed)"}
+{"at":"2026-12-23T22:39:56Z","id":328,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T027 done (3 artefact(s) hashed)"}
+{"at":"2026-12-23T22:40:01Z","id":329,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T030 done (1 artefact(s) hashed)"}
+{"at":"2026-12-23T22:40:05Z","id":330,"kind":"task","run_key":"implement-002-20261223-1","seq":2,"session_id":"8110588e-a102-4c04-9e14-401f3b1348b6","summary":"T033 done (1 artefact(s) hashed)"}
