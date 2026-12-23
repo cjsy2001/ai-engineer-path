@@ -57,27 +57,27 @@ Notes for every task:
 
 ## Phase 3: US1 Register tools and see what the model is told
 
-- [ ] T010 [US1] Write the registry tests in tests/agentloop/test_agent_registry.py (FR-001, FR-002, FR-003, FR-018) {sonnet/medium}
+- [X] T010 [US1] Write the registry tests in tests/agentloop/test_agent_registry.py (FR-001, FR-002, FR-003, FR-018) {sonnet/medium}
   - objective: fix what a valid tool is and what the model is told (SC-002)
   - plan: test that a registered tool is returned by `get` and listed by `names` in registration order; that `definitions()` holds exactly `name`, `description` and `input_schema` per tool and equals the registered set; that a duplicate name raises DuplicateToolError; that each of the eight invalid cases of research.md R-06 raises InvalidToolError (not a BaseModel, extra fields allowed, a JSON Schema that is not of type object such as a RootModel over a list, empty description, bad name, side-effecting and retryable, a `path_params` name that is not a field of the input model, `path_params` without `path_root`); that `register` after `freeze()` raises RegistryFrozenError
   - tests: `uv run pytest tests/agentloop/test_agent_registry.py -q` (fails until T011)
-- [ ] T011 [US1] Implement Tool, ToolContext and ToolRegistry in src/agentloop/tools/registry.py (FR-001, FR-002, FR-003, FR-018) {sonnet/high}
+- [X] T011 [US1] Implement Tool, ToolContext and ToolRegistry in src/agentloop/tools/registry.py (FR-001, FR-002, FR-003, FR-018) {sonnet/high}
   - objective: the single source of the tool list, fixed before a run starts
   - plan: frozen dataclasses Tool and ToolContext as in data-model.md; ToolRegistry with `register` (the eight checks of research.md R-06), `get`, `names`, `definitions` and `freeze`; `definitions()` builds `input_schema` from `input_model.model_json_schema()` in registration order
   - tests: `uv run pytest tests/agentloop/test_agent_registry.py -q`
-- [ ] T012 [P] [US1] Implement confine in src/agentloop/tools/paths.py with tests/agentloop/test_agent_paths.py (FR-019) {opus/high}
+- [X] T012 [P] [US1] Implement confine in src/agentloop/tools/paths.py with tests/agentloop/test_agent_paths.py (FR-019) {opus/high}
   - objective: one function that keeps every file access inside a configured root
   - plan: `confine(root, relative)` returns `(root.resolve() / relative).resolve()` or raises PathOutsideRoot when the result is not relative to the resolved root, as in research.md R-08; it opens nothing; tests in a tmp_path root cover a plain file, `sub/../file`, a new file in a missing folder (accepted), `..`, an absolute path, a symbolic link that points outside and a link that points inside (accepted); assert with a monkeypatched `open` that no file is opened for a refused path
   - tests: `uv run pytest tests/agentloop/test_agent_paths.py -q`
-- [ ] T013 [US1] Write the sample tool tests in tests/agentloop/test_agent_tools.py (FR-024) {sonnet/medium}
+- [X] T013 [US1] Write the sample tool tests in tests/agentloop/test_agent_tools.py (FR-024) {sonnet/medium}
   - objective: fix the behaviour of the five advisory tools against a small fixture root
   - plan: build a tmp_path advisory root with three advisory text files in the format of data/advisories/ and one `osv/` JSON file; test `list_advisories` with and without a severity, `read_file` for a text and an OSV file and for a missing file (ToolError), `search_advisories` for a hit, no hit and `max_results`, `compare_versions` for less, equal, greater, a leading `v` and an unsupported format (ToolError), `write_triage_note` for a written file, an unknown advisory id (ToolError) and a text over 4,000 characters (refused by the input model); test that `build_registry()` registers exactly five tools in the order of plan.md, with one side-effecting tool, and that none is named for a shell, code or network action
   - tests: `uv run pytest tests/agentloop/test_agent_tools.py -q` (fails until T014)
-- [ ] T014 [US1] Implement the five sample tools and build_registry in src/agentloop/tools/advisories.py (FR-019, FR-024) {sonnet/high}
+- [X] T014 [US1] Implement the five sample tools and build_registry in src/agentloop/tools/advisories.py (FR-019, FR-024) {sonnet/high}
   - objective: a toolset for advisory triage over the local advisories (D-014)
   - plan: one Pydantic input model with `extra="forbid"` and one handler per tool, as in the table of plan.md; every file access goes through `confine` with the root from ToolContext; `read_file` declares `path_params=("path",)` and `path_root="advisories"`; handlers raise ToolError with a message written for the model and never include a host path outside the root; descriptions say when to call each tool
   - tests: `uv run pytest tests/agentloop/test_agent_tools.py tests/agentloop/test_agent_registry.py -q && make lint`
-- [ ] T015 [US1] Write the note in notes/agent-registry.md (FR-028) {sonnet/medium}
+- [X] T015 [US1] Write the note in notes/agent-registry.md (FR-028) {sonnet/medium}
   - objective: record what the registry and the sample tools showed
   - plan: write the four headings from what happened in T010 to T014 and the probe of research.md R-06 (lax validation accepts "12" for an int); state the tool list sent to the model
   - tests: `for h in "## Result" "## What went wrong" "## How it was found" "## What the fix changed"; do test "$(grep -c "^$h$" notes/agent-registry.md)" = 1 || exit 1; done`
