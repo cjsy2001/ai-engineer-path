@@ -115,7 +115,8 @@ def run_agent(
     # Built once: the tool list is part of the request prefix and must not change during a run.
     tools = registry.definitions()
     messages: list[dict] = [{"role": "user", "content": task}]
-    steps = input_tokens = output_tokens = tool_calls = 0
+    steps = input_tokens = output_tokens = tool_calls = errors_in_a_row = 0
+    started = clock()
 
     def finish(
         stop_reason: StopReason, *, answer: str | None = None, detail: str | None = None
@@ -130,7 +131,25 @@ def run_agent(
             tool_calls=tool_calls,
         )
 
+    def out_of_time() -> bool:
+        return clock() - started >= limits.time_limit_seconds
+
+    def limit_reached() -> StopReason | None:
+        """The limit that ends the run now, if any. A limit is reached at equal or above; when
+        several are, the reason is the first of steps, tokens, time (research.md R-12)."""
+        if steps >= limits.max_steps:
+            return "step_limit"
+        if input_tokens + output_tokens >= limits.token_budget:
+            return "token_budget"
+        if out_of_time():
+            return "time_limit"
+        return None
+
     while True:
+        # Checked before each model call.
+        if (reason := limit_reached()) is not None:
+            return finish(reason)
+
         turn = model.respond(system, messages, tools)
         steps += 1
         input_tokens += turn.usage.input_tokens
@@ -148,9 +167,23 @@ def run_agent(
             return finish("model_error", detail="tool_use_without_calls")
 
         messages.append({"role": "assistant", "content": turn.content})
+
+        # Checked again after the reply, before its tools run. When a limit ends the run here,
+        # the calls of this reply are not run: their results could never be sent, and a side
+        # effect that nobody reads is the worse outcome.
+        if (reason := limit_reached()) is not None:
+            return finish(reason)
+
         results: list[ToolResult] = []
         for call in turn.tool_calls:
             handled = _handle(call, registry, context)
             tool_calls += handled.reached_handler
             results.append(handled.result)
+
+            # Error results in a row, counted per call across replies; a success resets it.
+            errors_in_a_row = 0 if handled.result.kind == "ok" else errors_in_a_row + 1
+            if errors_in_a_row >= limits.max_consecutive_errors:
+                return finish("repeated_failure")
+            if out_of_time():
+                return finish("time_limit")
         messages.append({"role": "user", "content": [result.block() for result in results]})
