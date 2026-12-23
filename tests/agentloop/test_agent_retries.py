@@ -9,6 +9,7 @@ import threading
 import pytest
 from pydantic import BaseModel, ConfigDict
 
+from agentloop.approval import PreApproved
 from agentloop.config import RunLimits
 from agentloop.errors import PermanentModelError, ToolError, TransientModelError, TransientToolError
 from agentloop.model.base import ToolCall
@@ -248,7 +249,7 @@ def test_a_read_only_tool_that_is_not_flagged_retryable_is_called_once(run, hand
 def test_a_side_effecting_tool_is_called_exactly_once(run, handled):
     model = one_call_then_answer(call("flaky_write", failures=1))
 
-    run(model)
+    run(model, approver=PreApproved({"flaky_write"}))
 
     assert len(handled) == 1
     assert result_of(model)["is_error"] is True

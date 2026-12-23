@@ -9,6 +9,7 @@ import threading
 import pytest
 from pydantic import BaseModel, ConfigDict
 
+from agentloop.approval import PreApproved
 from agentloop.config import RunLimits
 from agentloop.errors import ToolError
 from agentloop.model.base import ToolCall
@@ -323,7 +324,11 @@ def test_a_handler_past_its_timeout_is_timed_out_and_the_run_goes_on(run, handle
 def test_a_timed_out_side_effecting_tool_says_the_action_may_have_taken_effect(run):
     model = one_call_then_answer(call("block_write", {}))
 
-    run(model, limits=RunLimits(tool_timeout_seconds=0.05))
+    run(
+        model,
+        limits=RunLimits(tool_timeout_seconds=0.05),
+        approver=PreApproved({"block_write"}),
+    )
 
     content = result_of(model)["content"]
     assert content.startswith("Error (timed_out): ")

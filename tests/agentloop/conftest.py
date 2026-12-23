@@ -8,7 +8,9 @@ not use the loop must still be collected before the loop exists.
 import pytest
 from pydantic import BaseModel, ConfigDict
 
+from agentloop.approval import DenyAll
 from agentloop.config import RunLimits
+from agentloop.policy import default_policy
 from agentloop.tools.registry import Tool, ToolContext, ToolRegistry
 
 SYSTEM = "You are a test agent. Use the tools."
@@ -59,7 +61,11 @@ def context(tmp_path):
 
 @pytest.fixture
 def run(registry, limits, context):
-    """Call `run_agent` with the fixtures above; any argument can be overridden by keyword."""
+    """Call `run_agent` with the fixtures above; any argument can be overridden by keyword.
+
+    With no `policy` the run gets the default policy of the registry, and with no `approver` it
+    gets `DenyAll`: a read-only tool runs and a side-effecting tool is denied.
+    """
 
     def call(model, task=TASK, **overrides):
         from agentloop.loop import run_agent
@@ -70,6 +76,8 @@ def run(registry, limits, context):
             "registry": registry,
             "limits": limits,
             "context": context,
+            "policy": default_policy(registry),
+            "approver": DenyAll(),
         }
         return run_agent(task, **(arguments | overrides))
 

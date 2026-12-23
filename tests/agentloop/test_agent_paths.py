@@ -195,3 +195,78 @@ def test_no_file_is_opened_or_created_for_an_accepted_path(root, opened):
 
     assert opened == []
     assert not (root / "missing").exists()
+
+
+# --- through the loop and the sample registry (SC-012) ---
+
+
+@pytest.fixture
+def advisory_context(root, tmp_path):
+    from agentloop.tools.registry import ToolContext
+
+    return ToolContext(advisory_root=root, notes_root=tmp_path / "notes")
+
+
+def read_file_run(run, advisory_context, path):
+    """Run one `read_file` call through the loop with the sample tools and the default policy."""
+    from agentloop.approval import DenyAll
+    from agentloop.model.base import ToolCall
+    from agentloop.model.fake import ScriptedModel, final_turn, tool_turn
+    from agentloop.policy import default_policy
+    from agentloop.tools.advisories import build_registry
+
+    registry = build_registry()
+    model = ScriptedModel(
+        [tool_turn(ToolCall("toolu_1", "read_file", {"path": path})), final_turn("done")]
+    )
+    result = run(
+        model,
+        registry=registry,
+        context=advisory_context,
+        policy=default_policy(registry),
+        approver=DenyAll(),
+    )
+    return result, model.calls[1].messages[2]["content"][0]
+
+
+@pytest.mark.parametrize("path", ["../secret.txt", "..", "/etc/passwd", "sub/../../secret.txt"])
+def test_a_read_file_call_outside_the_root_is_denied_and_opens_no_file(
+    run, advisory_context, opened, path
+):
+    result, block = read_file_run(run, advisory_context, path)
+
+    assert block["content"] == "Error (denied): denied by rule path_outside_root"
+    assert block["is_error"] is True
+    assert opened == []
+    assert (result.stop_reason, result.tool_calls) == ("completed", 0)
+
+
+def test_a_read_file_call_through_an_outward_link_is_denied_and_opens_no_file(
+    run, advisory_context, root, tmp_path, opened
+):
+    (root / "escape.txt").symlink_to(tmp_path / "secret.txt")
+
+    result, block = read_file_run(run, advisory_context, "escape.txt")
+
+    assert block["content"] == "Error (denied): denied by rule path_outside_root"
+    assert opened == []
+    assert result.tool_calls == 0
+
+
+def test_a_read_file_call_inside_the_root_is_allowed_and_returns_the_file(run, advisory_context):
+    result, block = read_file_run(run, advisory_context, "sub/../ok.txt")
+
+    assert block == {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "inside",
+        "is_error": False,
+    }
+    assert result.tool_calls == 1
+
+
+def test_the_denial_does_not_tell_the_model_what_is_outside_the_root(run, advisory_context):
+    _, block = read_file_run(run, advisory_context, "../secret.txt")
+
+    assert "outside" not in block["content"].replace("path_outside_root", "")
+    assert "secret" not in block["content"]

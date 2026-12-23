@@ -16,6 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
+from agentloop.approval import ApprovalRequest, Approver, DenyAll
 from agentloop.config import RunLimits
 from agentloop.errors import (
     PermanentModelError,
@@ -24,6 +25,7 @@ from agentloop.errors import (
     TransientToolError,
 )
 from agentloop.model.base import AgentModel, ToolCall
+from agentloop.policy import Decision, Policy
 from agentloop.tools.registry import Tool, ToolContext, ToolRegistry
 
 ToolResultKind = Literal[
@@ -44,6 +46,9 @@ MAX_VALIDATION_ERRORS = 10
 # The delay before model attempt n + 1 is base * 2^(n - 1), capped: the SDK's own figures.
 RETRY_BASE_SECONDS = 0.5
 RETRY_CAP_SECONDS = 8.0
+# The rule names of an ask that nobody approved. They are not rules of a policy.
+ASK_REFUSED = "ask_refused"
+ASK_NO_APPROVER = "ask_no_approver"
 
 
 @dataclass(frozen=True)
@@ -185,8 +190,36 @@ def _execute(tool: Tool, arguments: BaseModel, context: ToolContext, limits: Run
             return kind, text, attempts
 
 
+def _denied_by(
+    tool: Tool, arguments: BaseModel, context: ToolContext, policy: Policy, approver: Approver
+) -> str | None:
+    """The name of the rule that denies this validated call, or None when it may run.
+
+    Only two paths return None: an allow rule, and an ask rule that the approver answered with
+    True. Anything else, an approver that raises included, is a denial.
+    """
+    outcome = policy.check(tool, arguments, context)
+    if outcome.decision is Decision.ALLOW:
+        return None
+    if outcome.decision is not Decision.ASK:
+        return outcome.rule
+    if isinstance(approver, DenyAll):
+        return ASK_NO_APPROVER
+    try:
+        approved = approver.approve(ApprovalRequest(tool.name, arguments.model_dump()))
+    except Exception:  # noqa: BLE001 - an approver that fails has not approved
+        return ASK_REFUSED
+    # `is True`: a truthy value that is not the answer yes does not approve.
+    return None if approved is True else ASK_REFUSED
+
+
 def _handle(
-    call: ToolCall, registry: ToolRegistry, context: ToolContext, limits: RunLimits
+    call: ToolCall,
+    registry: ToolRegistry,
+    context: ToolContext,
+    limits: RunLimits,
+    policy: Policy,
+    approver: Approver,
 ) -> _Handled:
     """Handle one tool call. The order is fixed, each step can end the call with an error
     result, and the handler runs only after every step before it has passed."""
@@ -204,6 +237,13 @@ def _handle(
     except ValidationError as error:
         return _Handled(_result(call, "invalid_arguments", _validation_message(error), limits))
 
+    # 3. Permission. Decided on the validated arguments, before the handler; there is no
+    # argument and no branch that skips it (FR-014). The message names the rule and nothing
+    # about the arguments.
+    rule = _denied_by(tool, arguments, context, policy, approver)
+    if rule is not None:
+        return _Handled(_result(call, "denied", f"denied by rule {rule}", limits))
+
     # 4. Execution, then 5. the size of the result.
     kind, text, attempts = _execute(tool, arguments, context, limits)
     return _Handled(_result(call, kind, text, limits), reached_handler=True, attempts=attempts)
@@ -217,6 +257,8 @@ def run_agent(
     registry: ToolRegistry,
     limits: RunLimits,
     context: ToolContext,
+    policy: Policy,
+    approver: Approver,
     clock: Callable[[], float] = time.monotonic,
     sleep: Callable[[float], None] = time.sleep,
 ) -> RunResult:
@@ -299,7 +341,7 @@ def run_agent(
 
         results: list[ToolResult] = []
         for call in turn.tool_calls:
-            handled = _handle(call, registry, context, limits)
+            handled = _handle(call, registry, context, limits, policy, approver)
             tool_calls += handled.reached_handler
             results.append(handled.result)
 
