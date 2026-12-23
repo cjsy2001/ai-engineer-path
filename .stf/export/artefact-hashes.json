@@ -1184,11 +1184,35 @@
     "sha256": "fde75a52a055b62ae4f1df7f4985cf8ae2219ec6d240768c33f4ccdc489333b0"
   },
   {
+    "bytes": 7136,
+    "local_id": "T007",
+    "path": "exercises/spike_tools.py",
+    "recorded_at": "2026-12-23T21:59:35Z",
+    "seq": 2,
+    "sha256": "0a265387d397d8eea398b23454302e12739e0ab2642f1ffe6235dddff522d6ad"
+  },
+  {
+    "bytes": 6379,
+    "local_id": "T007",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-23T21:59:35Z",
+    "seq": 2,
+    "sha256": "80892d978ba845736d9c82a22610bf16d9c0f022ddb7fed51dbdb5bcbed6300a"
+  },
+  {
     "bytes": 13852,
     "local_id": "T008",
     "path": "tests/agentloop/test_agent_claude_model.py",
     "recorded_at": "2026-12-23T21:43:46Z",
     "seq": 2,
     "sha256": "6b0c201e4739d64a56b78b7de0df4b4399be8549c0818b905a6ba5d3cbd37dcd"
+  },
+  {
+    "bytes": 3742,
+    "local_id": "T009",
+    "path": "src/agentloop/model/claude.py",
+    "recorded_at": "2026-12-23T22:00:10Z",
+    "seq": 2,
+    "sha256": "63a1a94fb14c94cc753d976a55dc91dd1a47f2486deb40ff97abfc5c7ae5f2cb"
   }
 ]

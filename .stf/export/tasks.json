@@ -1032,26 +1032,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-23T21:59:35Z",
     "effort": "high",
     "execution_plan": "write a script that builds `anthropic.Anthropic(max_retries=0)`, sends one request with a system prompt, one tool named by the pattern of AV-04 and `output_config={\"effort\": \"low\"}`; prints the stop reason, the block types and the usage fields; appends `response.content` unchanged and a `tool_result`; sends again; then repeats the round with an `is_error: true` result; prints seconds and tokens per call and the total cost from exercises/_common.py; it writes no file; run it with `uv run --env-file .env python -m exercises.spike_tools`; add the headings `## AV-01` to `## AV-05` and `## AV-08` to verification.md, each with a line that starts with `Observed:` and the command output; under AV-02 list the block types of each reply and say whether a thinking block was present (if none was, say that AV-02 is confirmed only for replies without thinking); state for AV-05 whether 60,000 tokens and 120 s leave room",
     "local_id": "T007",
     "model_tier": "sonnet",
     "objective": "confirm the API shapes of research.md R-02 to R-04 on claude-opus-5-6 before ClaudeAgentModel is written, and measure tokens and seconds per call for A-005",
     "ordinal": 7,
-    "output": null,
+    "output": "Wrote exercises/spike_tools.py (anthropic.Anthropic(max_retries=0), a system prompt, one tool `lookup_advisory_v2`, output_config effort low; two rounds of two calls, the second round returning an is_error tool_result; prints stop reasons, block types, usage, seconds and cost; writes no file, never prints the key). With the user's agreement (\"run it now\") it was run once: `uv run --env-file .env python -m exercises.spike_tools`, exit 0, 4 calls, 2,174 input and 237 output tokens, 6.11 s, USD 0.013436. Per finding N9 that single run's output is the evidence; the live part of the tests command was not run a second time. Results in verification.md: AV-01 confirmed (tools with effort low accepted; stop_reason tool_use; tool_use block with id, name, parsed dict input); AV-02 confirmed only for replies without thinking (content passed back unchanged with a tool_result was accepted; block types ['tool_use'], ['text'], ['tool_use'], ['text']; no thinking block in any reply, thinking_tokens 0); AV-03 confirmed (is_error true accepted, model continued to end_turn and reported the failure); AV-04 confirmed for one name (64-character bound not tried); AV-05 leaves room on a small prompt (603 tokens and 1.53 s per call), with the real-task figure left to T042; AV-08 confirmed (cache fields 0, input_tokens + output_tokens is the figure). Artefact check after recording: 6 AV headings and at least 6 `Observed:` lines, exit 0; `make lint` passes. Note for T009: no thinking block appeared at effort low, so passing one back is still unobserved.",
     "parallel": 0,
     "phase": "Phase 2: Foundational",
     "requirements": [
       "FR-023"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "in_progress",
+    "status": "done",
     "story": null,
-    "tests_command": "`uv run --env-file .env python -m exercises.spike_tools && test \"$(grep -c '^## AV-0[1-58]$' specs/002-agent-loop/verification.md)\" = 6 && test \"$(grep -c '^Observed:' specs/002-agent-loop/verification.md)\" -ge 6`",
+    "tests_command": "uv run --env-file .env python -m exercises.spike_tools (run once, exit 0) ; then test \"$(grep -c '^## AV-0[1-58]$' specs/002-agent-loop/verification.md)\" = 6 && test \"$(grep -c '^Observed:' specs/002-agent-loop/verification.md)\" -ge 6",
     "title": "Run the live tool-use spike in exercises/spike_tools.py and record AV-01 to AV-05 and AV-08 in specs/002-agent-loop/verification.md",
-    "updated_at": "2026-12-23T21:41:42Z"
+    "updated_at": "2026-12-23T21:59:35Z"
   },
   {
     "blocked_reason": null,
@@ -1079,27 +1079,27 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-23T22:00:10Z",
     "effort": "high",
     "execution_plan": "read the T007 results in verification.md first and revise the T008 tests where a shape differs; build the SDK client once with the key, `timeout=settings.model_timeout_seconds` and `max_retries=0`; `respond` calls `messages.create` and returns a ModelTurn; catch the SDK errors most specific first and raise TransientModelError or PermanentModelError with the class name and status only; never log or return the key",
     "local_id": "T009",
     "model_tier": "sonnet",
     "objective": "the real implementation of AgentModel on the Claude Messages API",
     "ordinal": 9,
-    "output": null,
+    "output": "Read the T007 results first: every shape matched the plan (tools with effort low, tool_use blocks with id, name and dict input, content passed back unchanged, is_error accepted, cache fields 0), so no T008 test was revised. src/agentloop/model/claude.py: ClaudeAgentModel raises NotConfigured with no key, builds one SDK client with the key, timeout=settings.model_timeout_seconds and max_retries=0; `respond` calls messages.create with model, max_tokens, system, messages, tools and output_config effort only, and returns a ModelTurn whose content is the reply's content object, with tool calls in order, text blocks joined and cache fields summed into input_tokens. SDK errors map to TransientModelError (rate limit, status 500 and above, timeout, connection) or PermanentModelError (every other status, or an API error with no status) carrying the class name and status only; the SDK message and the key are never copied; a non-API error passes through. Before: ImportError at collection (T008). After: `uv run pytest tests/agentloop/test_agent_claude_model.py -q` 47 passed in 1.12s; `make lint` \"All checks passed!\", 85 files already formatted; full suite 615 passed in 4.82s (tests/agentloop: 166). Open point carried from AV-02: no reply in the spike held a thinking block, so passing one back is confirmed by the design and the unit test only, not live.",
     "parallel": 0,
     "phase": "Phase 2: Foundational",
     "requirements": [
       "FR-011",
       "FR-023"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": null,
-    "tests_command": "`uv run pytest tests/agentloop/test_agent_claude_model.py -q && make lint`",
+    "tests_command": "uv run pytest tests/agentloop/test_agent_claude_model.py -q && make lint",
     "title": "Implement ClaudeAgentModel in src/agentloop/model/claude.py",
-    "updated_at": "2026-12-23T16:41:54Z"
+    "updated_at": "2026-12-23T22:00:10Z"
   },
   {
     "blocked_reason": null,
