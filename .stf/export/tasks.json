@@ -1759,26 +1759,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-25T22:03:56Z",
     "effort": "medium",
     "execution_plan": "with the user's agreement run `make agent TASK=\"What is the severity of GHSA-479r-gv45-rqj9 and which version fixes it?\"` once; add the heading `## SC-015` to verification.md with a line that starts with `Observed:` and the output, the exit code, the steps, the tokens and the trace file name; add a second `Observed:` line under `## AV-05` saying whether 60,000 tokens and 120 s held; if the stop reason is not `completed`, record it as it is, do not mark the task done, and ask the user",
     "local_id": "T042",
     "model_tier": "sonnet",
     "objective": "confirm the single-task command against the real model (SC-015) and that the token budget and time limit of A-005 hold for a normal task",
     "ordinal": 37,
-    "output": null,
+    "output": "With the user's agreement, ran `make agent TASK=\"What is the severity of GHSA-479r-gv45-rqj9 and which version fixes it?\"` once on 2026-12-25 against claude-opus-5-6. Exit code 0, stop reason completed, 2 steps, 1 tool call (read_file, allowed by allow_read_file, ok), 4,866 input and 171 output tokens, 3.07 s run time, about USD 0.023. The answer gave severity moderate and fix version 1.9.1, which match data/advisories/GHSA-479r-gv45-rqj9.txt. Trace file .agent/traces/761950b072d9401482712378c17eca94.jsonl (gitignored, named in the Observed line per N7). Added `## SC-015` with an Observed line and a second Observed line under `## AV-05`: the 60,000-token budget and the 120 s limit both held. Check command exited 0.",
     "parallel": 0,
     "phase": "Phase 10: US8 Measure the loop on fixed tasks",
     "requirements": [
       "FR-025"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": "US8",
-    "tests_command": "`grep -l '\"completed\"' .agent/traces/*.jsonl && grep -A12 \"^## SC-015$\" specs/002-agent-loop/verification.md | grep -q \"^Observed:\"`",
+    "tests_command": "grep -l '\"completed\"' .agent/traces/*.jsonl && grep -A12 \"^## SC-015$\" specs/002-agent-loop/verification.md | grep -q \"^Observed:\"",
     "title": "Run one task live with make agent and record SC-015 and AV-05 in specs/002-agent-loop/verification.md",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-25T22:03:56Z"
   },
   {
     "blocked_reason": null,

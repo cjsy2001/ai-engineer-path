@@ -91,6 +91,12 @@ small tool and short results; a real task sends five tool definitions and adviso
 R-11 estimates at 11,600 tokens per task against the 60,000 budget. That estimate is still unmeasured: the
 first single-task run (T042) adds a second `Observed:` line here.
 
+Observed: both limits held with wide room on the first single-task run (T042, see SC-015). The run used 5,037
+tokens (4,866 input and 171 output) against the 60,000 budget, and 3.07 s of run time against the 120 s limit.
+It took 2 model calls of 2,109 and 2,928 tokens, at 1.44 s and 1.63 s. The R-11 estimate of 11,600 tokens
+assumed 4 calls; this task needed one `read_file` call, so it is one data point for a simple lookup and not a
+figure for a task that lists or compares.
+
 ## AV-08
 
 Observed: confirmed. Every reply reported `cache_creation_input_tokens: 0` and `cache_read_input_tokens: 0`,
@@ -98,3 +104,17 @@ so with no caching `usage.input_tokens + usage.output_tokens` is the figure to s
 which add up to the run's 2,174 input and 237 output tokens (USD 0.013436 at the prices of
 `exercises/_common.py`). The usage object also carries `cache_creation`, `inference_geo`,
 `output_tokens_details`, `service_tier` and `speed`, none of which the loop reads.
+
+## SC-015
+
+Observed: `make agent TASK="What is the severity of GHSA-479r-gv45-rqj9 and which version fixes it?"`, run
+once on 2026-12-25 against `claude-opus-5-6`, exited 0 and printed this answer: "GHSA-479r-gv45-rqj9 has
+**moderate** severity and is fixed in version **1.9.1** of `github.com/l3montree-dev/devguard` (Go). All
+versions below 1.9.1 are affected, and the advisory lists no workarounds, so upgrading is the only remedy it
+gives." Severity and fix version match `data/advisories/GHSA-479r-gv45-rqj9.txt` and the fix version in
+`data/labelled.jsonl`. The summary lines were `stop reason: completed`, `steps: 2`, `tool calls: 1`,
+`input tokens: 4866`, `output tokens: 171`. The trace file is
+`.agent/traces/761950b072d9401482712378c17eca94.jsonl` (gitignored, mode 0600), with 4 records: a model call
+that asked for `read_file` on `GHSA-479r-gv45-rqj9.txt`, the tool call (decision `allow`, rule
+`allow_read_file`, outcome `ok`, 1,841 characters, not cut), a second model call that ended the turn, and the
+run record. At USD 4 and 20 per million tokens the run cost about USD 0.023.
