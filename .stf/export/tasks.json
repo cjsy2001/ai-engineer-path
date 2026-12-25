@@ -1805,49 +1805,49 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-25T22:06:28Z",
     "effort": "medium",
     "execution_plan": "write the four headings from T007, T042 and T037: success rate, steps and cost per task, which scenarios failed and why, and how the measured figures compare with the estimates of research.md R-11",
     "local_id": "T038",
     "model_tier": "sonnet",
     "objective": "record what the live runs showed",
     "ordinal": 39,
-    "output": null,
+    "output": "Wrote notes/agent-scenarios.md with the four headings, from the three live runs (T007 spike, T042 single task, T037 scenario set). Result: 8 of 8 scenarios, per-scenario steps, tool calls, tokens and cost, and a table against research.md R-11 (2.4 calls per task against 4 estimated, 2,394 input and 112 output tokens per call against 2,500 and 400, USD 0.028 per task against 0.072, USD 0.22 for 8 against 0.58). What went wrong: no scenario failed so the set does not show where the loop breaks; the estimate was high on calls and output tokens; the spike under-sized a real call; the result file keeps no trace per scenario. No fix was applied to scenarios or prompt. Table arithmetic re-checked against results/agent_scenarios.json. Heading check exited 0.",
     "parallel": 0,
     "phase": "Phase 10: US8 Measure the loop on fixed tasks",
     "requirements": [
       "FR-028"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": "US8",
-    "tests_command": "`for h in \"## Result\" \"## What went wrong\" \"## How it was found\" \"## What the fix changed\"; do test \"$(grep -c \"^$h$\" notes/agent-scenarios.md)\" = 1 || exit 1; done`",
+    "tests_command": "for h in \"## Result\" \"## What went wrong\" \"## How it was found\" \"## What the fix changed\"; do test \"$(grep -c \"^$h$\" notes/agent-scenarios.md)\" = 1 || exit 1; done",
     "title": "Write the note in notes/agent-scenarios.md",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-25T22:06:28Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-25T22:06:34Z",
     "effort": "low",
     "execution_plan": "parametrise over agent-registry, agent-loop, agent-permissions and agent-scenarios; assert each file exists under notes/ and holds each of the four headings exactly once; do not change tests/test_notes.py",
     "local_id": "T039",
     "model_tier": "haiku",
     "objective": "keep the four notes and their headings under test (SC-017)",
     "ordinal": 40,
-    "output": null,
+    "output": "Added tests/agentloop/test_agent_notes.py: parametrised over agent-registry, agent-loop, agent-permissions and agent-scenarios; each note must exist under notes/ and hold each of the four headings exactly once. tests/test_notes.py is unchanged. Seen failing: with notes/agent-scenarios.md moved away, `uv run pytest tests/agentloop/test_agent_notes.py -q` gave 1 failed, 3 passed; with the note restored, 4 passed.",
     "parallel": 1,
     "phase": "Phase 11: Polish",
     "requirements": [
       "FR-028"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": null,
-    "tests_command": "`uv run pytest tests/agentloop/test_agent_notes.py -q`",
+    "tests_command": "uv run pytest tests/agentloop/test_agent_notes.py -q",
     "title": "Add the notes test in tests/agentloop/test_agent_notes.py",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-25T22:06:34Z"
   },
   {
     "blocked_reason": null,

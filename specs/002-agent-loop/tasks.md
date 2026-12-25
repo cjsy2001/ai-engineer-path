@@ -194,14 +194,14 @@ Notes for every task:
   - objective: measure the loop on the fixed tasks and confirm or refute A-009 and A-011
   - plan: with the user's agreement run `make agent-scenarios` once; add the headings `## SC-016`, `## AV-06` and `## AV-07` to verification.md, each with a line that starts with `Observed:`, holding the success count, the failed checks per scenario, the `not_run` count, the total tokens and the cost; if the script stopped at the cost ceiling, or fewer than 6 of 8 succeed, record the figures as they are and ask the user; do not edit the scenarios or the prompt to change the outcome
   - tests: `test -f results/agent_scenarios.json && uv run python -c "import json; m=json.load(open('results/agent_scenarios.json'))['metrics']; assert m['scenarios'] >= 8; print(m['succeeded'], m['scenarios'], m['not_run'])" && grep -A12 "^## SC-016$" specs/002-agent-loop/verification.md | grep -q "^Observed:"`
-- [ ] T038 [US8] Write the note in notes/agent-scenarios.md (FR-028) {sonnet/medium}
+- [X] T038 [US8] Write the note in notes/agent-scenarios.md (FR-028) {sonnet/medium}
   - objective: record what the live runs showed
   - plan: write the four headings from T007, T042 and T037: success rate, steps and cost per task, which scenarios failed and why, and how the measured figures compare with the estimates of research.md R-11
   - tests: `for h in "## Result" "## What went wrong" "## How it was found" "## What the fix changed"; do test "$(grep -c "^$h$" notes/agent-scenarios.md)" = 1 || exit 1; done`
 
 ## Phase 11: Polish
 
-- [ ] T039 [P] Add the notes test in tests/agentloop/test_agent_notes.py (FR-028) {haiku/low}
+- [X] T039 [P] Add the notes test in tests/agentloop/test_agent_notes.py (FR-028) {haiku/low}
   - objective: keep the four notes and their headings under test (SC-017)
   - plan: parametrise over agent-registry, agent-loop, agent-permissions and agent-scenarios; assert each file exists under notes/ and holds each of the four headings exactly once; do not change tests/test_notes.py
   - tests: `uv run pytest tests/agentloop/test_agent_notes.py -q`

@@ -1608,6 +1608,22 @@
     "sha256": "58f5585821c2adf43663e21be3d061b20e70f849a1ce4130a4ab412aaab79006"
   },
   {
+    "bytes": 5159,
+    "local_id": "T038",
+    "path": "notes/agent-scenarios.md",
+    "recorded_at": "2026-12-25T22:06:28Z",
+    "seq": 2,
+    "sha256": "6a3109f43a912d9f69e1d7b25fe877ba5742b0d64a10d881b224e87fea47a04f"
+  },
+  {
+    "bytes": 753,
+    "local_id": "T039",
+    "path": "tests/agentloop/test_agent_notes.py",
+    "recorded_at": "2026-12-25T22:06:34Z",
+    "seq": 2,
+    "sha256": "983b6703932bc505ac9f355326357936d7cdb08de4f3f5cb40fbf6a13b4ea8c8"
+  },
+  {
     "bytes": 7691,
     "local_id": "T040",
     "path": "README.md",
