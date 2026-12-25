@@ -1782,26 +1782,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-25T22:05:27Z",
     "effort": "medium",
     "execution_plan": "with the user's agreement run `make agent-scenarios` once; add the headings `## SC-016`, `## AV-06` and `## AV-07` to verification.md, each with a line that starts with `Observed:`, holding the success count, the failed checks per scenario, the `not_run` count, the total tokens and the cost; if the script stopped at the cost ceiling, or fewer than 6 of 8 succeed, record the figures as they are and ask the user; do not edit the scenarios or the prompt to change the outcome",
     "local_id": "T037",
     "model_tier": "sonnet",
     "objective": "measure the loop on the fixed tasks and confirm or refute A-009 and A-011",
     "ordinal": 38,
-    "output": null,
+    "output": "With the user's agreement, ran `make agent-scenarios` once on 2026-12-25 against claude-opus-5-6 at effort low. Exit 0; wrote results/agent_scenarios.json. 8 of 8 scenarios succeeded, no failed checks, not_run 0, every row stopped with completed. Totals: 45,491 input and 2,133 output tokens in 19 model calls, cost USD 0.224624 (ceiling USD 1.00 not reached). Added `## SC-016`, `## AV-06` and `## AV-07` to verification.md, each with an Observed line (success count, failed checks, not_run, tokens, cost). AV-07 confirms A-009 (cost under ceiling) and A-011 (6 of 8 threshold). The scenarios and the prompt were not edited. Check command printed `8 8 0` and exited 0.",
     "parallel": 0,
     "phase": "Phase 10: US8 Measure the loop on fixed tasks",
     "requirements": [
       "FR-026"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": "US8",
-    "tests_command": "`test -f results/agent_scenarios.json && uv run python -c \"import json; m=json.load(open('results/agent_scenarios.json'))['metrics']; assert m['scenarios'] >= 8; print(m['succeeded'], m['scenarios'], m['not_run'])\" && grep -A12 \"^## SC-016$\" specs/002-agent-loop/verification.md | grep -q \"^Observed:\"`",
+    "tests_command": "test -f results/agent_scenarios.json && uv run python -c \"import json; m=json.load(open('results/agent_scenarios.json'))['metrics']; assert m['scenarios'] >= 8; print(m['succeeded'], m['scenarios'], m['not_run'])\" && grep -A12 \"^## SC-016$\" specs/002-agent-loop/verification.md | grep -q \"^Observed:\"",
     "title": "Run the scenario set live and record the result in results/agent_scenarios.json and specs/002-agent-loop/verification.md",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-25T22:05:27Z"
   },
   {
     "blocked_reason": null,

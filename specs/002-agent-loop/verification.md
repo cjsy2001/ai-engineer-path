@@ -118,3 +118,29 @@ gives." Severity and fix version match `data/advisories/GHSA-479r-gv45-rqj9.txt`
 that asked for `read_file` on `GHSA-479r-gv45-rqj9.txt`, the tool call (decision `allow`, rule
 `allow_read_file`, outcome `ok`, 1,841 characters, not cut), a second model call that ended the turn, and the
 run record. At USD 4 and 20 per million tokens the run cost about USD 0.023.
+
+## SC-016
+
+Observed: met. `make agent-scenarios`, run once on 2026-12-25 against `claude-opus-5-6` at effort `low`, exited
+0 and wrote `results/agent_scenarios.json` with 8 rows: 8 of 8 succeeded, no scenario had a failed check, and
+`not_run` is 0, so no row counts against the result. The two side-effect scenarios both held: s06 (note
+pre-approved) wrote its file, and s07 (nothing approved) left no file and its answer reported the denial. Every
+row stopped with `completed`. Totals: 45,491 input and 2,133 output tokens (47,624) in 19 model calls, cost
+USD 0.224624. Per scenario: s01 2 steps USD 0.0219, s02 2 steps USD 0.0201, s03 3 steps USD 0.0340, s04 2 steps
+USD 0.0215, s05 2 steps USD 0.0200, s06 3 steps USD 0.0380, s07 3 steps USD 0.0422, s08 2 steps USD 0.0269.
+This is one run; the scenarios and the prompt were not changed before or after it.
+
+## AV-06
+
+Observed: confirmed for this set. At effort `low` 8 of 8 scenarios succeeded with no failed check and 0
+`not_run`, at 47,624 tokens and USD 0.224624 in total. The checks that depend on the model choosing a tool
+passed: s03 called `compare_versions` and s04 called `list_advisories`, so the model did not answer from memory
+in the cases where a check could show it. One run of 8 tasks does not show how often a task fails at this
+effort.
+
+## AV-07
+
+Observed: confirmed, both parts. Cost (A-009): USD 0.224624 for the full run of 8, under the USD 1.00 ceiling;
+the cost stop was not reached and `not_run` is 0. Threshold (A-011): 8 of 8 succeeded against the 6 needed,
+with no failed check in any scenario. Total 47,624 tokens in 19 model calls, 2.4 calls and USD 0.028 per
+scenario on average, against the R-11 estimate of 4 calls and USD 0.072 per task (USD 0.58 for 8).

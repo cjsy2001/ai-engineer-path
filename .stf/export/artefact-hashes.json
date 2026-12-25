@@ -1592,6 +1592,22 @@
     "sha256": "e805046951edfbc64f6817ac1bff89e4fdc9d79df77a3eaa06f4e2182f43e0a3"
   },
   {
+    "bytes": 3084,
+    "local_id": "T037",
+    "path": "results/agent_scenarios.json",
+    "recorded_at": "2026-12-25T22:05:27Z",
+    "seq": 2,
+    "sha256": "7702f2c4c759466c26fd0c0fadec4ec0d91c3b558447f8fcbd26a0d9f099f319"
+  },
+  {
+    "bytes": 9698,
+    "local_id": "T037",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-25T22:05:27Z",
+    "seq": 2,
+    "sha256": "58f5585821c2adf43663e21be3d061b20e70f849a1ce4130a4ab412aaab79006"
+  },
+  {
     "bytes": 7691,
     "local_id": "T040",
     "path": "README.md",
