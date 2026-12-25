@@ -144,3 +144,51 @@ Observed: confirmed, both parts. Cost (A-009): USD 0.224624 for the full run of 
 the cost stop was not reached and `not_run` is 0. Threshold (A-011): 8 of 8 succeeded against the 6 needed,
 with no failed check in any scenario. Total 47,624 tokens in 19 model calls, 2.4 calls and USD 0.028 per
 scenario on average, against the R-11 estimate of 4 calls and USD 0.072 per task (USD 0.58 for 8).
+
+# Final review
+
+Run on 2026-12-25 by T041 at commit c1a413c, with no `ANTHROPIC_API_KEY` in the shell. Commands and results of
+this session: `rm -rf .ruff_cache && make install && make lint && make test && make gitleaks` exited 0
+(`uv sync --locked` clean; ruff check and format clean on 114 files; 1,089 passed in 6.63 s; gitleaks scanned
+50 commits, no leaks). `uv run pytest tests/agentloop -q` gave 640 passed in 3.27 s.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| SC-001 | met | the gate command exited 0 with no credential; 640 tests belong to this spec (40 needed, A-010) |
+| SC-002 | met | `test_agent_registry.py`, 41 passed |
+| SC-003 | met | `test_agent_loop.py`, 25 passed |
+| SC-004 | met | `test_agent_loop.py` |
+| SC-005 | met | `test_agent_limits.py`, 22 passed |
+| SC-006 | met | `test_agent_bad_calls.py`, 31 passed |
+| SC-007 | met | `test_agent_bad_calls.py` |
+| SC-008 | met | `test_agent_bad_calls.py` |
+| SC-009 | met | `test_agent_retries.py`, 20 passed |
+| SC-010 | met | `test_agent_limits.py` |
+| SC-011 | met | `test_agent_policy.py`, 79 passed; the decision in the trace in `test_agent_trace.py` |
+| SC-012 | met | `test_agent_paths.py`, 44 passed |
+| SC-013 | met | `test_agent_injection.py`, 3 passed |
+| SC-014 | met | the size cut in `test_agent_bad_calls.py`; the records and the credential in `test_agent_trace.py`, 42 passed |
+| SC-015 | met | one live run, exit 0, `completed`; see `## SC-015` |
+| SC-016 | met | one live run, 8 of 8 with 2 must-not-complete tasks (s07, s08), `not_run` 0; see `## SC-016` |
+| SC-017 | met | `test_agent_notes.py`, 4 passed |
+| SC-018 | part met, part not yet observed | `make gitleaks` exited 0, and no agent framework is in `pyproject.toml` or `uv.lock` (`test_agent_no_framework.py` and a grep). The CI run for the pull request is **not observed**: the branch has not been pushed and no pull request exists |
+
+SC-016 and `not_run` (analysis finding N3): `metrics.scenarios` counts every row, and a `not_run` row is judged
+as not succeeded. This run has 0 `not_run` rows, so 8 of 8 is the figure under either reading.
+
+NFR-007: the whole offline suite took 6.63 s against the 60 s limit.
+
+Review of `git diff origin/main` (the local `main` is 28 commits behind `origin/main` and was not used):
+
+- No file under `src/foundations/` or `.github/workflows/` changed, and no spec 001 test file changed.
+  Pre-existing files changed: `.env.example`, `.gitignore`, `Makefile`, `README.md`, `data/ATTRIBUTION.md`,
+  `pyproject.toml` (one line: `src/agentloop` added to the packages; no new dependency).
+- No `continue-on-error` was added.
+- No credential: gitleaks is clean on the full history, `.env` and `.agent/` are ignored and not tracked, and
+  `results/agent_scenarios.json` holds counts and prices only.
+- No tool runs a shell command, code or a network request: a grep of `src/agentloop/` and the two new
+  exercises for `subprocess`, `os.system`, `eval(`, `exec(`, `socket`, `urllib`, `requests` and `httpx` finds
+  nothing. The only network client is the Anthropic SDK in `model/claude.py` and `spike_tools.py`.
+- No decision was recorded in the plane during implementation, so there is no old wording to search for. Two
+  choices the plan left open (an approver that raises is a refusal; only the value `True` approves) are
+  tested and recorded in `notes/agent-permissions.md`.

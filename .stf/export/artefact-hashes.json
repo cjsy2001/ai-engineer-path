@@ -1632,6 +1632,14 @@
     "sha256": "2a637b90555c6b383ec42a22a46c3d376bef0c652e256c351d45164665298bb3"
   },
   {
+    "bytes": 13061,
+    "local_id": "T041",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-25T22:08:16Z",
+    "seq": 2,
+    "sha256": "27f84f39bfc225b37346019b8b1bb4bbec18621f80a59d3e33e4d22e3247dea4"
+  },
+  {
     "bytes": 7955,
     "local_id": "T042",
     "path": "specs/002-agent-loop/verification.md",

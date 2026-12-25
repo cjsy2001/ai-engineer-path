@@ -1875,25 +1875,25 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-25T22:08:16Z",
     "effort": "high",
     "execution_plan": "remove .ruff_cache; run `make install && make lint && make test && make gitleaks`; count this spec's tests with `uv run pytest tests/agentloop -q` (SC-001: at least 40) and check the whole suite's time (NFR-007); check SC-001 to SC-018 one by one and write the table under \"Final review\" in verification.md; review `git diff main` for a changed file under src/foundations/ or .github/workflows/ (there must be none), for `continue-on-error`, for a credential and for any tool that runs a shell command, code or a network request; for every decision recorded during implementation, grep the code, tests, notes and results for the old wording; after a push that the user asks for, confirm `gh pr checks` for the pull request",
     "local_id": "T041",
     "model_tier": "fable",
     "objective": "confirm every success criterion with this session's command output before the spec is called done",
     "ordinal": 42,
-    "output": null,
+    "output": "Ran `rm -rf .ruff_cache && make install && make lint && make test && make gitleaks` with no credential in the shell: exit 0 (ruff clean on 114 files; 1,089 passed in 6.63 s; gitleaks 50 commits, no leaks). `uv run pytest tests/agentloop -q`: 640 passed (SC-001 needs 40). Wrote `# Final review` in verification.md with a table for SC-001 to SC-018: SC-001 to SC-017 met; SC-018 part met (gitleaks, no framework) and its CI part NOT observed because the branch is not pushed and no pull request exists. N3: not_run rows judged as not succeeded; this run has 0, so 8 of 8 either way. Reviewed `git diff origin/main` (local main is stale): no change under src/foundations/, .github/workflows/ or spec 001 tests; no continue-on-error; no credential; no tool that runs a shell command, code or a network request; pyproject.toml gained only the package path. Still owed after a push the user asks for: `gh pr checks`.",
     "parallel": 0,
     "phase": "Phase 11: Polish",
     "requirements": [
       "FR-029"
     ],
-    "run_key": null,
+    "run_key": "implement-002-20261223-1",
     "seq": 2,
-    "status": "pending",
+    "status": "done",
     "story": null,
-    "tests_command": "`rm -rf .ruff_cache && make install && make lint && make test && make gitleaks && grep -q \"^# Final review\" specs/002-agent-loop/verification.md`",
+    "tests_command": "rm -rf .ruff_cache && make install && make lint && make test && make gitleaks && grep -q \"^# Final review\" specs/002-agent-loop/verification.md",
     "title": "Review the branch against the spec and run the final gates",
-    "updated_at": "2026-12-23T21:26:27Z"
+    "updated_at": "2026-12-25T22:08:16Z"
   }
 ]
