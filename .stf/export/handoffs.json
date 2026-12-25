@@ -266,7 +266,25 @@
     "prompt_sha256": "c0bb2f1397b7c54ce75995d080d7e41a5c0834de3c8119e46fb3b1e268078445",
     "seq": 2,
     "skill": "stf:implement",
-    "status": "picked_up",
-    "updated_at": "2026-12-23T21:36:18Z"
+    "status": "done",
+    "updated_at": "2026-12-25T22:08:47Z"
+  },
+  {
+    "archived_reason": null,
+    "continues": "H-015",
+    "created_at": "2026-12-25T22:08:47Z",
+    "effort": "medium",
+    "emitted_session": "3252dd30-82a1-4d41-98fa-ae7ecc1fd56c",
+    "fresh_session": 0,
+    "invocation": "/stf:status 2",
+    "local_id": "H-016",
+    "model_tier": "sonnet",
+    "picked_up_at": null,
+    "prompt": "## Position\n- Spec 002 (agent-loop) has 42 of 42 tasks done and no pending task (probe: `stf_next_task {seq: 2}` → next null, counts 42/42).\n- Evidence is clean: 26 verified, 16 superseded, 0 absent, no lifecycle drift, no marker mismatch (probe: `stf_verify {seq: 2, apply: false}`).\n- The run implement-002-20261223-1 is closed as completed; no run is open (probe: `stf_status {seq: 2}`).\n- Branch feat/002-agent-loop is 24 commits ahead of origin/feat/002-agent-loop with a clean tree; nothing is pushed and no pull request exists (probe: `git status -sb`, `gh pr list --head feat/002-agent-loop`).\n- Final gates passed on 2026-12-25: 1,089 tests, lint clean, gitleaks clean on 50 commits (probe: `rm -rf .ruff_cache && make install && make lint && make test && make gitleaks`).\n- Both live runs are recorded in specs/002-agent-loop/verification.md: SC-015 completed; SC-016 8 of 8 for USD 0.224624 (probe: `grep -n \"^## SC-01[56]$\" specs/002-agent-loop/verification.md` and `results/agent_scenarios.json`).\n- SC-018 is only part met: the CI run for the pull request is not observed (probe: the SC-018 row under `# Final review` in verification.md).\n- The local `main` is 28 commits behind origin/main (probe: `git branch -vv`).\n\n## Next step\n/stf:status 2\n\nReport the state, then ask the user whether to push the branch and open the pull request into main. After a push, confirm `gh pr checks` (lint, tests, secrets job) and record the result for SC-018 in verification.md. Then run the retro for spec 002.\n\n## Gates\n- Commit, push or open a pull request only when the user asks. Never bypass the gitleaks hook.\n- No further live (billed) run without the user's agreement. T042 and T037 were each run once and must not be re-run to improve a figure.\n- No task edits spec.md, plan.md, research.md or data-model.md; a change goes through `stf_reopen_phase`.\n- Spec 003 starts with `/stf:spec-lifecycle` only after spec 002 is merged or the user says otherwise; MEM-005 (the harder hallucination question set) applies to spec 003.\n\n## Operator context\n- The user's last instruction: \"run make agent once with the GHSA-479r-gv45-rqj9 task and then make agent-scenarios once, both billed to your Anthropic key\". Both were done, once each.\n- The user approved local commits per phase with no push.\n- Two lessons from this run are in the Claude Code memory directory and are not yet stored as plane memories: commit a captured file before a later task edits it (else stf_verify reports the task absent); do not apply ruff --fix for I001 on a test that imports a module that does not exist yet. Offer them through stf:memory.\n- Open point from notes/agent-scenarios.md: the scenario script keeps no trace per scenario and the set has no task hard enough to fail; proposed for spec 005, not decided.\n\n## Provenance\n- emitted by stf:implement in run implement-002-20261223-1, commit 0c2bfb9",
+    "prompt_sha256": "f2f7e0f7321a5794ea8d65341bbac50fc17d428b9ba8fd84e5baf3bae2b8a014",
+    "seq": 2,
+    "skill": "stf:status",
+    "status": "sent",
+    "updated_at": "2026-12-25T22:08:47Z"
   }
 ]
