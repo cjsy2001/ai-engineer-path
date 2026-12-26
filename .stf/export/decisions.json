@@ -407,5 +407,37 @@
     "supersedes": [],
     "title": "Spec 003 design: a new package on sqlite-vec with local fastembed models, spec 001's model client, and citations checked by id",
     "updated_at": "2026-12-26T21:58:09Z"
+  },
+  {
+    "consequences": "Files touched: specs/003-rag-pipeline/spec.md (FR-021, FR-024, FR-028, SC-002, SC-011, A-015, Clarifications). To follow in plan and tasks: data-model.md (Answer class table, Recall test set, Result file), plan.md (The measures, Test strategy), research.md (R-10, R-12, AV-03), tasks.md (T010, T020, T024 to T027, T030, T031, T039). No code exists yet, so there is no old wording to search in code, tests, notes or results.",
+    "corrects": [],
+    "created_at": "2026-12-26T22:12:31Z",
+    "local_id": "D-024",
+    "rationale": "Findings M1, M2, L2, L5, L6 and L19 of specs/003-rag-pipeline/analysis/cross-artifact-analysis-2026-12-26.md. The user was not asked: each change states what the plan already did or closes a gap in the strictest reading (no error row allowed). The wording is Claude's. The lesson of spec 002 applies: a change of this kind is written into the spec text in the same phase.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 3,
+    "statement": "Five points of spec.md are reworded after the first analysis (score 73). FR-024: every row of the committed recall set has a relevant chunk under both chunking strategies at the default settings, by a test, and the measure reports a row with none as no_relevant_chunk, apart from a miss. FR-028 and SC-011: a failed model call in the answer measure is a row of class error, counted as not correct, and SC-011 allows no error row. FR-021: the score floor is checked on the chunks selected for the context, and the no-context condition always calls the model. SC-002: the only way out of the corpus root is a symbolic link, and the three cases are links (outside file, target with \"..\", absolute target). A-015: the loader checks every row of both sets against the source; no person does.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 003 amendments after the first analysis: relevance rule, error rows, score floor scope, path cases, who checks the sets",
+    "updated_at": "2026-12-26T22:12:31Z"
+  },
+  {
+    "consequences": "Files touched: specs/003-rag-pipeline/data-model.md (Index, Context, Answer, Recall test set, Harder question set, Result file), plan.md (Summary, Parse, Answer, The measures, Security controls, Test strategy, Risks), research.md (R-01, R-10, R-11, R-12, R-13, Assumptions to verify). tasks.md follows in the tasks phase. D-023's sentence that a best score under 0.60 declines with no model call now reads: for the context prompts, on the kept hits.",
+    "corrects": [
+      "D-023"
+    ],
+    "created_at": "2026-12-26T22:15:00Z",
+    "local_id": "D-025",
+    "rationale": "Findings M1, M2, L1, L3, L5, L9 to L16 and L18 of specs/003-rag-pipeline/analysis/cross-artifact-analysis-2026-12-26.md. Facts checked on 2026-12-26: GET /advisories/GHSA-mh6f-8j2x-4483 returns published_at; gitleaks v8.30.1 has a dir command; AGENT_MAX_RESULT_CHARS defaults to 8,000; the offline suite of specs 001 and 002 is 1,089 tests in 10 seconds.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 3,
+    "statement": "The plan of D-023 stands and is revised in these points. The score floor is checked on the hits given to the answer step (the 5 kept after reranking); the closed_book prompt takes no hits, skips the floor and always calls the model. A near_miss row names the neighbouring document as doc_id, its absent_texts must be in that document, and a new field asked (the package or version of the question) must be in the question and not in that document. rows_without_relevant_chunk lists recall rows that no chunk can meet; a test keeps the committed set free of them and the measure reports them. All four make targets read the same RAG_ settings: rag-build and rag-recall use the Makefile's ENV_FILE. The fetched corpus is scanned with gitleaks dir before it is recorded; a flagged record of the newest-per-ecosystem group is left out by id and replaced by the top-up, a flagged fixed record goes to the user, and no record is edited. The retrieval tool drops whole hits to stay within 8,000 characters. In a chunk block the section attribute is escaped. sync commits each batch of 32 in its own transaction. New assumptions AV-09 (model revision) and AV-10 (vec0 exactness on the real index).",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 003 plan revisions after the first analysis: closed book and the floor, near-miss rule, .env for all four targets, corpus secret scan, tool result size",
+    "updated_at": "2026-12-26T22:15:00Z"
   }
 ]

@@ -178,5 +178,25 @@
     "started_at": "2026-12-26T21:08:04Z",
     "status": "completed",
     "summary": "Spec 003 rag-pipeline: specify, clarify (D-020 to D-022), plan (D-023; research.md, plan.md, data-model.md, a local spike) and tasks (39 tasks, imported) completed; session gate set for analyze."
+  },
+  {
+    "completed_at": "2026-12-26T22:11:49Z",
+    "kind": "analyze",
+    "run_key": "analyze-003-20261226-1",
+    "seq": 3,
+    "session_id": "bf67ceea-c57b-48a1-b588-4c73090fc8b5",
+    "started_at": "2026-12-26T22:06:33Z",
+    "status": "completed",
+    "summary": "Analyze of spec 003 scored 73 (0 High, 2 Medium, 19 Low); report written; spec reopened at clarify"
+  },
+  {
+    "completed_at": "2026-12-26T22:16:41Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-003-20261226-2",
+    "seq": 3,
+    "session_id": "bf67ceea-c57b-48a1-b588-4c73090fc8b5",
+    "started_at": "2026-12-26T22:11:50Z",
+    "status": "completed",
+    "summary": "Spec 003 reworked after analyze (73): D-024 and D-025, spec, plan, data-model, research and tasks revised; 39 tasks re-imported; gate set for a second analyze"
   }
 ]

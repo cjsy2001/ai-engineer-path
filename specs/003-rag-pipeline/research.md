@@ -1,6 +1,7 @@
 # Research: RAG pipeline
 
-> seq: 003 · rag-pipeline · 2026-12-26 · inputs: spec.md (clarified 2026-12-26)
+> seq: 003 · rag-pipeline · 2026-12-26 · inputs: spec.md (clarified 2026-12-26, amended by D-024)
+> Revised after analysis/cross-artifact-analysis-2026-12-26.md: R-01, R-10 to R-13 and the AV table.
 
 Each section is one technical choice: Decision, Rationale, Alternatives, Facts and sources. A fact is cited
 to a page (with the date it was read) or to a command run on 2026-12-26. Anything not verified is listed
@@ -62,6 +63,21 @@ runs it again.
   - Sizes in the spike corpus (273 from the API and the 24 local, 287 distinct): 928,849 characters of
     description text; per advisory minimum 230, median 2,038, maximum 20,335; 243 of 273 hold a markdown
     heading.
+  - **Dates of the fixed records.** The 12 widely known advisories are in no listing, so the script asks
+    `GET /advisories/<ghsa_id>` for each: for GHSA-mh6f-8j2x-4483 it returned `published_at`
+    `2018-11-26T23:58:21Z`, `type` `reviewed`, `withdrawn_at` null (`gh api`, 2026-12-26). The 24 records of
+    spec 001 are copied from disk and need no request. One run is 4 list requests, 12 single lookups and
+    about 310 raw-file requests.
+  - **What reaches a URL or a path.** An id is used only when it matches
+    `GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}`, and a `published_at` only when it starts with
+    `\d{4}-\d{2}-`; a record that fails either check is not fetched and is reported.
+  - **Secret scan.** The corpus is committed, and the gitleaks hook reads it. Before anything is recorded,
+    the fetch task runs `gitleaks dir data/corpus` with the repo's config (the image of `make gitleaks`;
+    `gitleaks dir --help` printed "scan directories or files for secrets", v8.30.1, 2026-12-26). A flagged
+    record of step 3 is left out by id (`--exclude <id>`, listed in SELECTION.md under "Left out" with the
+    rule that fired), and the top-up fills the count. This rule is fixed here, before any score exists, and
+    depends on no retrieval result. A flagged record of steps 1 or 2 is reported to the user. No record is
+    edited.
   - The script uses `urllib` from the standard library and no token. The unauthenticated REST limit is not
     verified here; the script makes 4 list requests and one raw-file request per record, and stops with the
     HTTP status when a request is refused. (Assumption AV-01.)
@@ -237,14 +253,23 @@ runs it again.
   - **Recall test set:** relevance is judged per chunk, not per document: the chunk must come from the
     document and hold the answer text. At least half of the questions are not named: they hold neither the
     advisory id, nor a CVE id, nor a package name of their document. The loader counts this.
+  - **Recall test set, labels:** an answer text that crosses a chunk boundary has no relevant chunk, and
+    the question would count as a miss whatever the search does. With windows of 800 and an overlap of 100
+    any text of up to 101 characters lies whole in some `fixed` window, but a section cut by the `section`
+    strategy has no such bound across the cut. So a test asserts that every committed row has a relevant
+    chunk under both strategies at the default settings, and the measure lists `no_relevant_chunk` for the
+    settings of its run (FR-024, D-024).
   - **Harder question set:** `memory_tempting` rows are about the 12 widely known advisories and ask for a
     fact that the corpus does not hold; `absent_texts` lists what a reply from memory would say, and the
     loader refuses the row when the corpus holds it. `near_miss` rows ask about a package or version next
-    to one the corpus covers; `absent_texts` holds the neighbour's value.
+    to one the corpus covers; `doc_id` is that neighbouring document, `absent_texts` holds the neighbour's
+    value and must be in it, and `asked` names the package or version of the question, which must be
+    in the question and not in the neighbour's text. Each of these can fail in the loader.
 - **Not measured:** whether the model does answer the memory-tempting questions from memory in some
   condition (SC-012). The no-context condition is the one most likely to (AV-05).
-- **Authoring** (A-015): the rows are written by the implementer from the corpus text and recorded in
-  `data/ATTRIBUTION.md`.
+- **Authoring** (A-015): the rows are written by the implementer, a model, from the corpus text and
+  recorded in `data/ATTRIBUTION.md`. The loader is the check against the source. While writing, the
+  implementer runs no search, embedding or rerank and calls no model through the pipeline or the API.
 
 ## R-11 Package, commands and reuse
 
@@ -253,10 +278,16 @@ runs it again.
 
   | Command | Runs | Needs |
   |---|---|---|
-  | `make rag-build` | `uv run --group exercises python -m ragpipe build` | the embedding model (downloaded on first use) |
-  | `make rag-ask Q="..."` | `uv run --group exercises --env-file .env python -m ragpipe ask "$(Q)"` | a built index, the credential |
-  | `make rag-recall` | `uv run --group exercises python -m exercises.rag_recall` | both models; no credential |
-  | `make rag-answers` | `uv run --group exercises --env-file .env python -m exercises.rag_answers` | a built index, the credential |
+  | `make rag-build` | `uv run --group exercises $(ENV_FILE) python -m ragpipe build $(ARGS)` | the embedding model (downloaded on first use) |
+  | `make rag-ask Q="..."` | `uv run --group exercises --env-file .env python -m ragpipe ask "$(Q)"` | a built index, both models, the credential |
+  | `make rag-recall` | `uv run --group exercises $(ENV_FILE) python -m exercises.rag_recall` | both models; no credential |
+  | `make rag-answers` | `uv run --group exercises --env-file .env python -m exercises.rag_answers` | a built index, both models, the credential |
+
+  `ENV_FILE` is the Makefile's existing variable: `--env-file .env` when the file exists, nothing
+  otherwise. All four targets therefore read the same `RAG_` settings, so an index is built with the
+  settings it is later asked with. `rag-build` and `rag-recall` still need no `.env` and no credential: the
+  key may be in their environment and no code path of theirs builds a model client. `rag-ask` and
+  `rag-answers` fail at once without `.env`, as `make live` does.
 
 - **Rationale.** FR-030. The layout follows specs 001 and 002, so `pytest` finds the tests through the
   existing `pythonpath = ["."]` and `testpaths = ["tests"]`, and the package is importable after
@@ -290,8 +321,11 @@ and listed in `.env.example`. The key `ANTHROPIC_API_KEY` is shared.
 | `RAG_TIMEOUT_SECONDS` / `RAG_MAX_RETRIES` | 60 / 2 | as spec 001's client |
 | `RAG_ANSWER_COST_CEILING_USD` | 1.00 | NFR-005 |
 
-- **Score floor (FR-021).** The score is the cosine similarity of the best hit of the vector search, before
-  reranking. In the spike, with the title embedded, the best hit of the 24 corpus questions scored 0.787 to
+- **Score floor (FR-021).** The score is the cosine similarity that the vector search gave a hit. The floor
+  is checked on the best such score among the hits given to the answer step, which are the 5 kept after
+  reranking (data-model.md "Answer"). The spike figures below are of the best hit of the search itself; the
+  best of the kept 5 can only be equal or lower, so the retrieval measure records `lowest_best_score` over
+  the kept hits and AV-03 is judged on that. In the spike, with the title embedded, the best hit of the 24 corpus questions scored 0.787 to
   0.926, and of eight questions the corpus cannot answer: five on other subjects 0.372 to 0.515, three about
   security products the corpus does not hold 0.650 to 0.732. A floor of 0.60 stops the first five with no
   model call and lets the three through to the model, which must then decline; those are the near-miss case
@@ -309,8 +343,12 @@ and listed in `.env.example`. The key `ANTHROPIC_API_KEY` is shared.
   `search_corpus`, `side_effect="read_only"`, `retryable=False`, no path parameters. Its input model has
   `question: str` and `k: int = 5` (1 to 10) with `extra="forbid"`. The handler is a closure over a
   `searcher` (index, embedder, optional reranker); it returns one JSON line per hit with `id`, `document`,
-  `section`, `score` and `text`, and makes no model call. An `InvalidQuestionError` becomes the tool's
-  ordinary failure, which the loop of spec 002 turns into an error result.
+  `section`, `score` and `text`, and makes no model call. `retrieval_tool(searcher, max_chars=8_000)`: the
+  handler drops hits from the end until the lines together are at most `max_chars`, so the result is whole
+  JSON lines and the loop's cut at `AGENT_MAX_RESULT_CHARS` (default 8,000,
+  `src/agentloop/config.py`) never lands inside a line; ten chunks of 800 characters would otherwise be
+  over it. An `InvalidQuestionError` becomes the tool's ordinary failure, which the loop of spec 002 turns
+  into an error result.
 - **Rationale.** FR-031. `Tool.handler` is `Callable[[BaseModel, ToolContext], str]`, so a closure needs no
   change in `src/agentloop/`; `default_policy(registry)` allows read-only tools; the loop cuts the result to
   `AGENT_MAX_RESULT_CHARS` (`src/agentloop/tools/registry.py`, `notes/agent-permissions.md`).
@@ -336,12 +374,14 @@ a line that starts with `Observed:`. No setup task creates these headings.
 |---|---|---|
 | AV-01 | The fetch script gets at least 300 records with no token | the task that fetches the corpus |
 | AV-02 | Python on the CI runner can load the `vec0` extension | the first CI run of the pull request |
-| AV-03 | The score floor of 0.60 lies under the best score of every recall question | the first retrieval measure |
+| AV-03 | The score floor of 0.60 lies under `lowest_best_score` of the reranked configuration, for both strategies | the first retrieval measure |
 | AV-04 | The model copies chunk ids exactly and declines with the exact reply (SC-011) | the first answer measure |
 | AV-05 | Some condition gives an unsupported answer on the memory-tempting or near-miss questions (SC-012) | the first answer measure |
 | AV-06 | A first build of one strategy finishes in about ten minutes on this machine | the first build |
 | AV-07 | Recall at 5 of the best configuration is at least 0.80 by chunk (SC-010, A-006) | the first retrieval measure |
 | AV-08 | One answer measure costs under USD 1.00 (A-008) | the first answer measure |
+| AV-09 | `fastembed` fetches each model at a fixed revision (NFR-003). Not verified from its docs; the cache directory names the revision that was fetched | the first retrieval measure, when both models are on disk |
+| AV-10 | `vec0` search is exact at this size (A-014). Not stated on the pages read; the store test compares `nearest` with a plain cosine ranking on fake vectors | the first build, which repeats the comparison on 20 chunks of the real index |
 
 **On A-006 and SC-010.** The spike measured recall at 5 **by document** on a slice of 24 questions: 1.000 for
 keyword, vector and reranked search, in three index variants. That shows the pipeline is not far from the

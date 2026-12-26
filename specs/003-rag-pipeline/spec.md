@@ -170,8 +170,10 @@ Answer with citations
   (the fixed decline reply), `refused` (the provider reports a refusal).
 - **FR-020** A reply classified `invalid_citation` or `uncited` MUST NOT be presented as a supported answer:
   the ask command prints the class beside the text and exits non-zero.
-- **FR-021** When no chunk scores at or above the configured score floor, the answer step MUST make no model
-  call and return the decline reply with the class `declined`.
+- **FR-021** When none of the chunks selected for the context has a similarity score at or above the
+  configured score floor, the answer step MUST make no model call and return the decline reply with the
+  class `declined`. The floor applies where chunks are sent; the no-context condition of FR-027 has no
+  chunks and always calls the model.
 - **FR-022** The system prompt, the citation rules and the classification MUST NOT be changeable by the text
   of a chunk or of a question. Chunk text and the question are sent as data, and the classification is
   computed by the program from the reply.
@@ -182,7 +184,10 @@ Measure
 
 - **FR-024** A recall test set MUST exist in the repo: at least 40 questions, each with the document id and
   the answer text that a relevant chunk must hold. A chunk is relevant when it comes from that document and
-  holds that text, so the labels stay valid when the chunking changes.
+  holds that text, so the labels do not name a chunk id. Every row of the committed set MUST have at least
+  one relevant chunk under each chunking strategy at the default settings; a test asserts it. The measure
+  MUST report a row that has no relevant chunk under the settings of its run as `no_relevant_chunk`, apart
+  from a retrieval miss.
 - **FR-025** The retrieval measure MUST compute recall at `k` and the mean reciprocal rank over the recall
   test set for the keyword baseline, vector search, and vector search with reranking, for each chunking
   strategy, and write them to a result file with the date, the models, the settings and the per-question
@@ -199,7 +204,10 @@ Measure
   unsupported answers, declines by kind of question, citation classes, tokens and cost. An answer is
   unsupported when the question's correct reply is the decline reply and the model gave an answer.
 - **FR-028** The answer measure MUST keep a running cost, stop starting new questions when it reaches the
-  configured ceiling, record the questions it did not run as `not_run`, and count them as not correct.
+  configured ceiling, record the questions it did not run as `not_run`, and count them as not correct. A
+  model call that fails with an error other than a refusal MUST be recorded as a row of class `error`,
+  counted as not correct, and the run goes on. `not_run` and `error` are classes of a result row, not of a
+  reply (FR-019).
 - **FR-029** The answer measure MUST keep, for each question and condition, the ids of the chunks that were
   sent and the reply's class in the result file, so that a result can be inspected after the run.
 
@@ -255,7 +263,10 @@ Use and delivery
   download, and the run includes at least 40 tests that belong to this spec. (See A-009.)
 - **SC-002** Tests assert that an OSV record parses to a document with id, title, sections and
   metadata; that a malformed file is reported by name, yields no document and does not stop the others; and
-  that a path outside the corpus root is refused for `..`, an absolute path and an outward symbolic link.
+  that a file outside the corpus root is refused with no outside file opened: for a symbolic link in the
+  root that points to an outside file, for one whose target is given with `..`, and for one whose target is
+  an absolute path. The loader lists the files of the root itself and takes no file path from a caller, so
+  a symbolic link is the only way out of the root.
 - **SC-003** Tests assert, for the fixed-size strategy, the size bound, the overlap, full coverage of the
   text and no empty chunk; for the section strategy, that no chunk crosses a section and an oversize section
   is cut; and for both, that chunk ids are equal across two runs and differ when the text differs.
@@ -281,7 +292,7 @@ Use and delivery
   configuration reaches recall at 5 of at least 0.80. (See A-006.) The figures of the keyword baseline, of
   vector search and of reranking are recorded side by side; no order between them is required.
 - **SC-011** With a credential set, the answer measure writes a result file over at least 30 questions and
-  three conditions, with `not_run` equal to 0. With the grounded prompt: at least 80% of the answerable
+  three conditions, with `not_run` equal to 0 and no row of class `error`. With the grounded prompt: at least 80% of the answerable
   questions are correct, and every reply that is not `declined` or `refused` is `supported`. (See A-007.)
 - **SC-012** In the result file of SC-011, at least one condition has at least one unsupported answer on the
   memory-tempting or near-miss questions, so that the set separates the conditions; and the grounded prompt's
@@ -381,9 +392,11 @@ Use and delivery
 - **A-014** Similarity is cosine similarity. Whether the library's search is exact or approximate, and
   with which settings, is stated in plan from the library's docs; at the size of this corpus an exact search
   is expected to be fast enough.
-- **A-015** The recall test set and the harder question set are written for this repo from the corpus text,
-  by hand or with a model's help and then checked by hand against the source; how is recorded in
-  `data/ATTRIBUTION.md`.
+- **A-015** The recall test set and the harder question set are written for this repo from the corpus text
+  by the implementer, which is a model. Every row is checked against the source by a program (the loader of
+  FR-024 and FR-026: the document exists, the answer text is in it, the absent texts are absent). No person
+  checks each row; the user can read both sets before the first measure runs. How the sets were written is
+  recorded in `data/ATTRIBUTION.md`.
 - **A-016** The memory-tempting questions of FR-026 need vulnerabilities that a model is likely to know from
   training. The corpus of FR-001 therefore includes at least 10 advisories for widely known vulnerabilities,
   picked by name before any score is seen and listed in `data/ATTRIBUTION.md`.
@@ -415,3 +428,20 @@ Use and delivery
 - Q: What should "apply the result in llm-landing-lab" mean for spec 003? → A: A hand-over note. Spec 003
   ends with a note in this repo listing what to carry over; the lab's own spec does the work under its own
   gates, and this spec changes nothing in the lab repo. (US11, FR-034, SC-017; source: user)
+
+### Session 2026-12-26, after the first analysis
+
+The first analysis (analysis/cross-artifact-analysis-2026-12-26.md, score 73) found gaps in this file. The
+user was not asked; the wording below is Claude's and is recorded as D-024.
+
+- Q: When is a recall label valid (M2)? → A: Every row has a relevant chunk under both strategies at the
+  default settings, by a test; the measure reports `no_relevant_chunk` apart from a miss (FR-024).
+  (source: analysis, D-024)
+- Q: What is a failed model call in the answer measure (L2)? → A: A row of class `error`, not correct, and
+  SC-011 allows none (FR-028, SC-011). (source: analysis, D-024)
+- Q: On which chunks is the score floor checked (L5, M1)? → A: On the chunks selected for the context; the
+  no-context condition always calls the model (FR-021). (source: analysis, D-024)
+- Q: Which paths outside the root can reach the parser (L6)? → A: Only symbolic links; SC-002 names three
+  link cases (SC-002). (source: analysis, D-024)
+- Q: Who checks the test sets against the source (L19)? → A: The loader, for every row; no person (A-015).
+  (source: analysis, D-024)

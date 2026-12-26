@@ -1,6 +1,7 @@
 # Plan: RAG pipeline
 
-> seq: 003 · rag-pipeline · 2026-12-26 · inputs: spec.md (clarified 2026-12-26), research.md, data-model.md
+> seq: 003 · rag-pipeline · 2026-12-26 · inputs: spec.md (clarified 2026-12-26, amended by D-024), research.md, data-model.md
+> Revised after analysis/cross-artifact-analysis-2026-12-26.md (score 73).
 
 ## Summary
 
@@ -14,8 +15,8 @@ One new dependency (`sqlite-vec`, 1 MB), no cloud resource, no change to `src/fo
 `src/agentloop/`.
 
 Decisions in force: D-001, D-002, D-004, D-005, D-008, D-012, D-016 (provider, local models, model, stack,
-key), D-020 (corpus), D-021 (vector store kind), D-022 (hand-over note) and D-023 (this design). Sources are
-in research.md R-01 to R-14.
+key), D-020 (corpus), D-021 (vector store kind), D-022 (hand-over note), D-023 (this design), D-024 (the spec
+amendments after the first analysis) and D-025 (the plan revisions that follow them). Sources are in research.md R-01 to R-14.
 
 ## Architecture
 
@@ -96,6 +97,12 @@ fails for its content becomes a `SkippedFile` and the load goes on. `python -m r
 skipped file with its reason and exits 1 when there is one, unless `--allow-skipped` is given; with the flag
 it builds from the documents that parsed and still prints them.
 
+The loader takes a root and lists it; no caller hands it a file path, so `..` and an absolute path can
+reach a file only as the target of a symbolic link inside the root. The tests of SC-002 therefore make
+three links: to an outside file, with a relative target that holds `..`, and with an absolute target. Each
+gives `CorpusPathError` and the outside file is not opened. `parse_record` is called by `load_corpus` only,
+after that check.
+
 ### Chunk
 
 <!-- Source: spec.md#FR-004, spec.md#FR-005, spec.md#FR-006 -->
@@ -137,8 +144,10 @@ order without saying so, it stops, and `RAG_RERANK=off` is the stated way to run
 
 <!-- Source: spec.md#FR-018, spec.md#FR-019, spec.md#FR-020, spec.md#FR-021, spec.md#FR-022, spec.md#FR-023 -->
 
-`answer(question, hits, client, prompt="grounded") -> Answer`: floor check on the best search score, context
-with escaping and the size limit, one `complete` call, citations, class. The order of the class rules and
+`answer(question, hits, client, prompt="grounded") -> Answer`: floor check on the best `score` of the hits
+it is given (the ones kept after reranking), context with escaping and the size limit, one `complete` call,
+citations, class. With `prompt="closed_book"` there are no hits and no floor check, and the model is always
+called (data-model.md "Answer"). The order of the class rules and
 the escaping are in data-model.md. `python -m ragpipe ask`:
 
 | Class | Printed | Exit code |
@@ -164,12 +173,14 @@ default.
 - **`exercises/rag_recall.py`.** Loads and checks the recall test set; for each strategy builds or updates
   its index; for each question runs keyword search (top 5), vector search (top 5) and vector search of 20
   with reranking to 5; records the rank of the first relevant chunk. Writes `results/rag_recall.json`. It
-  reads no credential and makes no billed call. It also prints the lowest best-hit score over the questions
-  (AV-03). Exit code 0 when the file is written, whatever the figures; 2 when the set or the corpus is
-  invalid.
+  builds no model client and makes no billed call; it runs the same with `ANTHROPIC_API_KEY` unset. For
+  each strategy it lists the rows that have no relevant chunk at the run's settings (`no_relevant_chunk`),
+  and it writes and prints `lowest_best_score` for the two vector configurations (AV-03). Exit code 0 when
+  the file is written, whatever the figures; 2 when the set or the corpus is invalid.
 - **`exercises/rag_answers.py`.** Loads and checks the harder question set; opens the index of
   `RAG_CHUNK_STRATEGY` (it does not build); for each question and each condition calls the answer step
-  (`closed_book` sends no context and skips retrieval), adds the cost, and before starting each question
+  (`closed_book` sends no context, skips retrieval and the floor, and makes one model call for every
+  question), adds the cost, and before starting each question
   checks the running cost against `RAG_ANSWER_COST_CEILING_USD`. Rows not started are `not_run`. A
   `ServiceError` other than a refusal gives a row of class `error` and the run goes on. Writes
   `results/rag_answers.json` with the rows, the sent chunk ids and the citations. Exit code 0 when the file
@@ -189,16 +200,18 @@ verification.md and the note.
 | Corpus text is never executed, never part of a path, never part of SQL (bound parameters, fixed filter fields) | `store.py`, `search.py` | `test_rag_store.py`, `test_rag_search.py` |
 | The index is SQL data; `trusted_schema` off; only `vec0` is loaded, then loading is switched off | `store.py` | `test_rag_store.py` |
 | No `pickle`, `marshal`, `shelve`, `dill`, `eval(` or `exec(` in `src/ragpipe/` or the three scripts | all | `test_rag_no_code_loading.py` (reads the source files) |
-| Chunk text and the question reach the model only inside escaped, delimited blocks; the system prompt is a file constant | `answer.py` | `test_rag_injection.py` |
+| Chunk text and the question reach the model only inside escaped, delimited blocks; the `section` attribute is escaped; the system prompt is a file constant | `answer.py` | `test_rag_injection.py` |
 | A citation counts only when its id was sent in that call | `answer.classify` | `test_rag_answer.py` |
 | A zero or malformed vector is refused; a failing reranker stops the pipeline | `store.py`, `rerank.py` | `test_rag_store.py`, `test_rag_rerank.py` |
 | The key is a `SecretStr` and never printed; result files hold counts, ids and prices | `config.py`, scripts | `test_rag_config.py`, `test_rag_answers_script.py` |
 | No network at question time besides the model call | all of `src/ragpipe/` | `test_rag_no_code_loading.py` also refuses `urllib`, `requests`, `httpx`, `socket` and `subprocess` in `src/ragpipe/` |
 | No RAG or agent framework in `pyproject.toml` or `uv.lock` | | `test_rag_no_framework.py` |
+| The fetched corpus passes the secret scan before it is recorded; a flagged record is left out, not edited (research.md R-01) | `exercises/rag_fetch_corpus.py`, the fetch task | `gitleaks dir data/corpus` in the fetch task's check |
 
 The two models are named in settings and downloaded by `fastembed` on first use; this plan does not verify
 whether `fastembed` pins a model revision, so NFR-003's "pinned by revision where the library allows it" is
-met by name and by the locked `fastembed` version only.
+met by name and by the locked `fastembed` version only. It is assumption AV-09: the task that first has both
+models on disk records the revision each was fetched at.
 
 ## Test strategy
 
@@ -208,32 +221,41 @@ Offline (`make test`), no credential, no network, no model download:
 
 | File | Covers |
 |---|---|
+| `test_rag_no_framework.py` | no framework among the dependencies (also in the security table) |
+| `test_rag_fetch_corpus.py` | the selection rule, the top-up, repeats, withdrawn and left-out ids, a refused request, ids and dates checked before they reach a URL or a path; a fake `get`, no network |
+| `test_rag_errors.py` | the class tree and the message of `IndexMismatchError` |
+| `test_rag_fixtures.py` | the six fixture records exist and parse |
 | `test_rag_config.py` | defaults, validators, the key is secret, `.env` is not read |
 | `test_rag_parse.py` | SC-002: a record to a document; each skip reason; the others still parse; `..`, absolute path and outward symlink refused; a `#` inside a code fence is not a heading |
 | `test_rag_chunk.py` | SC-003: size, overlap, coverage, no empty chunk; no section crossing; an oversize section is cut; ids equal across runs and different for different text |
 | `test_rag_embed.py` | the fake is deterministic, unit length, closer for shared words |
-| `test_rag_store.py` | SC-004, SC-005: second build adds zero; change and removal counts; mismatch errors name the key; not built; corrupt; zero vector refused; `nearest` equals a plain cosine ranking; the filter; an unknown filter field refused |
+| `test_rag_store.py` | SC-004, SC-005: second build adds zero; change and removal counts; mismatch errors name the key; not built; corrupt; zero vector refused; `nearest` equals a plain cosine ranking; the filter; an unknown filter field refused; `trusted_schema` is off and extension loading is off after open; an interrupted build keeps whole batches |
 | `test_rag_search.py` | SC-006: order and scores, same order twice, filter, empty index, blank and over-length question |
 | `test_rag_keyword.py` | BM25 ranks the chunk that holds the rare word first; version strings stay one token |
 | `test_rag_rerank.py` | SC-007: top `n`, subset, off keeps order, bad reranker output raises |
-| `test_rag_answer.py` | SC-008: each class from a scripted reply; the floor makes zero calls; the context limit drops from the end; an empty reply is `uncited` |
-| `test_rag_injection.py` | SC-009: the injected chunk, a `</chunk>` break-out attempt, the system prompt unchanged, the class `invalid_citation` |
-| `test_rag_cli.py` | exit codes and output of `build`, `search`, `ask`, with the fakes passed in |
-| `test_rag_testsets.py` | the loaders refuse each broken rule; relevance and correctness; the named count |
+| `test_rag_answer.py` | SC-008: each class from a scripted reply; the floor makes zero calls; `closed_book` makes one call with no hits; the context limit drops from the end; an empty reply is `uncited` |
+| `test_rag_injection.py` | SC-009: the injected chunk, a `</chunk>` break-out attempt, a heading with `"` and `>`, the system prompt unchanged, the class `invalid_citation` |
+| `test_rag_cli.py` | exit codes and output of `build`, `search`, `ask`, with the fakes passed in; an embedder that raises gives exit 2 |
+| `test_rag_testsets.py` | on the fixture corpus: the loaders refuse each broken rule; relevance and correctness; the named count; rows with no relevant chunk |
+| `test_rag_recall_set.py`, `test_rag_question_set.py` | the two committed sets load against the committed corpus with the real minimums; every recall row has a relevant chunk under both strategies at the default settings |
 | `test_rag_recall_script.py`, `test_rag_answers_script.py` | the two scripts on a small corpus with the fakes: the result file shape, the cost stop, `not_run`, `error` rows |
-| `test_rag_tool.py` | SC-014: registered in spec 002's registry, read-only, allowed by the default policy, a scripted loop run receives chunk ids |
+| `test_rag_tool.py` | SC-014: registered in spec 002's registry, read-only, allowed by the default policy, a scripted loop run receives chunk ids; `k = 10` returns whole JSON lines within the size limit |
 | `test_rag_no_code_loading.py`, `test_rag_no_framework.py` | the source and dependency checks above |
 | `test_rag_notes.py` | SC-015, SC-017 |
 
 Local and live, run by hand and recorded in verification.md: the corpus fetch (AV-01), the first build
 (AV-06), the retrieval measure (SC-010, AV-03, AV-07), one sample question (SC-013), the answer measure
 (SC-011, SC-012, AV-04, AV-05, AV-08), and the CI run (SC-016, AV-02). The sample question and the answer
-measure are billed and need the user's agreement; the fetch, the build and the retrieval measure are not
-billed but download models and take about twenty minutes.
+measure are billed and need the user's agreement; the fetch, the build, the sample question and the
+retrieval measure use the network or download a model (the sample question is the first run that loads the
+reranker), and the user is told first.
 
-A test that needs an index builds it in `tmp_path` with the fake embedder; no test reads `.rag/` or the real
-corpus, except `test_rag_testsets.py`, which loads the two committed sets against the committed corpus (no
-model, no network).
+A test that needs an index builds it in `tmp_path` with the fake embedder; no test reads `.rag/`. Two tests
+read the committed corpus: `test_rag_recall_set.py` and `test_rag_question_set.py` (no model, no network).
+Every other test uses the fixture corpus of `conftest.py`.
+
+NFR-007: the offline suite of specs 001 and 002 is 1,089 tests in 10 seconds on this machine
+(`uv run pytest -q`, 2026-12-26). The final review runs the whole suite under `timeout 60`.
 
 ## Risks
 
@@ -245,6 +267,7 @@ model, no network).
 | R4 | The embedding speed makes a build slow | Incremental build; batches committed as they finish; the note records the measured time |
 | R5 | The model miscopies an id or declines with extra words | The class rules are strict on purpose; the result file keeps every row, so the note can count how many replies failed for each reason (AV-04) |
 | R6 | Python without loadable SQLite extensions (stock macOS) | The README names it; this machine and CI use uv's Python |
+| R7 | A fetched advisory quotes a sample key and the gitleaks hook stops the commit | The fetch task scans `data/corpus/` first; a flagged record of the newest-per-ecosystem group is left out, listed in SELECTION.md and replaced by the top-up; a flagged record of the 36 fixed ones goes to the user. The hook is never bypassed and no allowlist entry is added without the user |
 
 ## Phases
 
