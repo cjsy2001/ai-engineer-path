@@ -168,5 +168,15 @@
     "started_at": "2026-12-23T21:37:13Z",
     "status": "completed",
     "summary": "Spec 002 agent-loop implemented: 42 of 42 tasks done. 1,089 tests pass, lint and gitleaks clean. Live: single task completed; scenario set 8 of 8 for USD 0.22. Not pushed; SC-018's CI part is not yet observed."
+  },
+  {
+    "completed_at": "2026-12-26T22:01:56Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-003-20261226-1",
+    "seq": 3,
+    "session_id": "3252dd30-82a1-4d41-98fa-ae7ecc1fd56c",
+    "started_at": "2026-12-26T21:08:04Z",
+    "status": "completed",
+    "summary": "Spec 003 rag-pipeline: specify, clarify (D-020 to D-022), plan (D-023; research.md, plan.md, data-model.md, a local spike) and tasks (39 tasks, imported) completed; session gate set for analyze."
   }
 ]

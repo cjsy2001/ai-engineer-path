@@ -332,5 +332,80 @@
     "supersedes": [],
     "title": "Spec 002 plan additions after the first analysis: trace mints the run id, escaped approval prompt, registry checks path_params, scenario cost stop",
     "updated_at": "2026-12-23T21:25:17Z"
+  },
+  {
+    "consequences": "Files touched: specs/003-rag-pipeline/spec.md (FR-001, SC-002, Out of Scope, A-016, new A-017, Open Questions, Clarifications). The corpus is fetched once by hand and committed in a new folder under data/; the data files of specs 001 and 002 are unchanged. How the other advisories are picked is fixed in plan before any score is seen. PDF, HTML and OCR are out of scope.",
+    "corrects": [],
+    "created_at": "2026-12-26T21:14:00Z",
+    "local_id": "D-020",
+    "rationale": "Chosen by the user at clarify on 2026-12-26. The 24 advisories of spec 001 total 29,550 bytes, too few chunks for recall at 5 to mean much. The same source keeps the CC-BY 4.0 licence and attribution of spec 001. The widely known advisories are needed for the memory-tempting questions of the harder question set (MEM-005, D-013). The user's answer said \"a few hundred\"; the figure 300 and the figure 10 are Claude's wording of it in the spec.",
+    "rejects": [
+      "ALT-017",
+      "ALT-018"
+    ],
+    "resolves": [
+      "OQ-007"
+    ],
+    "seq": 3,
+    "statement": "The RAG pipeline indexes at least 300 advisories from the GitHub Advisory Database, the 24 of spec 001 included and at least 10 of them for widely known vulnerabilities. Each is one OSV record in JSON whose description is markdown. No other source format is parsed.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 003 corpus is at least 300 advisories from the GitHub Advisory Database, in one format",
+    "updated_at": "2026-12-26T21:14:00Z"
+  },
+  {
+    "consequences": "Files touched: specs/003-rag-pipeline/spec.md (FR-008, NFR-004, A-014, Out of Scope, Open Questions, Clarifications). The library is in the default install because the offline tests build and search a real index with the fake embedder; plan records its size and that it needs no network. Plan must also show from the library's docs that loading its files runs no code (FR-011) and whether its search is exact or approximate (A-014).",
+    "corrects": [],
+    "created_at": "2026-12-26T21:14:04Z",
+    "local_id": "D-021",
+    "rationale": "Chosen by the user at clarify on 2026-12-26. It gives experience with a real store's filters and updates with no service to run before a test.",
+    "rejects": [
+      "ALT-019",
+      "ALT-020"
+    ],
+    "resolves": [
+      "OQ-008"
+    ],
+    "seq": 3,
+    "statement": "The index of the RAG pipeline is held by a vector database library that runs in the pipeline's own process and keeps its data in files under the index directory. No server is started. Which library is chosen and cited in plan.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 003 index is held by a vector database library that runs in the same process",
+    "updated_at": "2026-12-26T21:14:04Z"
+  },
+  {
+    "consequences": "Files touched: specs/003-rag-pipeline/spec.md (US11, FR-034, SC-017, Out of Scope, Open Questions, Clarifications). The same reading is expected for specs 004 and 005 but is not decided here.",
+    "corrects": [],
+    "created_at": "2026-12-26T21:14:08Z",
+    "local_id": "D-022",
+    "rationale": "Chosen by the user at clarify on 2026-12-26. It keeps one spec in one repo. The four headings are Claude's wording in the spec, so that a test can check the note.",
+    "rejects": [
+      "ALT-021",
+      "ALT-022"
+    ],
+    "resolves": [
+      "OQ-009"
+    ],
+    "seq": 3,
+    "statement": "\"Applying the result\" in cjsy2001/llm-landing-lab means, for spec 003, a hand-over note in this repo with the headings What to carry over, Settings that worked, What did not work and Open points for the lab. No task of spec 003 changes the lab repo; the lab's own spec does the work under its own gates.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 003 ends with a hand-over note for llm-landing-lab and changes nothing in the lab repo",
+    "updated_at": "2026-12-26T21:14:08Z"
+  },
+  {
+    "consequences": "Files: specs/003-rag-pipeline/research.md, plan.md, data-model.md, spike/. spec.md needed no change for this decision (checked FR-001 to FR-034, the NFRs and A-003 to A-017 against the plan). Unmeasured and confirmed at first run (AV-01 to AV-08): recall at 5 by chunk of at least 0.80, the 0.60 floor, the answer thresholds, the USD 1.00 ceiling (estimated USD 0.79), a build time of about ten minutes per strategy, and extension loading on the CI runner. Embedding ran at 2.5 to 3.2 chunks per second under load. sqlite-vec is before version 1 and is pinned by the lockfile.",
+    "corrects": [],
+    "created_at": "2026-12-26T21:58:09Z",
+    "local_id": "D-023",
+    "rationale": "sqlite-vec is 1 MB with no dependencies, so the offline tests build a real index; LanceDB is about 400 MB installed and Qdrant local mode stores points with pickle, which FR-011 forbids (measured in a scratch project, 2026-12-26). fastembed is already locked and ships cross-encoder rerankers. Spec 001's client already gives a plain-text call, typed errors and a refusal signal. A local spike on 287 advisories and 24 questions found the right document in the top 5 for every configuration, keyword search included, so the spike cannot rank the choices and the test sets get rules that keep them able to fail. Probes showed that sqlite-vec allows only ORDER BY distance and returns a zero vector first with no distance, so search sorts ties in Python and the index refuses zero vectors. Sources: specs/003-rag-pipeline/research.md R-01 to R-14 and specs/003-rag-pipeline/spike/.",
+    "rejects": [],
+    "resolves": [],
+    "seq": 3,
+    "statement": "The RAG pipeline is a new package src/ragpipe in the same project, with no change to src/foundations or src/agentloop. The index is one SQLite file per chunking strategy through sqlite-vec 0.1.9 (vec0, cosine), added to the default dependencies. Embeddings are BAAI/bge-base-en-v1.5 and reranking is Xenova/ms-marco-MiniLM-L-6-v2, both through fastembed 0.10.0 in the existing exercises group, each behind an interface with a deterministic fake. Chunks are 800 characters with 100 overlap, by fixed windows or by section, with the title and heading embedded with the text; chunk ids are doc id, position and a hash of settings and text. Search takes 20 candidates and reranking keeps 5; a best score under 0.60 declines with no model call. The answer step calls ModelClient.complete of spec 001 at claude-opus-5-6, effort low; the model cites chunk ids in square brackets and a program classifies each reply as supported, invalid_citation, uncited, declined or refused. The corpus rule is: the 24 records of spec 001, 12 named widely known advisories, and the 75 newest reviewed advisories of each of pip, npm, maven and go.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Spec 003 design: a new package on sqlite-vec with local fastembed models, spec 001's model client, and citations checked by id",
+    "updated_at": "2026-12-26T21:58:09Z"
   }
 ]

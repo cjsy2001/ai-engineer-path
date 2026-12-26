@@ -74,17 +74,37 @@
     "updated_at": "2026-12-23T21:33:27Z"
   },
   {
-    "artefacts": {},
+    "artefacts": {
+      "clarify": {
+        "specs/003-rag-pipeline/spec.md": "b05022785f72729bb68f74bc28dd7ff8cd73495f70ada4b8be507fd2f3673deb"
+      },
+      "plan": {
+        "specs/003-rag-pipeline/data-model.md": "cfd08a2a9dca2e237748efeacd61c8b3a3de81d222ade8a2c6b2c529b25082f8",
+        "specs/003-rag-pipeline/plan.md": "0fad98e0ee346fd4734f97bd76216439fb1e3206a27c5a387f504d234f0d877d",
+        "specs/003-rag-pipeline/research.md": "69b0beada21af04d775b5e3acf2bdf46cd1149c2e4f9f4e7658f05a771064ebf"
+      },
+      "specify": {
+        "specs/003-rag-pipeline/spec.md": "a7b432972a1b5103c56d7af29defdd1dcf699aa0383748ccc8c2db8b802adc89"
+      },
+      "tasks": {
+        "specs/003-rag-pipeline/tasks.md": "268e59d8579c783d98015c0fe471e40456a7077e8f03c322330b6dab882372e0"
+      }
+    },
     "created_at": "2026-12-21T22:28:57Z",
-    "gate": null,
+    "gate": {
+      "reason": "analyze needs fresh eyes",
+      "runKey": "lifecycle-003-20261226-1",
+      "sessionId": "3252dd30-82a1-4d41-98fa-ae7ecc1fd56c",
+      "setAt": "2026-12-26T22:01:51Z"
+    },
     "health": null,
     "moved": null,
-    "phase": "specify",
+    "phase": "analyze",
     "seq": 3,
     "slug": "rag-pipeline",
     "summary": "A retrieval pipeline built end to end: parse, chunk, embed, vector search, rerank, and answers with cited sources, measured against a recall test set.",
     "title": "RAG pipeline",
-    "updated_at": "2026-12-21T22:28:57Z"
+    "updated_at": "2026-12-26T22:01:51Z"
   },
   {
     "artefacts": {},

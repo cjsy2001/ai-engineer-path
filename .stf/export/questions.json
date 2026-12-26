@@ -70,5 +70,41 @@
     "spec_ref": "Q-003",
     "status": "resolved",
     "updated_at": "2026-12-23T16:11:50Z"
+  },
+  {
+    "context": "The 24 advisories of spec 001 total 29,550 bytes: too few chunks for recall at 5 to mean much, and one format. Affects FR-001, the parser, the test sets and A-016.",
+    "created_at": "2026-12-26T21:09:59Z",
+    "local_id": "OQ-007",
+    "question": "Which corpus does the RAG pipeline index, how large is it, and in which source formats: a larger set from the GitHub Advisory Database, a mixed-format security document set, or another corpus?",
+    "resolution": "The RAG pipeline indexes at least 300 advisories from the GitHub Advisory Database, the 24 of spec 001 included and at least 10 of them for widely known vulnerabilities. Each is one OSV record in JSON whose description is markdown. No other source format is parsed.",
+    "resolved_by": "D-020",
+    "seq": 3,
+    "spec_ref": "Q-001",
+    "status": "resolved",
+    "updated_at": "2026-12-26T21:14:00Z"
+  },
+  {
+    "context": "Affects FR-008, FR-011, A-014, NFR-004 and how much of vector search is this repo's own code.",
+    "created_at": "2026-12-26T21:10:01Z",
+    "local_id": "OQ-008",
+    "question": "Which kind of vector store holds the index of the RAG pipeline: a hand-written store on plain files with exact search, an embedded vector database library in the same process, or a vector database server run locally?",
+    "resolution": "The index of the RAG pipeline is held by a vector database library that runs in the pipeline's own process and keeps its data in files under the index directory. No server is started. Which library is chosen and cited in plan.",
+    "resolved_by": "D-021",
+    "seq": 3,
+    "spec_ref": "Q-002",
+    "status": "resolved",
+    "updated_at": "2026-12-26T21:14:04Z"
+  },
+  {
+    "context": "CLAUDE.md and the README name the lab as the capstone. Affects US11, FR-034 and SC-017. The lab is a separate public repo (an HR assistant on Azure).",
+    "created_at": "2026-12-26T21:10:03Z",
+    "local_id": "OQ-009",
+    "question": "What does \"specs 003 to 005 end by applying their result\" in cjsy2001/llm-landing-lab mean for spec 003: a task in this spec that changes the lab repo, a note here that the lab's own spec takes up, or nothing under this spec?",
+    "resolution": "\"Applying the result\" in cjsy2001/llm-landing-lab means, for spec 003, a hand-over note in this repo with the headings What to carry over, Settings that worked, What did not work and Open points for the lab. No task of spec 003 changes the lab repo; the lab's own spec does the work under its own gates.",
+    "resolved_by": "D-022",
+    "seq": 3,
+    "spec_ref": "Q-003",
+    "status": "resolved",
+    "updated_at": "2026-12-26T21:14:08Z"
   }
 ]

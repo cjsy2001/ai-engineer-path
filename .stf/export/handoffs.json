@@ -297,12 +297,30 @@
     "invocation": "/stf:status 2",
     "local_id": "H-017",
     "model_tier": "sonnet",
-    "picked_up_at": null,
+    "picked_up_at": "2026-12-26T21:06:48Z",
     "prompt": "## Position\n- Spec 002 (agent-loop) has 42 of 42 tasks done and no open run (probe: `stf_next_task {seq: 2}`, `stf_status {seq: 2}`).\n- Pull request 3 (feat/002-agent-loop into main) is merged as 728eaff, with `lint-and-test` and `gitleaks` passing; SC-001 to SC-018 are all met (probe: `gh pr view 3 --json state,mergeCommit`, the `# Final review` section of specs/002-agent-loop/verification.md).\n- The spec 002 retro is done: four rules under \"Lessons from spec 002\" in .claude/rules/factory.md and plane memories MEM-006, MEM-007 and MEM-008 (probe: `grep -n \"Lessons from spec 002\" .claude/rules/factory.md`, `stf_memory_retrieve {query: \"spec-002 retro\"}`).\n- The retro changes are on branch fix/retro-002, pushed with a pull request into main; check whether it is merged (probe: `gh pr list --head fix/retro-002 --state all`, `git status -sb`).\n- Evidence for spec 002 is clean (probe: `stf_verify {seq: 2, apply: false}`).\n\n## Next step\n/stf:status 2\n\nReport the state. If the retro pull request is not merged, ask the user whether to merge it. Then the next spec in order is 003 (rag-pipeline), which is at phase specify: start it with `/stf:spec-lifecycle specify 3` when the user says so.\n\n## Gates\n- Commit, push, merge or open a pull request only when the user asks. Never bypass the gitleaks hook. Never commit to main.\n- No live (billed) run without the user's agreement.\n- Spec 003 must carry the harder hallucination question set (MEM-005). Spec 005 must carry a harder agent scenario set with repeated runs and traces kept (MEM-008).\n- Apply the factory.md lessons of specs 001 and 002 during the spec 003 lifecycle: measured thresholds, decisions written into the spec text, check commands that can fail, the plan self-check.\n\n## Operator context\n- The user's last instructions: \"merge PR, run spec 002 retro\", then \"yes\" to storing the three memories, committing the rule changes on fix/retro-002, pushing and opening a pull request.\n- The user has not asked to start spec 003.\n\n## Provenance\n- emitted by stf:handoff after the spec 002 retro, no run open, base commit 728eaff",
     "prompt_sha256": "dec99e41352e5cd1cc2df4005c32814d8ab6f227f02c56cce80752cdd1b07457",
     "seq": 2,
     "skill": "stf:status",
+    "status": "picked_up",
+    "updated_at": "2026-12-26T21:06:48Z"
+  },
+  {
+    "archived_reason": null,
+    "continues": null,
+    "created_at": "2026-12-26T22:02:14Z",
+    "effort": "high",
+    "emitted_session": "3252dd30-82a1-4d41-98fa-ae7ecc1fd56c",
+    "fresh_session": 1,
+    "invocation": "/stf:spec-lifecycle analyze 3",
+    "local_id": "H-018",
+    "model_tier": "opus",
+    "picked_up_at": null,
+    "prompt": "## Position\n- Spec 003 (rag-pipeline) is at phase analyze with the session gate set by run lifecycle-003-20261226-1; specify, clarify, plan and tasks are complete with hashed artefacts (probe: `stf_get_spec {seq: 3}`).\n- 39 tasks are imported, all pending, in 14 phases (probe: `stf_list_tasks {seq: 3}` or `stf_next_task {seq: 3}`).\n- Decisions D-020 (corpus: at least 300 advisories), D-021 (vector store: in-process library), D-022 (hand-over note for llm-landing-lab) and D-023 (the design: sqlite-vec, fastembed models, spec 001's client, citations by chunk id) are accepted; OQ-007 to OQ-009 are resolved (probe: `stf_list_knowledge {kind: \"decision\", seq: 3}`).\n- The artefacts are specs/003-rag-pipeline/spec.md, research.md, plan.md, data-model.md, tasks.md and the spike evidence in specs/003-rag-pipeline/spike/ (probe: `ls specs/003-rag-pipeline specs/003-rag-pipeline/spike`).\n- The work is on branch feat/003-rag-pipeline, based on main at 3b36867, and is NOT committed: specs/003-rag-pipeline/ is untracked and .stf/export/ is modified (probe: `git status -sb`, `git log -1 --oneline`).\n- No lifecycle run is open (probe: `stf_status {seq: 3}`).\n- `make lint` passes on the branch (probe: `make lint`).\n\n## Next step\n/stf:spec-lifecycle analyze 3\n\nRun the six read-only passes over spec.md, plan.md, research.md, data-model.md and tasks.md, write the report to specs/003-rag-pipeline/analysis/, and advance or reopen by the score. Known points to check, from the session that wrote the tasks: tasks.md adds test files that plan.md's test table does not list (test_rag_errors.py, test_rag_fixtures.py, test_rag_fetch_corpus.py, test_rag_recall_set.py, test_rag_question_set.py); the result-file class `error` of data-model.md is not named in spec.md; SC-011 asks for `not_run` 0 but says nothing of `error` rows.\n\n## Gates\n- Analyze must run in a fresh session; the server refuses it in the session that set the gate.\n- Read-only on the artefacts: a fix goes through `stf_reopen_phase` to the earliest phase at fault. Never inflate a score.\n- Apply the lessons in .claude/rules/factory.md (specs 001 and 002): numeric criteria need a measurement or a confirming task; a decision must be written into the spec text; each task's check command must be able to fail; no two tasks of one phase write the same file.\n- Commit, push or open a pull request only when the user asks. Never bypass the gitleaks hook. Never commit to main.\n- No billed run (T022, T031) without the user's agreement; T005, T015 and T027 use the network or download models and the user is told first.\n\n## Operator context\n- The user's instructions this session: `/stf:spec-lifecycle specify 3`, three clarify answers (larger advisory set; embedded library; hand-over note), then \"go next\".\n- The user has not been asked yet whether to commit the spec 003 artefacts; ask before analyze changes anything.\n- The figures 300 advisories and 10 widely known ones are Claude's wording of the user's \"a few hundred\"; the user was told and has not objected.\n\n## Provenance\n- emitted by stf:spec-lifecycle in run lifecycle-003-20261226-1, base commit 3b36867 (artefacts uncommitted)",
+    "prompt_sha256": "1c12b8c70e14cb5c7e18e090ac424f04523e2a9c8f9e530dc5b17812f96961ff",
+    "seq": 3,
+    "skill": "stf:spec-lifecycle",
     "status": "sent",
-    "updated_at": "2026-12-26T21:02:46Z"
+    "updated_at": "2026-12-26T22:02:14Z"
   }
 ]

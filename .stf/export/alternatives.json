@@ -174,5 +174,71 @@
     "tradeoffs": "Lowest cost and more tool-call mistakes to exercise the error paths, but task success may be lower.",
     "updated_at": "2026-12-23T16:11:50Z",
     "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-26T21:13:45Z",
+    "local_id": "ALT-017",
+    "option": "Mixed-format security document set",
+    "rationale": null,
+    "seq": 3,
+    "summary": "Index a corpus in several formats (markdown guides, HTML pages, PDFs) instead of advisories only.",
+    "tradeoffs": "More real parsing work, but a larger spec, and sources and licences would have to be found and cited.",
+    "updated_at": "2026-12-26T21:14:00Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-26T21:13:47Z",
+    "local_id": "ALT-018",
+    "option": "Keep the 24 advisories of spec 001 as the corpus",
+    "rationale": null,
+    "seq": 3,
+    "summary": "Index only the 24 advisories already in the repo (29,550 bytes).",
+    "tradeoffs": "No new data, but recall at 5 over so few chunks is close to trivial and says little.",
+    "updated_at": "2026-12-26T21:14:00Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-26T21:13:49Z",
+    "local_id": "ALT-019",
+    "option": "Hand-written vector store on plain files with exact search",
+    "rationale": null,
+    "seq": 3,
+    "summary": "Keep vectors and metadata in plain data files and write the exact search in this repo.",
+    "tradeoffs": "No dependency and every line visible, but no experience with a real store's filters and updates.",
+    "updated_at": "2026-12-26T21:14:04Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-26T21:13:50Z",
+    "local_id": "ALT-020",
+    "option": "Vector database server run locally",
+    "rationale": null,
+    "seq": 3,
+    "summary": "Run a vector database server on the machine, for example in Docker, and index into it.",
+    "tradeoffs": "Closest to production, but a service must be started before any test or run, and it overlaps with spec 005 (Docker).",
+    "updated_at": "2026-12-26T21:14:04Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-26T21:13:52Z",
+    "local_id": "ALT-021",
+    "option": "A task in spec 003 that changes llm-landing-lab",
+    "rationale": null,
+    "seq": 3,
+    "summary": "End spec 003 with a task that opens a pull request in the lab repo applying the pipeline.",
+    "tradeoffs": "The result lands in the capstone at once, but one spec then spans two repos and the lab's stack must be read first.",
+    "updated_at": "2026-12-26T21:14:08Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-26T21:13:54Z",
+    "local_id": "ALT-022",
+    "option": "Drop the capstone link from spec 003",
+    "rationale": null,
+    "seq": 3,
+    "summary": "Remove US11, FR-034 and SC-017; spec 003 delivers nothing for llm-landing-lab.",
+    "tradeoffs": "Smallest spec, but the lessons of the pipeline are not written down for the capstone.",
+    "updated_at": "2026-12-26T21:14:08Z",
+    "verdict": "rejected"
   }
 ]

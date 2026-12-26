@@ -1,0 +1,105 @@
+"""Plan spike for spec 003: doc-level and chunk-level recall@5 on a 24-question slice over ~297 advisories."""
+import json, math, re, sqlite3, struct, sys, time, glob, os
+from collections import Counter
+import sqlite_vec
+from fastembed import TextEmbedding
+from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+REPO="<repo>"
+docs={}
+for a in json.load(open("corpus/api.json")):
+    docs[a["ghsa_id"]]={"title":a["summary"] or "", "text":a["description"] or ""}
+for p in glob.glob(REPO+"/data/advisories/osv/*.json"):
+    o=json.load(open(p)); docs[o["id"]]={"title":o.get("summary",""),"text":o.get("details","")}
+print("docs",len(docs), "chars",sum(len(d["text"]) for d in docs.values()))
+
+SIZE,OVER=800,100
+def fixed(d):
+    t=d["text"]; out=[]; i=0
+    while i < len(t):
+        out.append(("",t[i:i+SIZE])); i+=SIZE-OVER
+    return out or [("",d["title"])]
+def sections(d):
+    parts=re.split(r"(?m)^(#{1,6} .*)$", d["text"]); out=[]; head=""
+    buf=parts[0]
+    segs=[("",parts[0])]+[(parts[i].lstrip("# ").strip(),parts[i+1]) for i in range(1,len(parts)-1,2)]
+    for h,body in segs:
+        body=body.strip()
+        if not body: continue
+        i=0
+        while i < len(body):
+            out.append((h,body[i:i+SIZE])); i+=SIZE-OVER
+    return out or [("",d["title"])]
+
+def build(strategy, header):
+    chunks=[]
+    for did,d in docs.items():
+        for n,(h,t) in enumerate(strategy(d)):
+            emb=(d["title"]+"\n"+(h+"\n" if h else "")+t) if header else t
+            chunks.append({"id":f"{did}#{n}","doc":did,"text":t,"emb":emb})
+    return chunks
+
+qs=[json.loads(l) for l in open(REPO+"/data/questions.jsonl")]
+for q in qs: q["doc"]=q["source"].replace(".txt","")
+print("questions",len(qs))
+
+t0=time.time(); emb=TextEmbedding("BAAI/bge-base-en-v1.5"); print("embedder load %.1fs"%(time.time()-t0))
+t0=time.time(); rr=TextCrossEncoder("Xenova/ms-marco-MiniLM-L-6-v2"); print("reranker load %.1fs"%(time.time()-t0))
+pack=lambda v: struct.pack("%sf"%len(v),*v)
+
+def tok(s): return re.findall(r"[a-z0-9][a-z0-9._-]*", s.lower())
+def bm25(chunks):
+    toks=[tok(c["emb"]) for c in chunks]; N=len(toks); avg=sum(map(len,toks))/N
+    df=Counter(w for t in toks for w in set(t)); tfs=[Counter(t) for t in toks]
+    def search(q,k):
+        sc=[]
+        for i,tf in enumerate(tfs):
+            s=0.0
+            for w in set(tok(q)):
+                if w in tf:
+                    idf=math.log(1+(N-df[w]+0.5)/(df[w]+0.5)); f=tf[w]
+                    s+=idf*f*2.2/(f+1.2*(1-0.75+0.75*len(toks[i])/avg))
+            sc.append((s,i))
+        sc.sort(key=lambda x:(-x[0],x[1])); return [chunks[i] for s,i in sc[:k]]
+    return search
+
+def metrics(name, ranked_fn):
+    dh=ch=0; rr_sum=0.0; miss=[]
+    for q in qs:
+        res=ranked_fn(q["question"])[:5]
+        dranks=[i for i,c in enumerate(res) if c["doc"]==q["doc"]]
+        if dranks: dh+=1; rr_sum+=1/(dranks[0]+1)
+        else: miss.append(q["id"])
+        if any(c["doc"]==q["doc"] for c in res): pass
+    print(f"  {name:28s} doc recall@5 {dh}/{len(qs)} = {dh/len(qs):.3f}  MRR {rr_sum/len(qs):.3f}  miss {miss}")
+
+for sname,strategy,header in [("fixed+header",fixed,True),("section+header",sections,True),("fixed, no header",fixed,False)]:
+    chunks=build(strategy,header); byid={c["id"]:c for c in chunks}
+    t0=time.time(); vecs=[v.tolist() for v in emb.embed([c["emb"] for c in chunks], batch_size=32)]; te=time.time()-t0
+    path=f"spike_{sname.split('+')[0].split(',')[0]}_{int(header)}.db"
+    if os.path.exists(path): os.remove(path)
+    db=sqlite3.connect(path); db.enable_load_extension(True); sqlite_vec.load(db); db.enable_load_extension(False)
+    db.execute("create virtual table v using vec0(chunk_id text primary key, embedding float[768] distance_metric=cosine)")
+    db.executemany("insert into v(chunk_id,embedding) values (?,?)",[(c["id"],pack(v)) for c,v in zip(chunks,vecs)]); db.commit()
+    print(f"{sname}: {len(chunks)} chunks, embed {te:.1f}s ({len(chunks)/te:.1f}/s), db {os.path.getsize(path)/1e6:.1f} MB")
+    sims=[]
+    def vsearch(q,k=20,query_mode="plain"):
+        qv=list(emb.embed([q]))[0].tolist() if query_mode=="plain" else list(emb.query_embed(q))[0].tolist()
+        rows=db.execute("select chunk_id,distance from v where embedding match ? and k=? order by distance",(pack(qv),k)).fetchall()
+        rows.sort(key=lambda r:(r[1],r[0])); sims.append(1-rows[0][1]); return [byid[r[0]] for r in rows]
+    def rerank(q,k=20):
+        cand=vsearch(q,k); sc=list(rr.rerank(q,[c["emb"] for c in cand]))
+        return [c for s,c in sorted(zip(sc,cand),key=lambda x:-x[0])]
+    kw=bm25(chunks)
+    metrics("keyword (BM25)", lambda q: kw(q,5))
+    metrics("vector", lambda q: vsearch(q,5))
+    metrics("vector, query_embed", lambda q: vsearch(q,5,"query"))
+    t0=time.time(); metrics("vector top20 + rerank", rerank); print("   rerank total %.1fs for %d questions"%(time.time()-t0,len(qs)))
+    t0=time.time(); [vsearch(q["question"],5) for q in qs]; print("   vector search %.0f ms per question (incl. query embedding)"%((time.time()-t0)/len(qs)*1000))
+    sims.clear(); [vsearch(q["question"],5) for q in qs]; a=sorted(sims)
+    print("   top-1 similarity, 24 questions: min %.3f median %.3f max %.3f"%(a[0],a[len(a)//2],a[-1]))
+    sims.clear()
+    for q in ["How do I bake sourdough bread?","What is the capital of France?","Who won the 2018 football world cup?","What is the boiling point of water at sea level?","Explain how photosynthesis works.","What is the severity of the vulnerability in the Acme FooBar 9000 router firmware?","Which version of Microsoft Excel fixes the macro vulnerability?","Is there a vulnerability in the Linux kernel io_uring subsystem?"]:
+        vsearch(q,5)
+    print("   top-1 similarity, 8 off-corpus questions:", " ".join("%.3f"%x for x in sims))
+    db.close()
