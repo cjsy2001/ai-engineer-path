@@ -192,3 +192,7 @@ Review of `git diff origin/main` (the local `main` is 28 commits behind `origin/
 - No decision was recorded in the plane during implementation, so there is no old wording to search for. Two
   choices the plan left open (an approver that raises is a refusal; only the value `True` approves) are
   tested and recorded in `notes/agent-permissions.md`.
+
+SC-018, CI (added 2026-12-26, after the push the user asked for): met. `gh pr checks` for pull request #3
+(`feat/002-agent-loop` into `main`, head ac91776) showed `lint-and-test` pass in 23 s (run 52006514225) and
+`gitleaks` pass in 11 s (run 52006514220). With this, SC-001 to SC-018 are all met.
