@@ -377,3 +377,17 @@
 {"at":"2026-12-26T22:25:20Z","id":377,"kind":"lifecycle","run_key":"analyze-003-20261226-2","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"analyze complete → next: done"}
 {"at":"2026-12-26T22:25:25Z","id":378,"kind":"run","run_key":"analyze-003-20261226-2","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"run completed: analyze-003-20261226-2 — Second analysis of spec 003: score 86 (0 High, 1 Medium, 10 Low), all 21 first-pass findings fixed; phase advanced to done"}
 {"at":"2026-12-26T22:25:41Z","id":379,"kind":"handoff","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"H-020 emitted → stf:implement: /stf:implement 3 (sonnet/medium)"}
+{"at":"2026-12-26T22:31:47Z","id":380,"kind":"handoff","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"H-020 picked up"}
+{"at":"2026-12-26T22:32:02Z","id":381,"kind":"run","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"run opened: implement-003-20261226-1"}
+{"at":"2026-12-26T22:32:09Z","id":382,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T001: pending → in_progress"}
+{"at":"2026-12-26T22:32:30Z","id":383,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T001 done (3 artefact(s) hashed)"}
+{"at":"2026-12-26T22:32:31Z","id":384,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T002: pending → in_progress"}
+{"at":"2026-12-26T22:33:01Z","id":385,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T001: done → in_progress"}
+{"at":"2026-12-26T22:33:10Z","id":386,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T001 done (3 artefact(s) hashed)"}
+{"at":"2026-12-26T22:33:15Z","id":387,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T002 done (3 artefact(s) hashed)"}
+{"at":"2026-12-26T22:33:17Z","id":388,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T003: pending → in_progress"}
+{"at":"2026-12-26T22:33:40Z","id":389,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T003 done (1 artefact(s) hashed)"}
+{"at":"2026-12-26T22:33:41Z","id":390,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T004: pending → in_progress"}
+{"at":"2026-12-26T22:37:09Z","id":391,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T004 done (2 artefact(s) hashed)"}
+{"at":"2026-12-26T22:37:15Z","id":392,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T005: pending → in_progress"}
+{"at":"2026-12-26T22:39:38Z","id":393,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T005 done (16 artefact(s) hashed)"}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-5qxg-3g64-7g62",
+  "modified": "2026-12-04T22:51:58Z",
+  "published": "2026-12-04T22:51:58Z",
+  "aliases": [
+    "CVE-2026-144338"
+  ],
+  "summary": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+  "details": "## Impact\n\nOn POSIX, another account with write access to the parent directory of a SQLite lock database can make `ReadWriteLock` initialization and acquisition run past their requested timeout, even when the lock is free. `AsyncReadWriteLock` constructs the same backend on the event-loop thread, so a slow initialization can also delay other tasks.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nDead-holder cleanup now checks a 50 ms budget between directory entries and can resume on a later connection. An individual filesystem operation can exceed that budget, and unvisited links can remain. Keep the database in a directory writable only by trusted accounts. A sticky bit still permits new directory entries. [Fix in PR #1096](https://github.com/tox-dev/filelock/pull/1096)\n\n## Credits\n\nNovember 18, 2026 filelock security review: ANT-2026-W2TXGKZX.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "filelock"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.3.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-5qxg-3g64-7g62"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144338"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/tox-dev/filelock/pull/1096"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/tox-dev/filelock/commit/d7324f591a2532e28427dae342d73680cc4cf6e7"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/tox-dev/filelock"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-770"
+    ],
+    "severity": "LOW",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-04T22:51:58Z",
+    "nvd_published_at": "2026-12-03T19:17:31Z"
+  }
+}

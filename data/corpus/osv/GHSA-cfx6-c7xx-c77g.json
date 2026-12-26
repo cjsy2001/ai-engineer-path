@@ -1,0 +1,967 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-cfx6-c7xx-c77g",
+  "modified": "2026-12-22T00:15:32Z",
+  "published": "2026-12-22T00:15:23Z",
+  "aliases": [
+    "CVE-2026-107588"
+  ],
+  "summary": "Highcharts library bundled with Vaadin Charts has multiple vulnerabilities",
+  "details": "Vaadin Charts bundles Highcharts pinned to an exact version, so an application cannot remove these vulnerabilities by upgrading Highcharts on its own. Five of the six vulnerabilities Highsoft disclosed on 29 September 2026 reach acoss the bundled versions: writes to Object.prototype through dotted series.keys paths, and cross-site scripting through credits.href, breadcrumbs.style, HTML text parsing while printing, and xlink:href in exported charts. An application is affected where data an attacker controls reaches the chart configuration. The fixed Vaadin versions apply Highsoft's recommended workarounds to the bundled Highcharts when it loads and keep the same Highcharts version, so a dependency scanner still reports highcharts 9.2.2 or 12.2.0 on a fixed Vaadin release.",
+  "severity": [
+    {
+      "type": "CVSS_V4",
+      "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "22.0.0"
+            },
+            {
+              "fixed": "23.6.16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.0.0"
+            },
+            {
+              "fixed": "24.4.24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.5.0"
+            },
+            {
+              "fixed": "24.7.16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.8.0"
+            },
+            {
+              "fixed": "24.9.23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.10.0"
+            },
+            {
+              "fixed": "24.10.11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "22.0.0"
+            },
+            {
+              "fixed": "23.6.16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.0.0"
+            },
+            {
+              "fixed": "24.4.24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.5.0"
+            },
+            {
+              "fixed": "24.7.15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.8.0"
+            },
+            {
+              "fixed": "24.9.23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.10.0"
+            },
+            {
+              "fixed": "24.10.11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "21.0.0"
+            },
+            {
+              "fixed": "23.6.16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.0.0"
+            },
+            {
+              "fixed": "24.4.24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.5.0"
+            },
+            {
+              "fixed": "24.7.15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.8.0"
+            },
+            {
+              "fixed": "24.9.23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.10.0"
+            },
+            {
+              "fixed": "24.10.11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-charts-flow-svg-generator"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "22.0.0"
+            },
+            {
+              "fixed": "23.6.7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.0.0"
+            },
+            {
+              "fixed": "24.4.19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.5.0"
+            },
+            {
+              "fixed": "24.7.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.8.0"
+            },
+            {
+              "fixed": "24.9.19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "24.10.0"
+            },
+            {
+              "fixed": "24.10.7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "fixed": "25.1.15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/charts"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/security/advisories/GHSA-cfx6-c7xx-c77g"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/highcharts/highcharts/security/advisories/GHSA-rmqc-xvr3-v46c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/highcharts/highcharts/security/advisories/GHSA-mw4f-gj5x-6xr4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/highcharts/highcharts/security/advisories/GHSA-gfvx-2c2g-38wq"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/highcharts/highcharts/security/advisories/GHSA-65hg-cf3f-5m39"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/highcharts/highcharts/security/advisories/GHSA-5793-x2q3-c3q7"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/highcharts/highcharts/security/advisories/GHSA-35rr-xwfh-x789"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10292"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10293"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10299"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10300"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12919"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12918"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12901"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12900"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12899"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12898"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12886"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12887"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/12897"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10291"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10290"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10285"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10284"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/pull/10283"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/0c2ce56b8326012feb3626eacb63c5eaa93ed311"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/20724747627b6ca76718f93b4ed8c460f480bbca"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/308dad537905cc9ddaf7af4a444dc1aae5a04454"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/8be22fdb052ed15e173af873abc28c10708509eb"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/87a1393fd1e10209169a823f0b9010bc359d532f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/86f17963d980d1434d7c38595ddb30386dc284f9"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/7a588b386a82378016512b080b18851171fbf057"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/67b924484f1904ce4e018c160abcfc6c30c50630"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/38849631f85de60fa4856a81740642fd32d5b1d3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/3044b4bdb09cd27977e210a3bd8ee4af13dd11f6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/1c424ada250ccdd43d010dc914e2c52b95a0ce8a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/18a603442e0a02bcdb127c7c09abf0bea00056ee"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/60257885bd28e02ea86330a782e408b70f7a483d"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/78aac64b40981d5d8596f089b23b8a569acf3bc3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/7d9e1d1ec8ec46c90d3310be8f16a35ffec120ee"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/876a1500f2dc149526af7ad99d0e885963eafc4c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/9c268adbb35038394c2f2d8040b6c3923bb2c184"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/commit/da5e483c700c358756758ed12c430402fa4090f5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v24.4.19"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v24.10.7"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v24.7.13"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v24.9.19"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v25.1.15"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v25.2.14"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v25.3.1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v25.4.0-alpha2"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-107588"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vaadin.com/security/cve-2026-107588"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/releases/tag/v23.6.7"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vaadin/web-components"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/25.4.0-alpha3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/25.3.1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/25.2.10"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/24.9.23"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/24.7.15"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/24.4.24"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/24.10.11"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/flow-components/releases/tag/23.6.16"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-1321",
+      "CWE-79"
+    ],
+    "severity": "LOW",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-22T00:15:23Z",
+    "nvd_published_at": "2026-10-21T19:16:57Z"
+  }
+}

@@ -1646,5 +1646,205 @@
     "recorded_at": "2026-12-25T22:03:56Z",
     "seq": 2,
     "sha256": "a2df16863e991e0ccc22b2a58db460963b3cf9a11b9a637e5b9ad0b05067c7a5"
+  },
+  {
+    "bytes": 1192,
+    "local_id": "T001",
+    "path": "pyproject.toml",
+    "recorded_at": "2026-12-26T22:33:10Z",
+    "seq": 3,
+    "sha256": "ee7e00e4851dfaf338e15e55afda7a1cc858d6d2b74478444b7a8685463499b0"
+  },
+  {
+    "bytes": 93,
+    "local_id": "T001",
+    "path": "src/ragpipe/__init__.py",
+    "recorded_at": "2026-12-26T22:33:10Z",
+    "seq": 3,
+    "sha256": "46be81e93f92a1bd51348fca8671b3dfd31318b99806a51a697cd2d1be53938f"
+  },
+  {
+    "bytes": 276595,
+    "local_id": "T001",
+    "path": "uv.lock",
+    "recorded_at": "2026-12-26T22:33:10Z",
+    "seq": 3,
+    "sha256": "693ba558c1d2d68a3384e65e9037ccabf69d20090d5d7fa01e2603f9b0d6bd5a"
+  },
+  {
+    "bytes": 2729,
+    "local_id": "T002",
+    "path": ".env.example",
+    "recorded_at": "2026-12-26T22:33:15Z",
+    "seq": 3,
+    "sha256": "2779e16e8cc83ea574a58ce208f748b02aa0cb58044b8110d9784831e50e0fe8"
+  },
+  {
+    "bytes": 518,
+    "local_id": "T002",
+    "path": ".gitignore",
+    "recorded_at": "2026-12-26T22:33:15Z",
+    "seq": 3,
+    "sha256": "f2958cdd27907dc2dfe01b43fd1dfd589a4cf4425ac406d0ab5910b004d1dacf"
+  },
+  {
+    "bytes": 3346,
+    "local_id": "T002",
+    "path": "Makefile",
+    "recorded_at": "2026-12-26T22:33:15Z",
+    "seq": 3,
+    "sha256": "a2465ca9b8cc6077350077d5ca8544445efaac8799ecaaf3ce0621c0609198ce"
+  },
+  {
+    "bytes": 2962,
+    "local_id": "T003",
+    "path": "tests/ragpipe/test_rag_no_framework.py",
+    "recorded_at": "2026-12-26T22:33:40Z",
+    "seq": 3,
+    "sha256": "8e8e7e9efded3ac13488e01e81f5880235d4f9ec8755da7a01ef830bf051ccdf"
+  },
+  {
+    "bytes": 15304,
+    "local_id": "T004",
+    "path": "exercises/rag_fetch_corpus.py",
+    "recorded_at": "2026-12-26T22:37:09Z",
+    "seq": 3,
+    "sha256": "c9e71c6402228d2aa3b1b81bf691a9955eeab0e55bc652592d9d03e2528f0ee5"
+  },
+  {
+    "bytes": 17097,
+    "local_id": "T004",
+    "path": "tests/ragpipe/test_rag_fetch_corpus.py",
+    "recorded_at": "2026-12-26T22:37:09Z",
+    "seq": 3,
+    "sha256": "e98dfa6ac9b4eec5a3df8ce5a0a33bd318a720bb293b1755b28ed0120872966d"
+  },
+  {
+    "bytes": 4803,
+    "local_id": "T005",
+    "path": "data/ATTRIBUTION.md",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "521c22d1bb2bc16cb5380f1c5c13b74aaa508ee5c284300ad581fb75a9c47666"
+  },
+  {
+    "bytes": 7896,
+    "local_id": "T005",
+    "path": "data/corpus/SELECTION.md",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "abbcba4d32fe63c64103c0fbedef98e33c5ffcd356a16c4cda6bcb2f740d0bc5"
+  },
+  {
+    "bytes": 8342,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-36p3-wjmg-h94x.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "ecba7a47986b3b5f3cc1a370883b5b4033bb72dacdbb55f48f5dd0187d77729f"
+  },
+  {
+    "bytes": 3386,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-479r-gv45-rqj9.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "23eecf105ff791c4e43579a555780abf5e43b8338eaf800b185216b654e88b01"
+  },
+  {
+    "bytes": 3832,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-599f-7c49-w659.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "1d6e736de57c81a25ac1090680fa16eaf3e4fabd5b8c6a0cb4e669815b756d44"
+  },
+  {
+    "bytes": 18706,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-6c3j-c64m-qhgq.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "340c6330f9af5b08349126de259001aea344b33183517a99ff488a905aa5932e"
+  },
+  {
+    "bytes": 7505,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-7rjr-3q55-vv33.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "8f6b96028a8a2f41e012397f1b73b514a8b6bb710b5772878f517329e1e21380"
+  },
+  {
+    "bytes": 2817,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-8q59-q68h-6hv4.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "b94edfff8b34d862582c3954f48698d0da9b209f168bab953a12c9ca3f69b20a"
+  },
+  {
+    "bytes": 7849,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-j77q-2qqg-6989.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "ced4e1f2fce4944234c5d39361c5386c1c5714f3e47224f0449ccfa484767a35"
+  },
+  {
+    "bytes": 3774,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-jf85-cpcp-j695.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "2aa4d8882de7788cba81dd2cdcf912b7d3ed291b79878dd3266e654c94082f81"
+  },
+  {
+    "bytes": 16124,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-jfh8-c2jp-5v3q.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "eef5e2eb13590f4bf3f98d0eb425a5be2c7c186c4e02ab6879a5f25b506de3bd"
+  },
+  {
+    "bytes": 1975,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-mh6f-8j2x-4483.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "ed32f1fe38125f7545d9b907d77fd439716d9254acb908963ddb9ab76c22fc69"
+  },
+  {
+    "bytes": 35978,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-qppj-fm5r-hxr3.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "9d9f6753835f2df1c8e71034de224e31e158c505265c976a573ee2b8407f43e7"
+  },
+  {
+    "bytes": 10353,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-qxxx-2pp7-5hmx.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "a2f471d467d13ba751aea561a07fe61b7d81cd24a1da442564fd65feb768de5f"
+  },
+  {
+    "bytes": 3145,
+    "local_id": "T005",
+    "path": "data/corpus/osv/GHSA-xvch-5gv4-984h.json",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "977257a5fb4528d45b9f4085266f2c09354b591c8cd6265c9d58f9520341815c"
+  },
+  {
+    "bytes": 1248,
+    "local_id": "T005",
+    "path": "specs/003-rag-pipeline/verification.md",
+    "recorded_at": "2026-12-26T22:39:38Z",
+    "seq": 3,
+    "sha256": "c63858f2c1de75a6e6b386e98b23965edce9974fa6ffe5831a353287a7f22543"
   }
 ]

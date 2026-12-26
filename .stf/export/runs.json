@@ -208,5 +208,15 @@
     "started_at": "2026-12-26T22:20:35Z",
     "status": "completed",
     "summary": "Second analysis of spec 003: score 86 (0 High, 1 Medium, 10 Low), all 21 first-pass findings fixed; phase advanced to done"
+  },
+  {
+    "completed_at": null,
+    "kind": "implement",
+    "run_key": "implement-003-20261226-1",
+    "seq": 3,
+    "session_id": "2795571d-ff16-41c3-8a37-e59a3af991f2",
+    "started_at": "2026-12-26T22:32:02Z",
+    "status": "open",
+    "summary": "Spec 003 Phase 1: Setup (T001 to T005)"
   }
 ]

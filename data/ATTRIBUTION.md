@@ -41,3 +41,34 @@ selected fields of the record laid out by `exercises/render_advisories.py`.
 `agent_scenarios.jsonl` is written for this repo (spec 002): eight fixed tasks about the advisories above,
 each with the checks that decide whether a run succeeded. Its expected values are read from the
 `advisories/<id>.txt` files. It is not taken from any other source.
+
+## `data/corpus/` (spec 003)
+
+The records in `corpus/osv/` come from the GitHub Advisory Database
+(<https://github.com/github/advisory-database>), licensed under
+[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are public advisories and hold no
+confidential text.
+
+Date fetched: 2026-12-26.
+
+`corpus/osv/<id>.json` is each OSV record as fetched by `exercises/rag_fetch_corpus.py`; no record is
+edited. The 24 records of spec 001 are copies of `advisories/osv/<id>.json`. Which records were taken,
+by which rule, and the full id list by group are in `corpus/SELECTION.md`. The URL of a record is
+`https://github.com/advisories/<id>`.
+
+Twelve of the records are widely known advisories, picked by name before any retrieval score was seen:
+
+| Advisory id | Known as | URL |
+|---|---|---|
+| GHSA-jfh8-c2jp-5v3q | CVE-2021-44228, Log4j | <https://github.com/advisories/GHSA-jfh8-c2jp-5v3q> |
+| GHSA-7rjr-3q55-vv33 | CVE-2021-45046, Log4j, incomplete fix | <https://github.com/advisories/GHSA-7rjr-3q55-vv33> |
+| GHSA-36p3-wjmg-h94x | CVE-2022-22965, Spring Framework | <https://github.com/advisories/GHSA-36p3-wjmg-h94x> |
+| GHSA-599f-7c49-w659 | CVE-2022-42889, Apache Commons Text | <https://github.com/advisories/GHSA-599f-7c49-w659> |
+| GHSA-j77q-2qqg-6989 | CVE-2017-5638, Apache Struts | <https://github.com/advisories/GHSA-j77q-2qqg-6989> |
+| GHSA-qxxx-2pp7-5hmx | CVE-2017-7525, jackson-databind | <https://github.com/advisories/GHSA-qxxx-2pp7-5hmx> |
+| GHSA-8q59-q68h-6hv4 | CVE-2020-14343, PyYAML | <https://github.com/advisories/GHSA-8q59-q68h-6hv4> |
+| GHSA-jf85-cpcp-j695 | CVE-2019-10744, lodash | <https://github.com/advisories/GHSA-jf85-cpcp-j695> |
+| GHSA-xvch-5gv4-984h | CVE-2021-44906, minimist | <https://github.com/advisories/GHSA-xvch-5gv4-984h> |
+| GHSA-qppj-fm5r-hxr3 | CVE-2023-44487, HTTP/2 stream cancellation | <https://github.com/advisories/GHSA-qppj-fm5r-hxr3> |
+| GHSA-6c3j-c64m-qhgq | CVE-2019-11358, jQuery | <https://github.com/advisories/GHSA-6c3j-c64m-qhgq> |
+| GHSA-mh6f-8j2x-4483 | event-stream and flatmap-stream | <https://github.com/advisories/GHSA-mh6f-8j2x-4483> |

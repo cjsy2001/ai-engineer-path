@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-25pm-c39m-65gr",
+  "modified": "2026-12-18T23:19:35Z",
+  "published": "2026-12-18T23:19:33Z",
+  "aliases": [
+    "CVE-2026-120350"
+  ],
+  "summary": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting",
+  "details": "### Summary\n\nThe Vaadin Rich Text Editor exports a video embed without escaping its value and then parses the resulting HTML into live DOM, so a crafted embed runs script in the browser of anyone who opens the content.\n\n### Details\n\nThe editor bundles Quill 2.0.3, whose video blot writes its value into a link without escaping it. A value crafted to close the `href` attribute early carries arbitrary markup into the exported HTML, and the component then parses that HTML into a live element, so the markup is executed rather than merely stored.\n\n### Impact\n\nAn attacker who can edit content that other users read pastes a video embed carrying the payload. The editor's paste handling converts it, the delta is saved, and the script runs for any user who later opens the page, including when the editor is read only. The victim does nothing beyond viewing.\n\nOnly content persisted through `asDelta()` is affected. The default HTML value, set and read through `setValue` and `getValue`, is sanitized on the server against a safelist that permits no iframe, so the embed does not survive that path.\n\n### Not affected\n\nVaadin 24 and older. Those versions use Quill 1 and build the HTML value from the editor's own DOM, which the browser escapes.\n\n### Relation to CVE-2025-15056\n\nThis is the Vaadin specific manifestation of GHSA-v3m3-f69x-jf25 in Quill. Quill 2.0.3 is bundled at a fixed version, so no application can remediate by upgrading Quill itself, and there is no Quill release carrying the fix. The fix is in Vaadin code.\n\n### Patches\n\nFixed in `@vaadin/rich-text-editor` 25.2.17 and 25.3.5, shipped in Vaadin 25.2.13 and 25.3.5. The 25.0 and 25.1 lines are out of maintenance and received no fix.\n\n### Workarounds\n\nPersist the editor content through the default HTML value rather than through `asDelta()`, or strip video inserts from the delta before storing or replaying it.",
+  "severity": [
+    {
+      "type": "CVSS_V4",
+      "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/rich-text-editor"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/rich-text-editor"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/rich-text-editor"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vaadin/rich-text-editor"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-rich-text-editor-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-rich-text-editor-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-rich-text-editor-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-rich-text-editor-flow"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-core"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.2.0"
+            },
+            {
+              "fixed": "25.2.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-core"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.3.0"
+            },
+            {
+              "fixed": "25.3.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-core"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "last_affected": "25.0.13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin:vaadin-core"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "25.1.0"
+            },
+            {
+              "last_affected": "25.1.13"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/security/advisories/GHSA-25pm-c39m-65gr"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120350"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/pull/13272"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/66379ea5dc0535679c4f54cd18f4f53e3642ea6c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/d07bad0a81bd19039c1be203828435c1ca165650"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vaadin/web-components/commit/e098a465f828fa7a68763e3926dfcbeb66d8a20c"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vaadin/web-components"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vaadin.com/security/cve-2026-120350"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-79"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-18T23:19:33Z",
+    "nvd_published_at": "2026-11-10T12:17:17Z"
+  }
+}

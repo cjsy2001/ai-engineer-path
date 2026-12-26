@@ -27,3 +27,6 @@ coverage/
 
 # spec 002: traces and triage notes written by live agent runs
 .agent/
+
+# spec 003: the index, rebuilt from the corpus by `make rag-build`
+.rag/
