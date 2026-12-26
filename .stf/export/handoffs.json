@@ -270,7 +270,7 @@
     "updated_at": "2026-12-25T22:08:47Z"
   },
   {
-    "archived_reason": null,
+    "archived_reason": "superseded by H-017 before pickup",
     "continues": "H-015",
     "created_at": "2026-12-25T22:08:47Z",
     "effort": "medium",
@@ -284,7 +284,25 @@
     "prompt_sha256": "f2f7e0f7321a5794ea8d65341bbac50fc17d428b9ba8fd84e5baf3bae2b8a014",
     "seq": 2,
     "skill": "stf:status",
+    "status": "archived",
+    "updated_at": "2026-12-26T21:02:46Z"
+  },
+  {
+    "archived_reason": null,
+    "continues": "H-016",
+    "created_at": "2026-12-26T21:02:46Z",
+    "effort": "medium",
+    "emitted_session": "3252dd30-82a1-4d41-98fa-ae7ecc1fd56c",
+    "fresh_session": 0,
+    "invocation": "/stf:status 2",
+    "local_id": "H-017",
+    "model_tier": "sonnet",
+    "picked_up_at": null,
+    "prompt": "## Position\n- Spec 002 (agent-loop) has 42 of 42 tasks done and no open run (probe: `stf_next_task {seq: 2}`, `stf_status {seq: 2}`).\n- Pull request 3 (feat/002-agent-loop into main) is merged as 728eaff, with `lint-and-test` and `gitleaks` passing; SC-001 to SC-018 are all met (probe: `gh pr view 3 --json state,mergeCommit`, the `# Final review` section of specs/002-agent-loop/verification.md).\n- The spec 002 retro is done: four rules under \"Lessons from spec 002\" in .claude/rules/factory.md and plane memories MEM-006, MEM-007 and MEM-008 (probe: `grep -n \"Lessons from spec 002\" .claude/rules/factory.md`, `stf_memory_retrieve {query: \"spec-002 retro\"}`).\n- The retro changes are on branch fix/retro-002, pushed with a pull request into main; check whether it is merged (probe: `gh pr list --head fix/retro-002 --state all`, `git status -sb`).\n- Evidence for spec 002 is clean (probe: `stf_verify {seq: 2, apply: false}`).\n\n## Next step\n/stf:status 2\n\nReport the state. If the retro pull request is not merged, ask the user whether to merge it. Then the next spec in order is 003 (rag-pipeline), which is at phase specify: start it with `/stf:spec-lifecycle specify 3` when the user says so.\n\n## Gates\n- Commit, push, merge or open a pull request only when the user asks. Never bypass the gitleaks hook. Never commit to main.\n- No live (billed) run without the user's agreement.\n- Spec 003 must carry the harder hallucination question set (MEM-005). Spec 005 must carry a harder agent scenario set with repeated runs and traces kept (MEM-008).\n- Apply the factory.md lessons of specs 001 and 002 during the spec 003 lifecycle: measured thresholds, decisions written into the spec text, check commands that can fail, the plan self-check.\n\n## Operator context\n- The user's last instructions: \"merge PR, run spec 002 retro\", then \"yes\" to storing the three memories, committing the rule changes on fix/retro-002, pushing and opening a pull request.\n- The user has not asked to start spec 003.\n\n## Provenance\n- emitted by stf:handoff after the spec 002 retro, no run open, base commit 728eaff",
+    "prompt_sha256": "dec99e41352e5cd1cc2df4005c32814d8ab6f227f02c56cce80752cdd1b07457",
+    "seq": 2,
+    "skill": "stf:status",
     "status": "sent",
-    "updated_at": "2026-12-25T22:08:47Z"
+    "updated_at": "2026-12-26T21:02:46Z"
   }
 ]

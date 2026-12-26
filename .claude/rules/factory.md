@@ -23,3 +23,25 @@ paths: [".stf/**", "specs/**"]
   the finding types that failed analyze on spec 001: error paths that skip the middleware or the log line,
   import paths the test runner cannot resolve, and tasks that would regenerate a hashed file. Analyze stays
   the independent gate; this check only keeps the cheap findings out of it.
+
+## Lessons from spec 002 (retro, 2026-12-26)
+
+- **A task's check command must be able to fail.** Before `stf_import_tasks`, read each `testsCommand` and
+  ask what makes it exit non-zero while the task is not done. A setup task does not create the headings or
+  files a later check greps for; a check of a live task reads the result that only the live run writes; and
+  an exit-code test is grouped, `( cmd; test $? = 2 )`, so a collection error cannot pass it. (The first
+  analysis found M4 and L5: T007 and T036 would have passed with nothing recorded.)
+- **A clarify decision is written into the spec text in the same phase.** After each `D-NNN` in clarify or
+  plan, grep spec.md for every requirement and assumption the decision touches and reword them before
+  `stf_advance_phase`. This is the lifecycle form of "an amended criterion is searched for everywhere".
+  (D-015 and D-017 left FR-016, FR-017 and A-008 saying the opposite; that failed the first analysis and
+  cost D-018, D-019 and a reopen at clarify.)
+- **Commit a captured file before another task edits it.** `stf_capture_task_outcome` hashes the working
+  file. If the next task changes that file before any commit, the hashed content never reaches git and
+  `stf_verify` reports the first task `absent`. For a test-first pair on one file, commit after the first
+  capture; the same holds for any file two tasks write, such as verification.md. (T010, T024, T027, T030 and
+  T033 had to be reopened and captured again.)
+- **Add to the plan self-check:** a task that changes a shared test fixture names the earlier tests whose
+  premise it changes (M3); a callback on a security path (an approver, a policy hook) has its behaviour
+  stated for an exception and for a value that is not a boolean (the plan was silent; the build chose
+  fail-closed); and a branch review compares against `origin/main` after a fetch, not the local `main`.

@@ -103,5 +103,70 @@
     ],
     "title": "Spec 003 must carry the harder hallucination question set that D-013 left for it",
     "updated_at": "2026-12-23T15:25:36Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "In spec 002 (agent-loop) the first analysis found task check commands that would pass with the task not done: a setup task created the headings in verification.md that later live tasks only grepped for, a check for a live run never read anything the live run writes, and `A && B; test $? = 2 && make lint` passed when pytest exited 2 on a collection error. Before stf_import_tasks, read every testsCommand and ask what makes it exit non-zero while the task is not done. A setup task must not create the headings or files a later check greps for; a live task's check reads the result only the live run writes; an exit-code test is grouped as `( cmd; test $? = 2 )`. The rule is in .claude/rules/factory.md under the spec 002 lessons.",
+    "created_at": "2026-12-26T21:02:27Z",
+    "evidence": "specs/002-agent-loop/analysis/cross-artifact-analysis-2026-12-23.md findings M4 (T001, T007, T036) and L5 (T034, T025). User approved storing on 2026-12-26.",
+    "kind": "lesson",
+    "local_id": "MEM-006",
+    "seq": 2,
+    "source": "agent-proposed",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "tasks-phase",
+      "check-command",
+      "analyze-gate",
+      "retro",
+      "spec-002"
+    ],
+    "title": "A task check command that cannot fail lets a task close with nothing done; read each testsCommand for what makes it fail before importing tasks",
+    "updated_at": "2026-12-26T21:02:27Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "stf_capture_task_outcome hashes the working copy of each artefact. If the next task edits the same file before any commit, the hashed content never reaches git history, and stf_verify reports the first task as absent (not superseded). This happened in spec 002 for five test-first tasks whose test file was edited by the implementing task before the phase commit; each had to be reopened with stf_set_task_status in_progress and captured again against the committed file. Avoid it by committing straight after the first capture whenever two tasks write one file: a test-first pair, or a shared record such as verification.md.",
+    "created_at": "2026-12-26T21:02:31Z",
+    "evidence": "Plane events of 2026-12-23T22:39: T010, T024, T027, T030 and T033 moved done → in_progress and were captured again after stf_verify reported them absent. User approved storing on 2026-12-26.",
+    "kind": "lesson",
+    "local_id": "MEM-007",
+    "seq": 2,
+    "source": "agent-proposed",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "stf-verify",
+      "capture",
+      "commit-order",
+      "tdd",
+      "retro",
+      "spec-002"
+    ],
+    "title": "Commit a captured file before a later task edits it, or stf_verify reports the earlier task absent",
+    "updated_at": "2026-12-26T21:02:31Z"
+  },
+  {
+    "archived_reason": null,
+    "body": "The spec 002 agent scenario set (data/agent_scenarios.jsonl, 8 tasks, run by exercises/agent_scenarios.py) passed 8 of 8 on its single live run at effort low on 2026-12-25, for USD 0.22. It has no task hard enough to fail, so it shows that the loop works on simple lookups and not how often it fails. The script also keeps each scenario's trace in memory and writes only counts to results/agent_scenarios.json, so a run cannot be inspected afterwards. When spec 005 (evals-and-delivery) is specified, its eval set must include harder agent tasks, repeated runs, and a trace kept per scenario. The spec 002 set and prompt were left unchanged on purpose.",
+    "created_at": "2026-12-26T21:02:36Z",
+    "evidence": "notes/agent-scenarios.md, sections \"What went wrong\" and \"What the fix changed\"; results/agent_scenarios.json (8 of 8, not_run 0). User approved storing on 2026-12-26.",
+    "kind": "constraint",
+    "local_id": "MEM-008",
+    "seq": 2,
+    "source": "agent-proposed",
+    "status": "active",
+    "superseded_by": null,
+    "tags": [
+      "spec-005",
+      "eval-set",
+      "agent-scenarios",
+      "carry-over",
+      "retro",
+      "spec-002"
+    ],
+    "title": "Spec 005 must carry a harder agent scenario set with repeated runs and a trace kept per scenario",
+    "updated_at": "2026-12-26T21:02:36Z"
   }
 ]
