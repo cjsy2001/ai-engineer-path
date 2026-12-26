@@ -400,3 +400,6 @@
 {"at":"2026-12-26T22:44:02Z","id":400,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T008 done (2 artefact(s) hashed)"}
 {"at":"2026-12-26T22:44:03Z","id":401,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T009: pending → in_progress"}
 {"at":"2026-12-26T22:45:30Z","id":402,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T009 done (2 artefact(s) hashed)"}
+{"at":"2026-12-26T22:46:17Z","id":403,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 2: Foundational: complete (4/4 done; tests passed via `make lint && uv run pytest -q`; commit 64b6bb29068d) — 1241 passed; lint clean; stf_verify 9 verified. Tests were written first for all four tasks; mutations confirmed they fail on behaviour."}
+{"at":"2026-12-26T22:46:18Z","id":404,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T010: pending → in_progress"}
+{"at":"2026-12-26T22:49:25Z","id":405,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T010 done (2 artefact(s) hashed)"}

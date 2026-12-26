@@ -2108,14 +2108,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-26T22:49:25Z",
     "effort": "high",
     "execution_plan": "Document, Section, SkippedFile, `parse_record(path, max_bytes)` and `load_corpus(root, max_bytes)` as in data-model.md \"Document, Section\" and plan.md \"Parse\"; tests cover the Overview template (a missing value leaves its line out), Details before the first heading, one section per heading, a `#` line inside a fence that is not a heading, a heading with no text, each skip reason from one bad file while the other files still parse, the sorted order, and CorpusPathError for three symbolic links placed in the root, each with no outside file opened: a link to an outside file, a link whose relative target holds `..`, and a link whose target is an absolute path (plan.md \"Parse\": a link is the only way out of the root)",
     "local_id": "T010",
     "model_tier": "sonnet",
     "objective": "turn each OSV record into a document with sections and metadata, skip a bad file by name, and read nothing outside the corpus root (SC-002)",
     "ordinal": 10,
-    "output": null,
+    "output": "Tests first: tests/ragpipe/test_rag_parse.py failed at collection (no module ragpipe.parse). Then src/ragpipe/parse.py: frozen Document, Section and SkippedFile; parse_record(path, max_bytes) and load_corpus(root, max_bytes) as in data-model.md and plan.md \"Parse\". Overview from the structured fields with one template (a line with no value is left out; ranges and fix versions are grouped under the package name when a record names several packages); Details before the first heading; one section per heading of one to six `#` and a space, outside ``` and ~~~ fences; a heading with no text gives no section; line endings normalised. Skip reasons of data-model.md, with the size checked before the file is read. load_corpus lists *.json directly under the root, resolves each and raises CorpusPathError (file name only) for one outside the resolved root, then opens the resolved path. First run: 1 failed, 43 passed; the failure was the test's own limit (500 bytes, under the size of a valid record), corrected to 2,000. An audit hook records every file opened, so \"no outside file opened\" is asserted for the three symbolic links (to an outside file, a relative target with `..`, an absolute target). Seven mutations: six failed 1 to 7 tests; the seventh (open the link and not the resolved path) passed, so one assertion was added and it now fails 1 test. Final: 44 passed; whole suite 1285 passed; make lint clean. On the real corpus (run by hand, no test): 318 documents, 0 skipped, 1,792 sections (2 to 15 per document, median 6), 381 sections over 800 characters. Deviation from data-model.md: one more skip reason, `not_a_file`, for a directory or a broken link named *.json; the listed reasons had none for it and it must not pass in silence.",
     "parallel": 0,
     "phase": "Phase 3: US1 Parse the corpus into documents",
     "requirements": [
@@ -2123,13 +2123,13 @@
       "FR-002",
       "FR-003"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US1",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_parse.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_parse.py -q",
     "title": "Implement the parser in src/ragpipe/parse.py with tests/ragpipe/test_rag_parse.py",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-26T22:49:25Z"
   },
   {
     "blocked_reason": null,

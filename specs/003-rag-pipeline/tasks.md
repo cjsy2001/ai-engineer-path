@@ -61,7 +61,7 @@ Notes for every task:
 
 ## Phase 3: US1 Parse the corpus into documents
 
-- [ ] T010 [US1] Implement the parser in src/ragpipe/parse.py with tests/ragpipe/test_rag_parse.py (FR-001, FR-002, FR-003) {sonnet/high}
+- [X] T010 [US1] Implement the parser in src/ragpipe/parse.py with tests/ragpipe/test_rag_parse.py (FR-001, FR-002, FR-003) {sonnet/high}
   - objective: turn each OSV record into a document with sections and metadata, skip a bad file by name, and read nothing outside the corpus root (SC-002)
   - plan: Document, Section, SkippedFile, `parse_record(path, max_bytes)` and `load_corpus(root, max_bytes)` as in data-model.md "Document, Section" and plan.md "Parse"; tests cover the Overview template (a missing value leaves its line out), Details before the first heading, one section per heading, a `#` line inside a fence that is not a heading, a heading with no text, each skip reason from one bad file while the other files still parse, the sorted order, and CorpusPathError for three symbolic links placed in the root, each with no outside file opened: a link to an outside file, a link whose relative target holds `..`, and a link whose target is an absolute path (plan.md "Parse": a link is the only way out of the root)
   - tests: `uv run pytest tests/ragpipe/test_rag_parse.py -q`
