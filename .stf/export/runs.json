@@ -198,5 +198,15 @@
     "started_at": "2026-12-26T22:11:50Z",
     "status": "completed",
     "summary": "Spec 003 reworked after analyze (73): D-024 and D-025, spec, plan, data-model, research and tasks revised; 39 tasks re-imported; gate set for a second analyze"
+  },
+  {
+    "completed_at": "2026-12-26T22:25:25Z",
+    "kind": "analyze",
+    "run_key": "analyze-003-20261226-2",
+    "seq": 3,
+    "session_id": "2795571d-ff16-41c3-8a37-e59a3af991f2",
+    "started_at": "2026-12-26T22:20:35Z",
+    "status": "completed",
+    "summary": "Second analysis of spec 003: score 86 (0 High, 1 Medium, 10 Low), all 21 first-pass findings fixed; phase advanced to done"
   }
 ]

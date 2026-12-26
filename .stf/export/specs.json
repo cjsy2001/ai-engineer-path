@@ -75,6 +75,9 @@
   },
   {
     "artefacts": {
+      "analyze": {
+        "specs/003-rag-pipeline/analysis/cross-artifact-analysis-2026-12-26-2.md": "28e20cc8223a7b6dee6c1ab7761b970d0f0f7be26876cf5b6b82cc71bcf19657"
+      },
       "clarify": {
         "specs/003-rag-pipeline/spec.md": "8fb6b23b3d77cdc1038d84c8fd00d9c0e61a244d805b7a91258050519257455f"
       },
@@ -91,20 +94,20 @@
       }
     },
     "created_at": "2026-12-21T22:28:57Z",
-    "gate": {
-      "reason": "analyze needs fresh eyes",
-      "runKey": "lifecycle-003-20261226-2",
-      "sessionId": "bf67ceea-c57b-48a1-b588-4c73090fc8b5",
-      "setAt": "2026-12-26T22:16:37Z"
+    "gate": null,
+    "health": {
+      "at": "2026-12-26T22:25:20Z",
+      "highFindings": 0,
+      "report": "specs/003-rag-pipeline/analysis/cross-artifact-analysis-2026-12-26-2.md",
+      "score": 86
     },
-    "health": null,
     "moved": null,
-    "phase": "analyze",
+    "phase": "done",
     "seq": 3,
     "slug": "rag-pipeline",
     "summary": "A retrieval pipeline built end to end: parse, chunk, embed, vector search, rerank, and answers with cited sources, measured against a recall test set.",
     "title": "RAG pipeline",
-    "updated_at": "2026-12-26T22:16:37Z"
+    "updated_at": "2026-12-26T22:25:20Z"
   },
   {
     "artefacts": {},
