@@ -1846,5 +1846,69 @@
     "recorded_at": "2026-12-26T22:39:38Z",
     "seq": 3,
     "sha256": "c63858f2c1de75a6e6b386e98b23965edce9974fa6ffe5831a353287a7f22543"
+  },
+  {
+    "bytes": 1735,
+    "local_id": "T006",
+    "path": "src/ragpipe/errors.py",
+    "recorded_at": "2026-12-26T22:43:45Z",
+    "seq": 3,
+    "sha256": "c226a23818a463cd3f562c0a569b86c7f09dfd364761dab83c175d931d085667"
+  },
+  {
+    "bytes": 2210,
+    "local_id": "T006",
+    "path": "tests/ragpipe/test_rag_errors.py",
+    "recorded_at": "2026-12-26T22:43:45Z",
+    "seq": 3,
+    "sha256": "3bd5cf5868a87b58314c3d6ac030858f5777da4d19f4b7a4dc15d3982da0c88c"
+  },
+  {
+    "bytes": 3773,
+    "local_id": "T007",
+    "path": "src/ragpipe/config.py",
+    "recorded_at": "2026-12-26T22:43:56Z",
+    "seq": 3,
+    "sha256": "297a7e93e99cc832450ff886c2760507632ccad286d9af47980cf426bfb24310"
+  },
+  {
+    "bytes": 7502,
+    "local_id": "T007",
+    "path": "tests/ragpipe/test_rag_config.py",
+    "recorded_at": "2026-12-26T22:43:56Z",
+    "seq": 3,
+    "sha256": "1bf7b54750e583ec645d24371ec945399a7a36a1353c9a0a4a628889bf61a448"
+  },
+  {
+    "bytes": 2712,
+    "local_id": "T008",
+    "path": "src/ragpipe/embed.py",
+    "recorded_at": "2026-12-26T22:44:02Z",
+    "seq": 3,
+    "sha256": "924188ef5be86af2e99c813ef30dea9c5f0efa767b6e74b1e7c1a35647f9809c"
+  },
+  {
+    "bytes": 5147,
+    "local_id": "T008",
+    "path": "tests/ragpipe/test_rag_embed.py",
+    "recorded_at": "2026-12-26T22:44:02Z",
+    "seq": 3,
+    "sha256": "afe0d792203e3d8868d6b5738a7d66682c2d9022a49b5e609e270b4eeff80636"
+  },
+  {
+    "bytes": 10552,
+    "local_id": "T009",
+    "path": "tests/ragpipe/conftest.py",
+    "recorded_at": "2026-12-26T22:45:30Z",
+    "seq": 3,
+    "sha256": "a120eb456ae80e75d1ce692a16a44334ba6161c28c422db3d9b22577a19b5485"
+  },
+  {
+    "bytes": 4565,
+    "local_id": "T009",
+    "path": "tests/ragpipe/test_rag_fixtures.py",
+    "recorded_at": "2026-12-26T22:45:30Z",
+    "seq": 3,
+    "sha256": "da13bdad254ee6931cd433a80bac33d55a83abb8c8e8cedec5cb86fb61975b36"
   }
 ]

@@ -42,19 +42,19 @@ Notes for every task:
 
 ## Phase 2: Foundational
 
-- [ ] T006 [P] Implement the error types in src/ragpipe/errors.py with tests/ragpipe/test_rag_errors.py (FR-003, FR-010, FR-014) {sonnet/medium}
+- [X] T006 [P] Implement the error types in src/ragpipe/errors.py with tests/ragpipe/test_rag_errors.py (FR-003, FR-010, FR-014) {sonnet/medium}
   - objective: name every failure the pipeline distinguishes, so later tasks raise and catch types and not strings
   - plan: RagError and the subclasses of data-model.md "Errors"; IndexMismatchError keeps `key`, `stored` and `configured` and names all three in its message; test the class tree and the message
   - tests: `uv run pytest tests/ragpipe/test_rag_errors.py -q`
-- [ ] T007 [P] Implement RagSettings in src/ragpipe/config.py with tests/ragpipe/test_rag_config.py (FR-023, FR-030) {sonnet/medium}
+- [X] T007 [P] Implement RagSettings in src/ragpipe/config.py with tests/ragpipe/test_rag_config.py (FR-023, FR-030) {sonnet/medium}
   - objective: read every setting of research.md R-12 from the environment only, with its default
   - plan: pydantic-settings, prefix `RAG_`, `env_file=None`, `extra="ignore"`, the key as SecretStr from `ANTHROPIC_API_KEY` (an empty value means none); validators: `chunk_size > chunk_overlap >= 0`, `search_k >= rerank_n >= 1`, `0 <= score_floor <= 1`, sizes and limits greater than 0, strategy one of `fixed` and `section`, rerank one of `on` and `off`; `model_settings()` returns a `foundations.config.Settings` built from the RAG values and the key; tests cover the defaults, an override per setting, each rejected value, the empty key, that the key is absent from `repr`, and that a `.env` file in the working directory is not read
   - tests: `uv run pytest tests/ragpipe/test_rag_config.py -q`
-- [ ] T008 Implement the embedder interface and its two implementations in src/ragpipe/embed.py with tests/ragpipe/test_rag_embed.py (FR-007) {sonnet/medium}
+- [X] T008 Implement the embedder interface and its two implementations in src/ragpipe/embed.py with tests/ragpipe/test_rag_embed.py (FR-007) {sonnet/medium}
   - objective: put embeddings behind one interface, with a fake that makes every later test run with no model download
   - plan: the Protocol, FakeEmbedder and FastembedEmbedder of data-model.md "Embedder"; `fastembed` is imported inside FastembedEmbedder.__init__ only; tests cover the fake (same vector on two calls and in a fresh process via a fixed expected value, unit length, a shared word brings two texts closer, the stated dimension) and assert that `import ragpipe.embed` does not import `fastembed`
   - tests: `uv run pytest tests/ragpipe/test_rag_embed.py -q`
-- [ ] T009 Add the shared fixtures in tests/ragpipe/conftest.py (FR-007) {sonnet/medium}
+- [X] T009 Add the shared fixtures in tests/ragpipe/conftest.py (FR-007) {sonnet/medium}
   - objective: give the later tests one small corpus and the fakes, so the tests, other than the two set tests of T025 and T029, read neither the real corpus nor `.rag/`
   - plan: `osv_record(id, summary, details, **fields)` returns a dict in the shape of a record in data/corpus/osv/; `corpus_dir` writes six such records to tmp_path (two ecosystems, three severities, one record with three markdown headings and a fenced code block that holds a `#` line, one record whose details are longer than 2,000 characters) and returns the folder; `fake_embedder` returns FakeEmbedder(); `rag_settings` returns RagSettings with the corpus root and the index directory under tmp_path; add tests/ragpipe/test_rag_fixtures.py asserting the six files exist, parse as JSON and hold the stated ids
   - tests: `uv run pytest tests/ragpipe/test_rag_fixtures.py -q`

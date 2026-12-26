@@ -391,3 +391,12 @@
 {"at":"2026-12-26T22:37:09Z","id":391,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T004 done (2 artefact(s) hashed)"}
 {"at":"2026-12-26T22:37:15Z","id":392,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T005: pending → in_progress"}
 {"at":"2026-12-26T22:39:38Z","id":393,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T005 done (16 artefact(s) hashed)"}
+{"at":"2026-12-26T22:41:16Z","id":394,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 1: Setup: complete (5/5 done; tests passed via `make lint && uv run pytest -q`; commit f2cd147f5a10) — 1147 passed; lint clean; gitleaks hook: no leaks. T001 captured twice (lint), T004 not test-first (five mutations instead), T005 hashes 16 of 321 files."}
+{"at":"2026-12-26T22:42:46Z","id":395,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T006: pending → in_progress"}
+{"at":"2026-12-26T22:43:45Z","id":396,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T006 done (2 artefact(s) hashed)"}
+{"at":"2026-12-26T22:43:46Z","id":397,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T007: pending → in_progress"}
+{"at":"2026-12-26T22:43:47Z","id":398,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T008: pending → in_progress"}
+{"at":"2026-12-26T22:43:56Z","id":399,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T007 done (2 artefact(s) hashed)"}
+{"at":"2026-12-26T22:44:02Z","id":400,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T008 done (2 artefact(s) hashed)"}
+{"at":"2026-12-26T22:44:03Z","id":401,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T009: pending → in_progress"}
+{"at":"2026-12-26T22:45:30Z","id":402,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T009 done (2 artefact(s) hashed)"}
