@@ -34,5 +34,41 @@
     "spec_ref": "Q-003",
     "status": "resolved",
     "updated_at": "2026-12-21T23:11:15Z"
+  },
+  {
+    "context": "FR-024 needs at least three read-only tools and one side-effecting tool. The domain fixes the scenario set of FR-026.",
+    "created_at": "2026-12-23T15:44:57Z",
+    "local_id": "OQ-004",
+    "question": "Which task domain do the sample tools of the agent loop serve: advisory triage over the local advisory data of spec 001, a notes-and-files workspace, or another domain?",
+    "resolution": "The sample toolset of the agent loop (FR-024) serves advisory triage over the 24 local security advisories of spec 001. The read-only tools list, read and search advisories and compare versions; the one side-effecting tool writes a triage note inside the tool root.",
+    "resolved_by": "D-014",
+    "seq": 2,
+    "spec_ref": "Q-001",
+    "status": "resolved",
+    "updated_at": "2026-12-23T16:11:44Z"
+  },
+  {
+    "context": "FR-016 and FR-025. With no approver, ask resolves to deny, so the scenario script also needs a stated way to approve.",
+    "created_at": "2026-12-23T15:44:57Z",
+    "local_id": "OQ-005",
+    "question": "How is an ask decision approved when one task is run from the command line: a prompt at the terminal with deny as the default, a flag that pre-approves named tools, or both?",
+    "resolution": "When one task is run from the command line (FR-025), an ask decision is answered by a prompt at the terminal whose default is deny, or by a flag that pre-approves named tools. A run that is not interactive and has no such flag denies.",
+    "resolved_by": "D-015",
+    "seq": 2,
+    "spec_ref": "Q-002",
+    "status": "resolved",
+    "updated_at": "2026-12-23T16:11:47Z"
+  },
+  {
+    "context": "FR-026 and NFR-005 (USD 1.00 per full scenario run, unmeasured, A-009).",
+    "created_at": "2026-12-23T15:44:58Z",
+    "local_id": "OQ-006",
+    "question": "Which model do the live runs of spec 002 use: claude-opus-5-6 as in D-004, or a cheaper model because a loop makes several model calls per task?",
+    "resolution": "The single-task command and the scenario script of spec 002 (FR-025, FR-026) use claude-opus-5-6 by default, read from the environment, as spec 001 does under D-004.",
+    "resolved_by": "D-016",
+    "seq": 2,
+    "spec_ref": "Q-003",
+    "status": "resolved",
+    "updated_at": "2026-12-23T16:11:50Z"
   }
 ]

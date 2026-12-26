@@ -1,4 +1,4 @@
-.PHONY: setup gitleaks install test lint run live
+.PHONY: setup gitleaks install test lint run live agent agent-scenarios
 
 # Loads .env into the process when the file exists. The code never reads .env itself,
 # so the service also starts with no file and no credential.
@@ -33,3 +33,12 @@ live: ## run the live exercises, then the live check of the service
 	uv run --env-file .env python -m exercises.hallucination
 	uv run --env-file .env python -m exercises.prompt_compare
 	uv run --env-file .env python -m exercises.live_extract
+
+# Spec 002. One task with the sample advisory tools. Billed when ANTHROPIC_API_KEY is set in .env.
+# Example: make agent TASK="Which version fixes GHSA-479r-gv45-rqj9?" ARGS="--approve write_triage_note"
+agent: ## run one agent task: TASK="..." [ARGS="--approve TOOL --max-steps N --no-trace"]
+	uv run $(ENV_FILE) python -m agentloop $(ARGS) "$(TASK)"
+
+# Needs ANTHROPIC_API_KEY in .env. Billed; stops at AGENT_SCENARIO_COST_CEILING_USD.
+agent-scenarios: ## run the eight fixed scenarios live and write results/agent_scenarios.json
+	uv run --env-file .env python -m exercises.agent_scenarios

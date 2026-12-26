@@ -118,5 +118,55 @@
     "started_at": "2026-12-22T22:44:15Z",
     "status": "completed",
     "summary": "T038 captured: I-01, I-02 and I-05 fixed, gates pass (449 tests, lint clean, gitleaks clean), SC-001 to SC-013 checked. Spec 001 is 38 of 38 done. The changes are uncommitted and unpushed, waiting for the user."
+  },
+  {
+    "completed_at": "2026-12-23T16:42:03Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-002-20261223-1",
+    "seq": 2,
+    "session_id": "dc74781d-9092-4a85-b9b8-175786fa7b4f",
+    "started_at": "2026-12-23T15:43:05Z",
+    "status": "completed",
+    "summary": "Spec 002 agent-loop: specify, clarify (D-014 to D-016; reopened once to amend A-005), plan (D-017; research.md, plan.md, data-model.md) and tasks (41 tasks, imported) complete. Session gate set; analyze needs a fresh session. Nothing committed."
+  },
+  {
+    "completed_at": "2026-12-23T16:54:48Z",
+    "kind": "analyze",
+    "run_key": "analyze-002-20261223-1",
+    "seq": 2,
+    "session_id": "a67fd71c-60a4-47f2-846c-97001e57b90b",
+    "started_at": "2026-12-23T16:50:17Z",
+    "status": "completed",
+    "summary": "Analyze of spec 002 failed the gate: health 71, 0 High, 4 Medium, 13 Low. Report written to analysis/cross-artifact-analysis-2026-12-23.md; spec reopened at clarify."
+  },
+  {
+    "completed_at": "2026-12-23T21:26:34Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-002-20261223-2",
+    "seq": 2,
+    "session_id": "a67fd71c-60a4-47f2-846c-97001e57b90b",
+    "started_at": "2026-12-23T21:22:03Z",
+    "status": "completed",
+    "summary": "Reworked spec 002 after the failed analysis: spec.md amended (D-018), plan files fixed (D-019), tasks.md fixed and T042 added; clarify, plan and tasks advanced; gate set for analyze."
+  },
+  {
+    "completed_at": "2026-12-23T21:33:30Z",
+    "kind": "analyze",
+    "run_key": "analyze-002-20261223-2",
+    "seq": 2,
+    "session_id": "c5c0dac1-c4b6-4aa3-8fc3-306c034fdbfc",
+    "started_at": "2026-12-23T21:30:04Z",
+    "status": "completed",
+    "summary": "Second analysis of spec 002 passed: score 91, 0 High, 0 Medium, 9 Low (N1 to N9, each assigned to a task). All 17 findings of the first report are fixed. Phase is done."
+  },
+  {
+    "completed_at": "2026-12-25T22:08:31Z",
+    "kind": "implement",
+    "run_key": "implement-002-20261223-1",
+    "seq": 2,
+    "session_id": "8110588e-a102-4c04-9e14-401f3b1348b6",
+    "started_at": "2026-12-23T21:37:13Z",
+    "status": "completed",
+    "summary": "Spec 002 agent-loop implemented: 42 of 42 tasks done. 1,089 tests pass, lint and gitleaks clean. Live: single task completed; scenario set 8 of 8 for USD 0.22. Not pushed; SC-018's CI part is not yet observed."
   }
 ]

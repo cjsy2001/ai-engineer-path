@@ -108,5 +108,71 @@
     "tradeoffs": "Tests recall against grounding, which is the interesting case. But it changes the data after the result was seen and needs new samples.",
     "updated_at": "2026-12-22T22:32:13Z",
     "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:11:30Z",
+    "local_id": "ALT-011",
+    "option": "Sample tools over a notes-and-files workspace",
+    "rationale": null,
+    "seq": 2,
+    "summary": "Generic tools over a sandbox folder: list, read, search and write files.",
+    "tradeoffs": "Closer to a coding agent, but needs new sample data and has no link to spec 001.",
+    "updated_at": "2026-12-23T16:11:44Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:11:31Z",
+    "local_id": "ALT-012",
+    "option": "Sample tools for both advisory triage and a generic file workspace",
+    "rationale": null,
+    "seq": 2,
+    "summary": "Advisory tools plus generic file tools, with a scenario set over two domains.",
+    "tradeoffs": "Covers more, but there is more to build and test for the same loop behaviour.",
+    "updated_at": "2026-12-23T16:11:44Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:11:33Z",
+    "local_id": "ALT-013",
+    "option": "Approve ask decisions by a terminal prompt only",
+    "rationale": null,
+    "seq": 2,
+    "summary": "Every ask is answered by a person at the terminal.",
+    "tradeoffs": "Simple, but the scenario script cannot run side-effecting tasks unattended.",
+    "updated_at": "2026-12-23T16:11:47Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:11:35Z",
+    "local_id": "ALT-014",
+    "option": "Approve ask decisions by a pre-approval flag only",
+    "rationale": null,
+    "seq": 2,
+    "summary": "No prompt; side-effecting tools run only when named in a flag, otherwise they are denied.",
+    "tradeoffs": "Works unattended, but shows no interactive approval, which is the usual control in an agent harness.",
+    "updated_at": "2026-12-23T16:11:47Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:11:36Z",
+    "local_id": "ALT-015",
+    "option": "Live runs of spec 002 on claude-sonnet-5-6",
+    "rationale": null,
+    "seq": 2,
+    "summary": "A cheaper model for the scenario set.",
+    "tradeoffs": "More room under the cost ceiling, but results are not directly comparable with spec 001.",
+    "updated_at": "2026-12-23T16:11:50Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:11:38Z",
+    "local_id": "ALT-016",
+    "option": "Live runs of spec 002 on claude-haiku-5-5",
+    "rationale": null,
+    "seq": 2,
+    "summary": "The cheapest model for the scenario set.",
+    "tradeoffs": "Lowest cost and more tool-call mistakes to exercise the error paths, but task success may be lower.",
+    "updated_at": "2026-12-23T16:11:50Z",
+    "verdict": "rejected"
   }
 ]

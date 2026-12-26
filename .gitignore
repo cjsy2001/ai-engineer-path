@@ -24,3 +24,6 @@ id_rsa*
 __pycache__/
 .pytest_cache/
 coverage/
+
+# spec 002: traces and triage notes written by live agent runs
+.agent/

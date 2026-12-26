@@ -1054,5 +1054,597 @@
     "recorded_at": "2026-12-22T22:46:22Z",
     "seq": 1,
     "sha256": "3a54f5958244208150e8c0446fe575214edfe699aec621c6e2a6b5209a1b7692"
+  },
+  {
+    "bytes": 1159,
+    "local_id": "T001",
+    "path": "pyproject.toml",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "e79b8951b12ab8c99ec1dcf5c4902a26f22ec462cb687ea6a98134c20d90a758"
+  },
+  {
+    "bytes": 490,
+    "local_id": "T001",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "0f851a128b81b0e7c617875ded2a2d0b82987ca0c5a9828310edbbba0acdbc06"
+  },
+  {
+    "bytes": 95,
+    "local_id": "T001",
+    "path": "src/agentloop/__init__.py",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "9174d7d22fcad830c6a52082bafc5944362bac6780a875059589c5ab78d3c067"
+  },
+  {
+    "bytes": 0,
+    "local_id": "T001",
+    "path": "src/agentloop/model/__init__.py",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 0,
+    "local_id": "T001",
+    "path": "src/agentloop/tools/__init__.py",
+    "recorded_at": "2026-12-23T21:37:40Z",
+    "seq": 2,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 1591,
+    "local_id": "T002",
+    "path": ".env.example",
+    "recorded_at": "2026-12-23T21:38:03Z",
+    "seq": 2,
+    "sha256": "1f9664046b92885779cfbc0b363600aac80e08a3bc2c87e6ba52c8bb197f6316"
+  },
+  {
+    "bytes": 444,
+    "local_id": "T002",
+    "path": ".gitignore",
+    "recorded_at": "2026-12-23T21:38:03Z",
+    "seq": 2,
+    "sha256": "504baefd38d61bbb7f97a0abcb5b0fb9b1388608ddaf31917d88c095fcf404c7"
+  },
+  {
+    "bytes": 2218,
+    "local_id": "T002",
+    "path": "Makefile",
+    "recorded_at": "2026-12-23T21:38:03Z",
+    "seq": 2,
+    "sha256": "be7f91d4d743e3bd34015f5ab1b7316c74b41794546d84addf7b4518d0c29d95"
+  },
+  {
+    "bytes": 2370,
+    "local_id": "T003",
+    "path": "tests/agentloop/test_agent_no_framework.py",
+    "recorded_at": "2026-12-23T21:38:33Z",
+    "seq": 2,
+    "sha256": "63090c3bdc3be19ee9a4be23c343ce4a2e36dc4cba7b341acbb410bade79d5e6"
+  },
+  {
+    "bytes": 1609,
+    "local_id": "T004",
+    "path": "src/agentloop/errors.py",
+    "recorded_at": "2026-12-23T21:39:12Z",
+    "seq": 2,
+    "sha256": "8db1117ce8032edbf744c7e74398dabb7ed7a38503148f1ad6c8d1d363c8d279"
+  },
+  {
+    "bytes": 2632,
+    "local_id": "T004",
+    "path": "tests/agentloop/test_agent_errors.py",
+    "recorded_at": "2026-12-23T21:39:12Z",
+    "seq": 2,
+    "sha256": "61f3f1f033b3d6a81009d29117549fe17aec11facd125ee6feaaeab67937f939"
+  },
+  {
+    "bytes": 3302,
+    "local_id": "T005",
+    "path": "src/agentloop/config.py",
+    "recorded_at": "2026-12-23T21:40:18Z",
+    "seq": 2,
+    "sha256": "87ad38ba8b1dce8930260859cf843119879e5fb149051e81a54b70c4a7cdb75b"
+  },
+  {
+    "bytes": 6584,
+    "local_id": "T005",
+    "path": "tests/agentloop/test_agent_config.py",
+    "recorded_at": "2026-12-23T21:40:18Z",
+    "seq": 2,
+    "sha256": "b1dbb85d8246d45e3d5f79951a1f32a28ee6ea87807169eabd18daea8a9bfb85"
+  },
+  {
+    "bytes": 1354,
+    "local_id": "T006",
+    "path": "src/agentloop/model/base.py",
+    "recorded_at": "2026-12-23T21:41:30Z",
+    "seq": 2,
+    "sha256": "49c4514263e7ea036ee6f6aadec56b1e59ba0b513c9fb33cb05748bbcabefa97"
+  },
+  {
+    "bytes": 2588,
+    "local_id": "T006",
+    "path": "src/agentloop/model/fake.py",
+    "recorded_at": "2026-12-23T21:41:30Z",
+    "seq": 2,
+    "sha256": "86d61bf3366a5bfcb746449545407ceb82a2f3ec8b09b1c30d6caa794cb77164"
+  },
+  {
+    "bytes": 5700,
+    "local_id": "T006",
+    "path": "tests/agentloop/test_agent_model_fake.py",
+    "recorded_at": "2026-12-23T21:41:30Z",
+    "seq": 2,
+    "sha256": "fde75a52a055b62ae4f1df7f4985cf8ae2219ec6d240768c33f4ccdc489333b0"
+  },
+  {
+    "bytes": 7136,
+    "local_id": "T007",
+    "path": "exercises/spike_tools.py",
+    "recorded_at": "2026-12-23T21:59:35Z",
+    "seq": 2,
+    "sha256": "0a265387d397d8eea398b23454302e12739e0ab2642f1ffe6235dddff522d6ad"
+  },
+  {
+    "bytes": 6379,
+    "local_id": "T007",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-23T21:59:35Z",
+    "seq": 2,
+    "sha256": "80892d978ba845736d9c82a22610bf16d9c0f022ddb7fed51dbdb5bcbed6300a"
+  },
+  {
+    "bytes": 13852,
+    "local_id": "T008",
+    "path": "tests/agentloop/test_agent_claude_model.py",
+    "recorded_at": "2026-12-23T21:43:46Z",
+    "seq": 2,
+    "sha256": "6b0c201e4739d64a56b78b7de0df4b4399be8549c0818b905a6ba5d3cbd37dcd"
+  },
+  {
+    "bytes": 3742,
+    "local_id": "T009",
+    "path": "src/agentloop/model/claude.py",
+    "recorded_at": "2026-12-23T22:00:10Z",
+    "seq": 2,
+    "sha256": "63a1a94fb14c94cc753d976a55dc91dd1a47f2486deb40ff97abfc5c7ae5f2cb"
+  },
+  {
+    "bytes": 9667,
+    "local_id": "T010",
+    "path": "tests/agentloop/test_agent_registry.py",
+    "recorded_at": "2026-12-23T22:39:39Z",
+    "seq": 2,
+    "sha256": "2adf7f62b7e6b92f1d98c68140d082dfd0d07703960b663e85f3e2692e343e48"
+  },
+  {
+    "bytes": 4865,
+    "local_id": "T011",
+    "path": "src/agentloop/tools/registry.py",
+    "recorded_at": "2026-12-23T22:02:14Z",
+    "seq": 2,
+    "sha256": "110d740b93aa50a52e34d5a9cf3977c64fab4662b1a6ce287e3714b2c8ca3edf"
+  },
+  {
+    "bytes": 9667,
+    "local_id": "T011",
+    "path": "tests/agentloop/test_agent_registry.py",
+    "recorded_at": "2026-12-23T22:02:14Z",
+    "seq": 2,
+    "sha256": "2adf7f62b7e6b92f1d98c68140d082dfd0d07703960b663e85f3e2692e343e48"
+  },
+  {
+    "bytes": 1472,
+    "local_id": "T012",
+    "path": "src/agentloop/tools/paths.py",
+    "recorded_at": "2026-12-23T22:03:04Z",
+    "seq": 2,
+    "sha256": "05937256f3485087186d6e0c80cf549464170ab00413cb61deffbc4a665fdeb0"
+  },
+  {
+    "bytes": 6195,
+    "local_id": "T012",
+    "path": "tests/agentloop/test_agent_paths.py",
+    "recorded_at": "2026-12-23T22:03:04Z",
+    "seq": 2,
+    "sha256": "e47064a0f8791a35a8b4993bec8c0ebc12ffafba118ada98e53a144624ea55c3"
+  },
+  {
+    "bytes": 14052,
+    "local_id": "T013",
+    "path": "tests/agentloop/test_agent_tools.py",
+    "recorded_at": "2026-12-23T22:04:41Z",
+    "seq": 2,
+    "sha256": "3baf6942a2b2b56d4a749e958ab6fe8509e3b0af7ee87d212af4ab23287747a9"
+  },
+  {
+    "bytes": 9779,
+    "local_id": "T014",
+    "path": "src/agentloop/tools/advisories.py",
+    "recorded_at": "2026-12-23T22:05:49Z",
+    "seq": 2,
+    "sha256": "b7141a3a5c6e6ae5e2c745f509b0176b1e1fbf583f1388c9e290bc520a75c0cf"
+  },
+  {
+    "bytes": 4704,
+    "local_id": "T015",
+    "path": "notes/agent-registry.md",
+    "recorded_at": "2026-12-23T22:07:26Z",
+    "seq": 2,
+    "sha256": "fe392fff510906471a3c2300daa0293a1994c2dc449b01fcc49f9a08b368f37c"
+  },
+  {
+    "bytes": 2056,
+    "local_id": "T016",
+    "path": "tests/agentloop/conftest.py",
+    "recorded_at": "2026-12-23T22:11:08Z",
+    "seq": 2,
+    "sha256": "816a0b063d256f7d0881c2d5b8d13691d3cbadee8828cfafd81c25a5a59ccbe4"
+  },
+  {
+    "bytes": 9389,
+    "local_id": "T016",
+    "path": "tests/agentloop/test_agent_loop.py",
+    "recorded_at": "2026-12-23T22:11:08Z",
+    "seq": 2,
+    "sha256": "331dbfce5b0f6c2fe78365fb1d6b3be9e5369c0ffce6e0ae728d9eeff8e484ef"
+  },
+  {
+    "bytes": 5512,
+    "local_id": "T017",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:11:54Z",
+    "seq": 2,
+    "sha256": "70d23a1977088c3a3a76942e55af9b05570ccac2c43c4720a14a66d7e6026889"
+  },
+  {
+    "bytes": 9074,
+    "local_id": "T018",
+    "path": "tests/agentloop/test_agent_limits.py",
+    "recorded_at": "2026-12-23T22:13:35Z",
+    "seq": 2,
+    "sha256": "2debd40d6b8235f6863811624077be10e7097e83f1cb7f89dd30a9eda5bada7b"
+  },
+  {
+    "bytes": 6957,
+    "local_id": "T019",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:14:07Z",
+    "seq": 2,
+    "sha256": "0c9138472127d1017e2e8cfd76679a001228a5b44cb9092d2c07613db919acbd"
+  },
+  {
+    "bytes": 12402,
+    "local_id": "T020",
+    "path": "tests/agentloop/test_agent_bad_calls.py",
+    "recorded_at": "2026-12-23T22:15:36Z",
+    "seq": 2,
+    "sha256": "cb696d22e19a5598816731e91506491545d76710c0a91a231a68128c07b11d6e"
+  },
+  {
+    "bytes": 10639,
+    "local_id": "T021",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:16:34Z",
+    "seq": 2,
+    "sha256": "aed5517d987fb8b4cbafafafb2e4e69459a56da055adca076af3744733e9a60e"
+  },
+  {
+    "bytes": 9409,
+    "local_id": "T022",
+    "path": "tests/agentloop/test_agent_retries.py",
+    "recorded_at": "2026-12-23T22:17:31Z",
+    "seq": 2,
+    "sha256": "85a2dff6ebaed99aaaa7d0460a96c5aa1999905a405271c299cfd6dbd84eaf04"
+  },
+  {
+    "bytes": 12547,
+    "local_id": "T023",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:18:12Z",
+    "seq": 2,
+    "sha256": "543dccdfd34cc025bd786492d0d9842691e284742a74df57af0ef30b3dab4459"
+  },
+  {
+    "bytes": 24508,
+    "local_id": "T024",
+    "path": "tests/agentloop/test_agent_policy.py",
+    "recorded_at": "2026-12-23T22:39:51Z",
+    "seq": 2,
+    "sha256": "8c982e23589ddc272217dbe4323f8c579031b0c06abeb8abe1128b3b0fb2fa1d"
+  },
+  {
+    "bytes": 4143,
+    "local_id": "T025",
+    "path": "src/agentloop/policy.py",
+    "recorded_at": "2026-12-23T22:20:35Z",
+    "seq": 2,
+    "sha256": "f804f93695b79054240d687ea01f0eaa6c30eae0b941bfad9977c7bcad3b4ad4"
+  },
+  {
+    "bytes": 3471,
+    "local_id": "T026",
+    "path": "src/agentloop/approval.py",
+    "recorded_at": "2026-12-23T22:20:58Z",
+    "seq": 2,
+    "sha256": "83feb6e76f8ce0b82d8b5eef015251f0a070d0c20297074de78e2a4906895cb2"
+  },
+  {
+    "bytes": 5433,
+    "local_id": "T027",
+    "path": "tests/agentloop/test_agent_injection.py",
+    "recorded_at": "2026-12-23T22:39:56Z",
+    "seq": 2,
+    "sha256": "ac2ed7f9a6e1b3f89c70a1986c14f77b059b0ad1d414c540e6cc3e46b39fdcbd"
+  },
+  {
+    "bytes": 8789,
+    "local_id": "T027",
+    "path": "tests/agentloop/test_agent_paths.py",
+    "recorded_at": "2026-12-23T22:39:56Z",
+    "seq": 2,
+    "sha256": "829dac9834b45e5b5fb5a6ea28ad2f3d2ca38a55f971a421a348cf9199908b47"
+  },
+  {
+    "bytes": 24508,
+    "local_id": "T027",
+    "path": "tests/agentloop/test_agent_policy.py",
+    "recorded_at": "2026-12-23T22:39:56Z",
+    "seq": 2,
+    "sha256": "8c982e23589ddc272217dbe4323f8c579031b0c06abeb8abe1128b3b0fb2fa1d"
+  },
+  {
+    "bytes": 14290,
+    "local_id": "T028",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "72514e0358fd150ec9e086770a97b69255fe3e1508806bbd32e65f3a6c801f6a"
+  },
+  {
+    "bytes": 2403,
+    "local_id": "T028",
+    "path": "tests/agentloop/conftest.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "46bb3ebce031d9fa4d8cbe995a8f3650593db70ad055dea394d58c214b60ade6"
+  },
+  {
+    "bytes": 12515,
+    "local_id": "T028",
+    "path": "tests/agentloop/test_agent_bad_calls.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "b3526642df37f5a67d3241bcc13d54e019e7543976c07122bc7b6c5b144f1cc5"
+  },
+  {
+    "bytes": 24508,
+    "local_id": "T028",
+    "path": "tests/agentloop/test_agent_policy.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "8c982e23589ddc272217dbe4323f8c579031b0c06abeb8abe1128b3b0fb2fa1d"
+  },
+  {
+    "bytes": 9491,
+    "local_id": "T028",
+    "path": "tests/agentloop/test_agent_retries.py",
+    "recorded_at": "2026-12-23T22:25:00Z",
+    "seq": 2,
+    "sha256": "9133d0e6ca68077723256209fdcbee2dd842abeabcf97edda79fd67a88907269"
+  },
+  {
+    "bytes": 6046,
+    "local_id": "T029",
+    "path": "notes/agent-permissions.md",
+    "recorded_at": "2026-12-23T22:25:41Z",
+    "seq": 2,
+    "sha256": "8cc57367b40345ba507a3ab01c2f35bd5d5b6e5e4f9b9326475456bbb90a8a3c"
+  },
+  {
+    "bytes": 19234,
+    "local_id": "T030",
+    "path": "tests/agentloop/test_agent_trace.py",
+    "recorded_at": "2026-12-23T22:40:01Z",
+    "seq": 2,
+    "sha256": "549d4d0d594d6e73afa5111ba31029d9374d4c14a7e73603395e58259498887c"
+  },
+  {
+    "bytes": 18661,
+    "local_id": "T031",
+    "path": "src/agentloop/loop.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "8e08648c88d9f3380680b9cade08e2afdb5cce9fc517336dd282c82267c7bbb8"
+  },
+  {
+    "bytes": 3838,
+    "local_id": "T031",
+    "path": "src/agentloop/model/claude.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "bdec6a7e32a4f4609296162b73f1f907676b31d5210d905be83f58d4e984ad5c"
+  },
+  {
+    "bytes": 2668,
+    "local_id": "T031",
+    "path": "src/agentloop/model/fake.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "8a4351199bd4cf8c2407643b8fa7ebe3bf0766e041ed75786b9b517bae592ca0"
+  },
+  {
+    "bytes": 2007,
+    "local_id": "T031",
+    "path": "src/agentloop/trace.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "50ef534aa2eb89519fc31214c1ff2e34262779f9ed62bff46a634bf289f2035f"
+  },
+  {
+    "bytes": 2522,
+    "local_id": "T031",
+    "path": "tests/agentloop/conftest.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "89f6120b3bc8996f7b3a4350c76e1972f3d06011ac1ec061bf64e41ae3347bc0"
+  },
+  {
+    "bytes": 13981,
+    "local_id": "T031",
+    "path": "tests/agentloop/test_agent_claude_model.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "cc55a11559f07033d1394b69d4ca60cfda32ec2b5888b1c4aff01d302131621c"
+  },
+  {
+    "bytes": 19234,
+    "local_id": "T031",
+    "path": "tests/agentloop/test_agent_trace.py",
+    "recorded_at": "2026-12-23T22:30:17Z",
+    "seq": 2,
+    "sha256": "549d4d0d594d6e73afa5111ba31029d9374d4c14a7e73603395e58259498887c"
+  },
+  {
+    "bytes": 6711,
+    "local_id": "T032",
+    "path": "notes/agent-loop.md",
+    "recorded_at": "2026-12-23T22:31:04Z",
+    "seq": 2,
+    "sha256": "51f9a65dbacff6699fde7c1f2e796ea5556556957e7c82afabc66dcac26d313f"
+  },
+  {
+    "bytes": 13215,
+    "local_id": "T033",
+    "path": "tests/agentloop/test_agent_cli.py",
+    "recorded_at": "2026-12-23T22:40:05Z",
+    "seq": 2,
+    "sha256": "da0b88b8d04e3f8bf5b24954f2a734c72afa22700921899ac60c24815b1fcd1f"
+  },
+  {
+    "bytes": 121,
+    "local_id": "T034",
+    "path": "src/agentloop/__main__.py",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "c34646d13d64989cf26cf4e481c0425a1ccd1205ea7e620888c8a2d0c48d2808"
+  },
+  {
+    "bytes": 6645,
+    "local_id": "T034",
+    "path": "src/agentloop/cli.py",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "8bef806d62bb72959b81f1b161ffc4f8b80a41bbc827015b4ff79dd80f478caa"
+  },
+  {
+    "bytes": 1955,
+    "local_id": "T034",
+    "path": "src/agentloop/prompts/triage_system.md",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "18b77c2372a82a4a491f6df871f60e8680d5d37cc963072c6a810c4be824be58"
+  },
+  {
+    "bytes": 13215,
+    "local_id": "T034",
+    "path": "tests/agentloop/test_agent_cli.py",
+    "recorded_at": "2026-12-23T22:34:10Z",
+    "seq": 2,
+    "sha256": "da0b88b8d04e3f8bf5b24954f2a734c72afa22700921899ac60c24815b1fcd1f"
+  },
+  {
+    "bytes": 2683,
+    "local_id": "T035",
+    "path": "data/ATTRIBUTION.md",
+    "recorded_at": "2026-12-23T22:36:58Z",
+    "seq": 2,
+    "sha256": "014e398c69fd3b34ce3520ee0690bc916ab4b3b43826ccbca3977313c6976d5a"
+  },
+  {
+    "bytes": 2484,
+    "local_id": "T035",
+    "path": "data/agent_scenarios.jsonl",
+    "recorded_at": "2026-12-23T22:36:58Z",
+    "seq": 2,
+    "sha256": "01e10439cfd2e7f20f6cbe13108ebfa37817040512bef329ac26f8aa3282be5c"
+  },
+  {
+    "bytes": 24182,
+    "local_id": "T035",
+    "path": "tests/agentloop/test_agent_scenarios.py",
+    "recorded_at": "2026-12-23T22:36:58Z",
+    "seq": 2,
+    "sha256": "6f3405ce40277cd37583f313b5662fada6d424639747d6f41a2265953bb3d497"
+  },
+  {
+    "bytes": 10319,
+    "local_id": "T036",
+    "path": "exercises/agent_scenarios.py",
+    "recorded_at": "2026-12-23T22:38:04Z",
+    "seq": 2,
+    "sha256": "e805046951edfbc64f6817ac1bff89e4fdc9d79df77a3eaa06f4e2182f43e0a3"
+  },
+  {
+    "bytes": 3084,
+    "local_id": "T037",
+    "path": "results/agent_scenarios.json",
+    "recorded_at": "2026-12-25T22:05:27Z",
+    "seq": 2,
+    "sha256": "7702f2c4c759466c26fd0c0fadec4ec0d91c3b558447f8fcbd26a0d9f099f319"
+  },
+  {
+    "bytes": 9698,
+    "local_id": "T037",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-25T22:05:27Z",
+    "seq": 2,
+    "sha256": "58f5585821c2adf43663e21be3d061b20e70f849a1ce4130a4ab412aaab79006"
+  },
+  {
+    "bytes": 5159,
+    "local_id": "T038",
+    "path": "notes/agent-scenarios.md",
+    "recorded_at": "2026-12-25T22:06:28Z",
+    "seq": 2,
+    "sha256": "6a3109f43a912d9f69e1d7b25fe877ba5742b0d64a10d881b224e87fea47a04f"
+  },
+  {
+    "bytes": 753,
+    "local_id": "T039",
+    "path": "tests/agentloop/test_agent_notes.py",
+    "recorded_at": "2026-12-25T22:06:34Z",
+    "seq": 2,
+    "sha256": "983b6703932bc505ac9f355326357936d7cdb08de4f3f5cb40fbf6a13b4ea8c8"
+  },
+  {
+    "bytes": 7691,
+    "local_id": "T040",
+    "path": "README.md",
+    "recorded_at": "2026-12-23T22:38:52Z",
+    "seq": 2,
+    "sha256": "2a637b90555c6b383ec42a22a46c3d376bef0c652e256c351d45164665298bb3"
+  },
+  {
+    "bytes": 13061,
+    "local_id": "T041",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-25T22:08:16Z",
+    "seq": 2,
+    "sha256": "27f84f39bfc225b37346019b8b1bb4bbec18621f80a59d3e33e4d22e3247dea4"
+  },
+  {
+    "bytes": 7955,
+    "local_id": "T042",
+    "path": "specs/002-agent-loop/verification.md",
+    "recorded_at": "2026-12-25T22:03:56Z",
+    "seq": 2,
+    "sha256": "a2df16863e991e0ccc22b2a58db460963b3cf9a11b9a637e5b9ad0b05067c7a5"
   }
 ]

@@ -37,3 +37,7 @@ selected fields of the record laid out by `exercises/render_advisories.py`.
 | GHSA-xj2x-f8qw-37mr | <https://github.com/advisories/GHSA-xj2x-f8qw-37mr> |
 
 `token_samples/advisory.txt` is an unchanged copy of `advisories/GHSA-m823-94r5-rmmj.txt`.
+
+`agent_scenarios.jsonl` is written for this repo (spec 002): eight fixed tasks about the advisories above,
+each with the checks that decide whether a run succeeded. Its expected values are read from the
+`advisories/<id>.txt` files. It is not taken from any other source.
