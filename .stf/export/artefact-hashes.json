@@ -2366,5 +2366,13 @@
     "recorded_at": "2026-12-27T21:17:50Z",
     "seq": 3,
     "sha256": "ae539313a1b8b921c36c2070b47ce80fa6177a04ae8856d61cf8857a7a7ca157"
+  },
+  {
+    "bytes": 17545,
+    "local_id": "T039",
+    "path": "specs/003-rag-pipeline/verification.md",
+    "recorded_at": "2026-12-27T21:32:39Z",
+    "seq": 3,
+    "sha256": "66750bbe7dc26eb97e94a80081f721d28e779a94eb2c32345ac37379c7c9970a"
   }
 ]

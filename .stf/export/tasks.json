@@ -2797,25 +2797,25 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T21:32:39Z",
     "effort": "high",
     "execution_plan": "remove .ruff_cache; run `make install && make lint && timeout 60 make test && make gitleaks` with no credential in the shell (the `timeout 60` is NFR-007); count this spec's tests with `uv run pytest tests/ragpipe --collect-only -q` (SC-001: at least 40); check SC-001 to SC-017 one by one and write the table under `# Final review` in verification.md, with SC-011 not met when the answer measure has a `not_run` or an `error` row; after `git fetch`, review `git diff origin/main` for a changed file under src/foundations/, src/agentloop/, tests/agentloop/, data/advisories/ or .github/workflows/ (there must be none), for `continue-on-error`, for a credential, for a tracked file under `.rag/`, and for a framework in pyproject.toml or uv.lock; for every decision recorded during implementation, grep the code, tests, notes and results for the old wording; then ask the user for the push and the pull request, and record `gh pr checks` under `## AV-02` with a line that starts with `Observed:` and in the SC-016 row; the task stays open until that is recorded",
     "local_id": "T039",
     "model_tier": "fable",
     "objective": "confirm every success criterion with this session's command output before the spec is called done",
     "ordinal": 39,
-    "output": null,
+    "output": "Final review written under \"# Final review\" in verification.md: SC-001 to SC-017 all met. Gates with no credential in the shell and .ruff_cache removed: make install, make lint (All checks passed), timeout 60 make test (1946 passed in 25.02s), 857 tests under tests/ragpipe (at least 40 asked), make gitleaks (no leaks found), exit 0 for the whole task command. Review of git diff origin/main after git fetch: no file changed under src/foundations/, src/agentloop/, tests/agentloop/, tests/test_*.py, data/advisories/ or .github/workflows/; continue-on-error only in the text of the tasks; no credential (the pattern matches are corpus text and the settings code); nothing tracked under .rag/; no framework in pyproject.toml or uv.lock. No decision was recorded during implementation; the two amendments after the first analysis were checked against the code. The user agreed to the push and the pull request: branch pushed, pull request 5 opened into main. gh pr checks 5 on commit 49913c7: gitleaks pass (9s), lint-and-test pass (29s); the CI log shows CPython 3.12.16, test_rag_store.py passing and 1946 passed, recorded under \"## AV-02\" with an Observed line and in the SC-016 row. AV-06 and AV-09 stay recorded as not met.",
     "parallel": 0,
     "phase": "Phase 14: Polish",
     "requirements": [
       "FR-032"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "in_progress",
+    "status": "done",
     "story": null,
-    "tests_command": "`rm -rf .ruff_cache && make install && make lint && timeout 60 make test && test \"$(uv run pytest tests/ragpipe --collect-only -q | grep -c '::')\" -ge 40 && make gitleaks && grep -q \"^# Final review\" specs/003-rag-pipeline/verification.md && grep -A6 \"^## AV-02$\" specs/003-rag-pipeline/verification.md | grep -q \"^Observed:\" && test -z \"$(git ls-files .rag)\"`",
+    "tests_command": "rm -rf .ruff_cache && make install && make lint && timeout 60 make test && test \"$(uv run pytest tests/ragpipe --collect-only -q | grep -c '::')\" -ge 40 && make gitleaks && grep -q \"^# Final review\" specs/003-rag-pipeline/verification.md && grep -A6 \"^## AV-02$\" specs/003-rag-pipeline/verification.md | grep -q \"^Observed:\" && test -z \"$(git ls-files .rag)\"",
     "title": "Review the branch against the spec and run the final gates",
-    "updated_at": "2026-12-27T21:19:48Z"
+    "updated_at": "2026-12-27T21:32:39Z"
   }
 ]

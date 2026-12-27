@@ -135,7 +135,7 @@ Gates, run with no credential in the shell and after `.ruff_cache` was removed:
 | SC-013 | met | one live question: exit 0, `supported`, one cited chunk with its document id; see `## SC-013` |
 | SC-014 | met | `tests/ragpipe/test_rag_tool.py`, 21 passed; `git diff origin/main -- src/agentloop` is empty |
 | SC-015 | met | `tests/ragpipe/test_rag_notes.py`, 6 passed (five notes with the four headings) |
-| SC-016 | open | `make gitleaks` exit 0; no RAG or agent framework in `pyproject.toml` or `uv.lock` (grep, and `test_rag_no_framework.py`, 19 passed); `.rag/` is gitignored and `git ls-files .rag` is empty. The CI run of the pull request is not yet observed: the branch is not pushed and no pull request is open |
+| SC-016 | met | `make gitleaks` exit 0; no RAG or agent framework in `pyproject.toml` or `uv.lock` (grep, and `test_rag_no_framework.py`, 19 passed); `.rag/` is gitignored and `git ls-files .rag` is empty. `gh pr checks 5` on commit `49913c7`: `gitleaks` pass (9 s) and `lint-and-test` pass (29 s), which holds lint and the tests; see `## AV-02` |
 | SC-017 | met | `notes/rag-handover.md` exists; the same test holds its four headings |
 
 Review of `git diff origin/main` after `git fetch` (403 files, of which 319 under `data/corpus/`):
@@ -146,4 +146,10 @@ Review of `git diff origin/main` after `git fetch` (403 files, of which 319 unde
 - No file under `.rag/` is tracked.
 - No decision was recorded during implementation. The two amendments recorded after the first analysis (the floor is checked on the kept hits, closed book always calls the model, the loader checks the sets) were checked against the code: `closed_book` sends no hits and made 32 model calls, and no file speaks of a check by a person.
 
-Assumptions: AV-01, AV-03, AV-04, AV-05, AV-07, AV-08 and AV-10 hold. AV-06 (build time) and AV-09 (pinned model revision) are recorded as not met, with what was measured. AV-02 (the CI runner's Python can load the `vec0` extension) waits for the first CI run of the pull request.
+Assumptions: AV-01, AV-03, AV-04, AV-05, AV-07, AV-08 and AV-10 hold. AV-06 (build time) and AV-09 (pinned model revision) are recorded as not met, with what was measured. AV-02 holds; it was recorded after the first CI run of the pull request, below.
+
+## AV-02
+
+Assumption: Python on the CI runner can load the `vec0` extension. Checked by T039 on 2026-12-27 with `gh pr checks 5` and the log of run 52174439363, on pull request 5 at commit `49913c7`.
+
+Observed: holds. `gh pr checks 5` reported `gitleaks` pass in 9 seconds and `lint-and-test` pass in 29 seconds. The log of the test job shows CPython 3.12.16 installed by uv on the runner, `tests/ragpipe/test_rag_store.py` passing (its tests create and search a real `vec0` table), and "1946 passed in 18.57s". This is the first CI run of the pull request, <https://github.com/cjsy2001/ai-engineer-path/pull/5>.
