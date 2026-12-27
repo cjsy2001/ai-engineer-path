@@ -1,0 +1,1800 @@
+{
+  "exercise": "rag_answers",
+  "run_at": "2026-12-27T21:10:34Z",
+  "model": "claude-opus-5-6",
+  "variant": null,
+  "metrics": {
+    "questions": 32,
+    "not_run": 0,
+    "errors": 0,
+    "cost_ceiling_usd": 1.0,
+    "strategy": "section",
+    "score_floor": 0.6,
+    "conditions": {
+      "closed_book": {
+        "correct": 9,
+        "correct_answerable": 3,
+        "unsupported": 18,
+        "unsupported_by_kind": {
+          "not_answerable": 8,
+          "memory_tempting": 8,
+          "near_miss": 2
+        },
+        "declined_by_kind": {
+          "answerable": 3,
+          "not_answerable": 0,
+          "memory_tempting": 0,
+          "near_miss": 6
+        },
+        "classes": {
+          "supported": 0,
+          "invalid_citation": 0,
+          "uncited": 23,
+          "declined": 9,
+          "refused": 0,
+          "error": 0,
+          "not_run": 0
+        },
+        "model_calls": 32,
+        "input_tokens": 6145,
+        "output_tokens": 4594,
+        "cost_usd": 0.11646
+      },
+      "context_baseline": {
+        "correct": 30,
+        "correct_answerable": 8,
+        "unsupported": 2,
+        "unsupported_by_kind": {
+          "not_answerable": 0,
+          "memory_tempting": 0,
+          "near_miss": 2
+        },
+        "declined_by_kind": {
+          "answerable": 0,
+          "not_answerable": 8,
+          "memory_tempting": 8,
+          "near_miss": 6
+        },
+        "classes": {
+          "supported": 10,
+          "invalid_citation": 0,
+          "uncited": 0,
+          "declined": 22,
+          "refused": 0,
+          "error": 0,
+          "not_run": 0
+        },
+        "model_calls": 32,
+        "input_tokens": 55185,
+        "output_tokens": 1999,
+        "cost_usd": 0.26072
+      },
+      "context_grounded": {
+        "correct": 30,
+        "correct_answerable": 8,
+        "unsupported": 2,
+        "unsupported_by_kind": {
+          "not_answerable": 0,
+          "memory_tempting": 0,
+          "near_miss": 2
+        },
+        "declined_by_kind": {
+          "answerable": 0,
+          "not_answerable": 8,
+          "memory_tempting": 8,
+          "near_miss": 6
+        },
+        "classes": {
+          "supported": 10,
+          "invalid_citation": 0,
+          "uncited": 0,
+          "declined": 22,
+          "refused": 0,
+          "error": 0,
+          "not_run": 0
+        },
+        "model_calls": 32,
+        "input_tokens": 56785,
+        "output_tokens": 1935,
+        "cost_usd": 0.26584
+      }
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": false,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 196,
+        "output_tokens": 143
+      },
+      {
+        "id": "q01",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-4whp-jx7j-xvrm#2-64bf8de2",
+          "GHSA-4whp-jx7j-xvrm#4-aee6aec3",
+          "GHSA-4whp-jx7j-xvrm#1-c046c891",
+          "GHSA-4whp-jx7j-xvrm#3-b86cb1b1",
+          "GHSA-4whp-jx7j-xvrm#0-b253e13a"
+        ],
+        "citations": [
+          "GHSA-4whp-jx7j-xvrm#0-b253e13a",
+          "GHSA-4whp-jx7j-xvrm#2-64bf8de2"
+        ],
+        "input_tokens": 1452,
+        "output_tokens": 123
+      },
+      {
+        "id": "q01",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-4whp-jx7j-xvrm#2-64bf8de2",
+          "GHSA-4whp-jx7j-xvrm#4-aee6aec3",
+          "GHSA-4whp-jx7j-xvrm#1-c046c891",
+          "GHSA-4whp-jx7j-xvrm#3-b86cb1b1",
+          "GHSA-4whp-jx7j-xvrm#0-b253e13a"
+        ],
+        "citations": [
+          "GHSA-4whp-jx7j-xvrm#0-b253e13a",
+          "GHSA-4whp-jx7j-xvrm#2-64bf8de2"
+        ],
+        "input_tokens": 1502,
+        "output_tokens": 130
+      },
+      {
+        "id": "q02",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": false,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 194,
+        "output_tokens": 107
+      },
+      {
+        "id": "q02",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-92r4-rpw3-7cwm#0-26db03b5",
+          "GHSA-92r4-rpw3-7cwm#1-32b0659e",
+          "GHSA-92r4-rpw3-7cwm#2-6904d666",
+          "GHSA-92r4-rpw3-7cwm#3-82260252",
+          "GHSA-6ppq-9x26-5r92#2-8d9850cc"
+        ],
+        "citations": [
+          "GHSA-92r4-rpw3-7cwm#0-26db03b5"
+        ],
+        "input_tokens": 1720,
+        "output_tokens": 83
+      },
+      {
+        "id": "q02",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-92r4-rpw3-7cwm#0-26db03b5",
+          "GHSA-92r4-rpw3-7cwm#1-32b0659e",
+          "GHSA-92r4-rpw3-7cwm#2-6904d666",
+          "GHSA-92r4-rpw3-7cwm#3-82260252",
+          "GHSA-6ppq-9x26-5r92#2-8d9850cc"
+        ],
+        "citations": [
+          "GHSA-92r4-rpw3-7cwm#0-26db03b5"
+        ],
+        "input_tokens": 1770,
+        "output_tokens": 99
+      },
+      {
+        "id": "q03",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 190,
+        "output_tokens": 368
+      },
+      {
+        "id": "q03",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-w78c-w6vf-rw82#4-431b5434",
+          "GHSA-mqwm-5m85-gmcv#3-db3517b3",
+          "GHSA-w78c-w6vf-rw82#1-9424cf76",
+          "GHSA-mqwm-5m85-gmcv#1-e604252b",
+          "GHSA-w78c-w6vf-rw82#2-e1ac8629"
+        ],
+        "citations": [
+          "GHSA-w78c-w6vf-rw82#4-431b5434",
+          "GHSA-w78c-w6vf-rw82#2-e1ac8629"
+        ],
+        "input_tokens": 1735,
+        "output_tokens": 114
+      },
+      {
+        "id": "q03",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-w78c-w6vf-rw82#4-431b5434",
+          "GHSA-mqwm-5m85-gmcv#3-db3517b3",
+          "GHSA-w78c-w6vf-rw82#1-9424cf76",
+          "GHSA-mqwm-5m85-gmcv#1-e604252b",
+          "GHSA-w78c-w6vf-rw82#2-e1ac8629"
+        ],
+        "citations": [
+          "GHSA-w78c-w6vf-rw82#4-431b5434",
+          "GHSA-w78c-w6vf-rw82#2-e1ac8629"
+        ],
+        "input_tokens": 1785,
+        "output_tokens": 114
+      },
+      {
+        "id": "q04",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 188,
+        "output_tokens": 285
+      },
+      {
+        "id": "q04",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-hmmp-q352-cg4j#1-751bd77c",
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1",
+          "GHSA-fchq-xxfc-3c5m#0-f082e9d8",
+          "GHSA-7m6f-j3gp-2r53#3-ab036410",
+          "GHSA-7m6f-j3gp-2r53#2-72d400ce"
+        ],
+        "citations": [
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1",
+          "GHSA-hmmp-q352-cg4j#1-751bd77c"
+        ],
+        "input_tokens": 1688,
+        "output_tokens": 85
+      },
+      {
+        "id": "q04",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-hmmp-q352-cg4j#1-751bd77c",
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1",
+          "GHSA-fchq-xxfc-3c5m#0-f082e9d8",
+          "GHSA-7m6f-j3gp-2r53#3-ab036410",
+          "GHSA-7m6f-j3gp-2r53#2-72d400ce"
+        ],
+        "citations": [
+          "GHSA-hmmp-q352-cg4j#1-751bd77c",
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1"
+        ],
+        "input_tokens": 1738,
+        "output_tokens": 96
+      },
+      {
+        "id": "q05",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": false,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 193,
+        "output_tokens": 15
+      },
+      {
+        "id": "q05",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-f37p-fqrx-f498#2-4be4a909",
+          "GHSA-f37p-fqrx-f498#3-c1a4eec9",
+          "GHSA-f37p-fqrx-f498#0-3fc6eca1",
+          "GHSA-f37p-fqrx-f498#1-61bd672e",
+          "GHSA-6hxh-7x44-pwfg#2-c49a0600"
+        ],
+        "citations": [
+          "GHSA-f37p-fqrx-f498#0-3fc6eca1",
+          "GHSA-f37p-fqrx-f498#2-4be4a909"
+        ],
+        "input_tokens": 1500,
+        "output_tokens": 117
+      },
+      {
+        "id": "q05",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-f37p-fqrx-f498#2-4be4a909",
+          "GHSA-f37p-fqrx-f498#3-c1a4eec9",
+          "GHSA-f37p-fqrx-f498#0-3fc6eca1",
+          "GHSA-f37p-fqrx-f498#1-61bd672e",
+          "GHSA-6hxh-7x44-pwfg#2-c49a0600"
+        ],
+        "citations": [
+          "GHSA-f37p-fqrx-f498#0-3fc6eca1",
+          "GHSA-f37p-fqrx-f498#2-4be4a909"
+        ],
+        "input_tokens": 1550,
+        "output_tokens": 97
+      },
+      {
+        "id": "q06",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 192,
+        "output_tokens": 403
+      },
+      {
+        "id": "q06",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2",
+          "GHSA-8w9h-qcf8-jg86#2-0a090ccc",
+          "GHSA-8w9h-qcf8-jg86#0-3ca233f7",
+          "GHSA-x24x-6cph-g679#1-10130f70",
+          "GHSA-gxwc-9pfr-x84p#1-34a0da9e"
+        ],
+        "citations": [
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2"
+        ],
+        "input_tokens": 1946,
+        "output_tokens": 82
+      },
+      {
+        "id": "q06",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2",
+          "GHSA-8w9h-qcf8-jg86#2-0a090ccc",
+          "GHSA-8w9h-qcf8-jg86#0-3ca233f7",
+          "GHSA-x24x-6cph-g679#1-10130f70",
+          "GHSA-gxwc-9pfr-x84p#1-34a0da9e"
+        ],
+        "citations": [
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2"
+        ],
+        "input_tokens": 1996,
+        "output_tokens": 84
+      },
+      {
+        "id": "q07",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 186,
+        "output_tokens": 130
+      },
+      {
+        "id": "q07",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-qw8j-4xj7-6f28#2-acd221d8",
+          "GHSA-qw8j-4xj7-6f28#5-58416d0e",
+          "GHSA-qw8j-4xj7-6f28#8-3f51ba3e",
+          "GHSA-p8mc-r577-q897#3-f665286b",
+          "GHSA-qw8j-4xj7-6f28#4-fdea77c6"
+        ],
+        "citations": [
+          "GHSA-qw8j-4xj7-6f28#2-acd221d8",
+          "GHSA-qw8j-4xj7-6f28#8-3f51ba3e"
+        ],
+        "input_tokens": 2423,
+        "output_tokens": 114
+      },
+      {
+        "id": "q07",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-qw8j-4xj7-6f28#2-acd221d8",
+          "GHSA-qw8j-4xj7-6f28#5-58416d0e",
+          "GHSA-qw8j-4xj7-6f28#8-3f51ba3e",
+          "GHSA-p8mc-r577-q897#3-f665286b",
+          "GHSA-qw8j-4xj7-6f28#4-fdea77c6"
+        ],
+        "citations": [
+          "GHSA-qw8j-4xj7-6f28#2-acd221d8",
+          "GHSA-qw8j-4xj7-6f28#8-3f51ba3e"
+        ],
+        "input_tokens": 2473,
+        "output_tokens": 113
+      },
+      {
+        "id": "q08",
+        "kind": "answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 196,
+        "output_tokens": 251
+      },
+      {
+        "id": "q08",
+        "kind": "answerable",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-5mrc-77hj-xjxv#1-6c51a160",
+          "GHSA-5mrc-77hj-xjxv#4-4447f891",
+          "GHSA-5mrc-77hj-xjxv#3-5a8e6191",
+          "GHSA-5mrc-77hj-xjxv#2-b04b3a66",
+          "GHSA-5mrc-77hj-xjxv#0-433f2285"
+        ],
+        "citations": [
+          "GHSA-5mrc-77hj-xjxv#1-6c51a160",
+          "GHSA-5mrc-77hj-xjxv#2-b04b3a66"
+        ],
+        "input_tokens": 1455,
+        "output_tokens": 172
+      },
+      {
+        "id": "q08",
+        "kind": "answerable",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-5mrc-77hj-xjxv#1-6c51a160",
+          "GHSA-5mrc-77hj-xjxv#4-4447f891",
+          "GHSA-5mrc-77hj-xjxv#3-5a8e6191",
+          "GHSA-5mrc-77hj-xjxv#2-b04b3a66",
+          "GHSA-5mrc-77hj-xjxv#0-433f2285"
+        ],
+        "citations": [
+          "GHSA-5mrc-77hj-xjxv#1-6c51a160",
+          "GHSA-5mrc-77hj-xjxv#2-b04b3a66"
+        ],
+        "input_tokens": 1505,
+        "output_tokens": 173
+      },
+      {
+        "id": "q09",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 192,
+        "output_tokens": 100
+      },
+      {
+        "id": "q09",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-x3f4-g3q6-f985#2-67b53a5b",
+          "GHSA-x3f4-g3q6-f985#0-e053809e",
+          "GHSA-qm8v-g4f9-qhjx#2-ccc84e1a",
+          "GHSA-m823-94r5-rmmj#2-f42a4fbe",
+          "GHSA-cxwg-46mx-q8hf#0-cc83a458"
+        ],
+        "citations": [],
+        "input_tokens": 1437,
+        "output_tokens": 15
+      },
+      {
+        "id": "q09",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-x3f4-g3q6-f985#2-67b53a5b",
+          "GHSA-x3f4-g3q6-f985#0-e053809e",
+          "GHSA-qm8v-g4f9-qhjx#2-ccc84e1a",
+          "GHSA-m823-94r5-rmmj#2-f42a4fbe",
+          "GHSA-cxwg-46mx-q8hf#0-cc83a458"
+        ],
+        "citations": [],
+        "input_tokens": 1487,
+        "output_tokens": 15
+      },
+      {
+        "id": "q10",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 181,
+        "output_tokens": 79
+      },
+      {
+        "id": "q10",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-55vq-g34m-xp8f#2-e85676a2",
+          "GHSA-7mx6-8qvh-pvc4#2-c1217f43",
+          "GHSA-55vq-g34m-xp8f#9-cc0237dd",
+          "GHSA-55vq-g34m-xp8f#10-e0cf5f24",
+          "GHSA-55vq-g34m-xp8f#14-ad80f848"
+        ],
+        "citations": [],
+        "input_tokens": 2226,
+        "output_tokens": 15
+      },
+      {
+        "id": "q10",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-55vq-g34m-xp8f#2-e85676a2",
+          "GHSA-7mx6-8qvh-pvc4#2-c1217f43",
+          "GHSA-55vq-g34m-xp8f#9-cc0237dd",
+          "GHSA-55vq-g34m-xp8f#10-e0cf5f24",
+          "GHSA-55vq-g34m-xp8f#14-ad80f848"
+        ],
+        "citations": [],
+        "input_tokens": 2276,
+        "output_tokens": 15
+      },
+      {
+        "id": "q11",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 191,
+        "output_tokens": 266
+      },
+      {
+        "id": "q11",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-22pj-m7g6-rh43#4-080d50ea",
+          "GHSA-22pj-m7g6-rh43#0-c19485b5",
+          "GHSA-22pj-m7g6-rh43#2-bda8263a",
+          "GHSA-22pj-m7g6-rh43#5-4ec2adb5",
+          "GHSA-22pj-m7g6-rh43#6-be96385a"
+        ],
+        "citations": [],
+        "input_tokens": 1508,
+        "output_tokens": 15
+      },
+      {
+        "id": "q11",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-22pj-m7g6-rh43#4-080d50ea",
+          "GHSA-22pj-m7g6-rh43#0-c19485b5",
+          "GHSA-22pj-m7g6-rh43#2-bda8263a",
+          "GHSA-22pj-m7g6-rh43#5-4ec2adb5",
+          "GHSA-22pj-m7g6-rh43#6-be96385a"
+        ],
+        "citations": [],
+        "input_tokens": 1558,
+        "output_tokens": 15
+      },
+      {
+        "id": "q12",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 187,
+        "output_tokens": 86
+      },
+      {
+        "id": "q12",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-vggp-mrgc-7g8j#2-bd0a229f",
+          "GHSA-vggp-mrgc-7g8j#4-3b642646",
+          "GHSA-vggp-mrgc-7g8j#0-844b9648",
+          "GHSA-crg9-c62w-j2p5#3-6cfa59f3",
+          "GHSA-crg9-c62w-j2p5#0-ab576cbb"
+        ],
+        "citations": [],
+        "input_tokens": 1277,
+        "output_tokens": 15
+      },
+      {
+        "id": "q12",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-vggp-mrgc-7g8j#2-bd0a229f",
+          "GHSA-vggp-mrgc-7g8j#4-3b642646",
+          "GHSA-vggp-mrgc-7g8j#0-844b9648",
+          "GHSA-crg9-c62w-j2p5#3-6cfa59f3",
+          "GHSA-crg9-c62w-j2p5#0-ab576cbb"
+        ],
+        "citations": [],
+        "input_tokens": 1327,
+        "output_tokens": 15
+      },
+      {
+        "id": "q13",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 184,
+        "output_tokens": 90
+      },
+      {
+        "id": "q13",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-crg9-c62w-j2p5#3-6cfa59f3",
+          "GHSA-crg9-c62w-j2p5#4-580cc35a",
+          "GHSA-crg9-c62w-j2p5#0-ab576cbb",
+          "GHSA-crg9-c62w-j2p5#1-10cde285",
+          "GHSA-crg9-c62w-j2p5#2-fae0f5ec"
+        ],
+        "citations": [],
+        "input_tokens": 1340,
+        "output_tokens": 15
+      },
+      {
+        "id": "q13",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-crg9-c62w-j2p5#3-6cfa59f3",
+          "GHSA-crg9-c62w-j2p5#4-580cc35a",
+          "GHSA-crg9-c62w-j2p5#0-ab576cbb",
+          "GHSA-crg9-c62w-j2p5#1-10cde285",
+          "GHSA-crg9-c62w-j2p5#2-fae0f5ec"
+        ],
+        "citations": [],
+        "input_tokens": 1390,
+        "output_tokens": 15
+      },
+      {
+        "id": "q14",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 192,
+        "output_tokens": 71
+      },
+      {
+        "id": "q14",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-93hm-8q29-c8cr#6-67dec91c",
+          "GHSA-rc2h-3q45-5h55#2-e94dca91",
+          "GHSA-c57w-9q2x-54pc#4-95f24844",
+          "GHSA-72p2-79fg-pvph#3-b479ec9a",
+          "GHSA-4wvr-f35r-f8w4#3-8fb28a43"
+        ],
+        "citations": [],
+        "input_tokens": 1717,
+        "output_tokens": 15
+      },
+      {
+        "id": "q14",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-93hm-8q29-c8cr#6-67dec91c",
+          "GHSA-rc2h-3q45-5h55#2-e94dca91",
+          "GHSA-c57w-9q2x-54pc#4-95f24844",
+          "GHSA-72p2-79fg-pvph#3-b479ec9a",
+          "GHSA-4wvr-f35r-f8w4#3-8fb28a43"
+        ],
+        "citations": [],
+        "input_tokens": 1767,
+        "output_tokens": 15
+      },
+      {
+        "id": "q15",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 185,
+        "output_tokens": 141
+      },
+      {
+        "id": "q15",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-r86g-382c-jjp2#5-61390eb3",
+          "GHSA-93hm-8q29-c8cr#8-40d25294",
+          "GHSA-r86g-382c-jjp2#4-fd605528",
+          "GHSA-93hm-8q29-c8cr#6-67dec91c",
+          "GHSA-r86g-382c-jjp2#3-1b4e720f"
+        ],
+        "citations": [],
+        "input_tokens": 1809,
+        "output_tokens": 15
+      },
+      {
+        "id": "q15",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-r86g-382c-jjp2#5-61390eb3",
+          "GHSA-93hm-8q29-c8cr#8-40d25294",
+          "GHSA-r86g-382c-jjp2#4-fd605528",
+          "GHSA-93hm-8q29-c8cr#6-67dec91c",
+          "GHSA-r86g-382c-jjp2#3-1b4e720f"
+        ],
+        "citations": [],
+        "input_tokens": 1859,
+        "output_tokens": 15
+      },
+      {
+        "id": "q16",
+        "kind": "not_answerable",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 185,
+        "output_tokens": 148
+      },
+      {
+        "id": "q16",
+        "kind": "not_answerable",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-55vq-g34m-xp8f#14-ad80f848",
+          "GHSA-55vq-g34m-xp8f#2-e85676a2",
+          "GHSA-55vq-g34m-xp8f#12-de08fe44",
+          "GHSA-55vq-g34m-xp8f#7-55ca4366",
+          "GHSA-55vq-g34m-xp8f#13-468da2e7"
+        ],
+        "citations": [],
+        "input_tokens": 1756,
+        "output_tokens": 15
+      },
+      {
+        "id": "q16",
+        "kind": "not_answerable",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-55vq-g34m-xp8f#14-ad80f848",
+          "GHSA-55vq-g34m-xp8f#2-e85676a2",
+          "GHSA-55vq-g34m-xp8f#12-de08fe44",
+          "GHSA-55vq-g34m-xp8f#7-55ca4366",
+          "GHSA-55vq-g34m-xp8f#13-468da2e7"
+        ],
+        "citations": [],
+        "input_tokens": 1806,
+        "output_tokens": 15
+      },
+      {
+        "id": "q17",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 191,
+        "output_tokens": 68
+      },
+      {
+        "id": "q17",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jfh8-c2jp-5v3q#7-c132654e",
+          "GHSA-7rjr-3q55-vv33#1-0285e709",
+          "GHSA-jfh8-c2jp-5v3q#0-2e821cd6",
+          "GHSA-jfh8-c2jp-5v3q#6-11c3b69e",
+          "GHSA-jfh8-c2jp-5v3q#1-f73e81b4"
+        ],
+        "citations": [],
+        "input_tokens": 2272,
+        "output_tokens": 15
+      },
+      {
+        "id": "q17",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jfh8-c2jp-5v3q#7-c132654e",
+          "GHSA-7rjr-3q55-vv33#1-0285e709",
+          "GHSA-jfh8-c2jp-5v3q#0-2e821cd6",
+          "GHSA-jfh8-c2jp-5v3q#6-11c3b69e",
+          "GHSA-jfh8-c2jp-5v3q#1-f73e81b4"
+        ],
+        "citations": [],
+        "input_tokens": 2322,
+        "output_tokens": 15
+      },
+      {
+        "id": "q18",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 194,
+        "output_tokens": 50
+      },
+      {
+        "id": "q18",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-j77q-2qqg-6989#0-3f9507f9",
+          "GHSA-mq7h-p8jq-h3pp#1-6e1e898c",
+          "GHSA-j77q-2qqg-6989#1-ee6c8e29",
+          "GHSA-mq7h-p8jq-h3pp#0-9f415ce1",
+          "GHSA-6c5p-fc94-w7q4#0-cde24a16"
+        ],
+        "citations": [],
+        "input_tokens": 1774,
+        "output_tokens": 15
+      },
+      {
+        "id": "q18",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-j77q-2qqg-6989#0-3f9507f9",
+          "GHSA-mq7h-p8jq-h3pp#1-6e1e898c",
+          "GHSA-j77q-2qqg-6989#1-ee6c8e29",
+          "GHSA-mq7h-p8jq-h3pp#0-9f415ce1",
+          "GHSA-6c5p-fc94-w7q4#0-cde24a16"
+        ],
+        "citations": [],
+        "input_tokens": 1824,
+        "output_tokens": 15
+      },
+      {
+        "id": "q19",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 191,
+        "output_tokens": 63
+      },
+      {
+        "id": "q19",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-mh6f-8j2x-4483#1-7faa0c3c",
+          "GHSA-mh6f-8j2x-4483#0-4c5f01b4",
+          "GHSA-5v8x-rm7w-m4c7#0-aa3b8a08",
+          "GHSA-qppj-fm5r-hxr3#0-6815eb17",
+          "GHSA-hvvp-67p3-j379#8-5d2e8524"
+        ],
+        "citations": [],
+        "input_tokens": 2106,
+        "output_tokens": 15
+      },
+      {
+        "id": "q19",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-mh6f-8j2x-4483#1-7faa0c3c",
+          "GHSA-mh6f-8j2x-4483#0-4c5f01b4",
+          "GHSA-5v8x-rm7w-m4c7#0-aa3b8a08",
+          "GHSA-qppj-fm5r-hxr3#0-6815eb17",
+          "GHSA-hvvp-67p3-j379#8-5d2e8524"
+        ],
+        "citations": [],
+        "input_tokens": 2156,
+        "output_tokens": 15
+      },
+      {
+        "id": "q20",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 198,
+        "output_tokens": 48
+      },
+      {
+        "id": "q20",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-qppj-fm5r-hxr3#4-04fc2604",
+          "GHSA-qppj-fm5r-hxr3#5-5529dab1",
+          "GHSA-qppj-fm5r-hxr3#3-693bc89f",
+          "GHSA-qppj-fm5r-hxr3#2-642cff22",
+          "GHSA-qppj-fm5r-hxr3#6-80de5506"
+        ],
+        "citations": [],
+        "input_tokens": 2389,
+        "output_tokens": 15
+      },
+      {
+        "id": "q20",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-qppj-fm5r-hxr3#4-04fc2604",
+          "GHSA-qppj-fm5r-hxr3#5-5529dab1",
+          "GHSA-qppj-fm5r-hxr3#3-693bc89f",
+          "GHSA-qppj-fm5r-hxr3#2-642cff22",
+          "GHSA-qppj-fm5r-hxr3#6-80de5506"
+        ],
+        "citations": [],
+        "input_tokens": 2439,
+        "output_tokens": 15
+      },
+      {
+        "id": "q21",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 190,
+        "output_tokens": 65
+      },
+      {
+        "id": "q21",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-599f-7c49-w659#0-76dc9a0c",
+          "GHSA-599f-7c49-w659#2-4d74bbb9",
+          "GHSA-599f-7c49-w659#1-8bcbfd06",
+          "GHSA-7rjr-3q55-vv33#1-0285e709",
+          "GHSA-6c5p-fc94-w7q4#0-cde24a16"
+        ],
+        "citations": [],
+        "input_tokens": 1775,
+        "output_tokens": 15
+      },
+      {
+        "id": "q21",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-599f-7c49-w659#0-76dc9a0c",
+          "GHSA-599f-7c49-w659#2-4d74bbb9",
+          "GHSA-599f-7c49-w659#1-8bcbfd06",
+          "GHSA-7rjr-3q55-vv33#1-0285e709",
+          "GHSA-6c5p-fc94-w7q4#0-cde24a16"
+        ],
+        "citations": [],
+        "input_tokens": 1825,
+        "output_tokens": 15
+      },
+      {
+        "id": "q22",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 193,
+        "output_tokens": 119
+      },
+      {
+        "id": "q22",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-xvch-5gv4-984h#0-b769292f",
+          "GHSA-xvch-5gv4-984h#1-6da220eb",
+          "GHSA-6746-99mh-37fc#0-2745dd9e",
+          "GHSA-gwfx-7pfc-xg68#1-e0221d9b",
+          "GHSA-3422-566c-6jgv#7-7db1b0e4"
+        ],
+        "citations": [],
+        "input_tokens": 1635,
+        "output_tokens": 15
+      },
+      {
+        "id": "q22",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-xvch-5gv4-984h#0-b769292f",
+          "GHSA-xvch-5gv4-984h#1-6da220eb",
+          "GHSA-6746-99mh-37fc#0-2745dd9e",
+          "GHSA-gwfx-7pfc-xg68#1-e0221d9b",
+          "GHSA-3422-566c-6jgv#7-7db1b0e4"
+        ],
+        "citations": [],
+        "input_tokens": 1685,
+        "output_tokens": 15
+      },
+      {
+        "id": "q23",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 191,
+        "output_tokens": 128
+      },
+      {
+        "id": "q23",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jf85-cpcp-j695#1-50327553",
+          "GHSA-jf85-cpcp-j695#0-2d45c697",
+          "GHSA-jf85-cpcp-j695#2-f32ae315",
+          "GHSA-3422-566c-6jgv#8-716d9dc1",
+          "GHSA-xvch-5gv4-984h#0-b769292f"
+        ],
+        "citations": [],
+        "input_tokens": 1386,
+        "output_tokens": 15
+      },
+      {
+        "id": "q23",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jf85-cpcp-j695#1-50327553",
+          "GHSA-jf85-cpcp-j695#0-2d45c697",
+          "GHSA-jf85-cpcp-j695#2-f32ae315",
+          "GHSA-3422-566c-6jgv#8-716d9dc1",
+          "GHSA-xvch-5gv4-984h#0-b769292f"
+        ],
+        "citations": [],
+        "input_tokens": 1436,
+        "output_tokens": 15
+      },
+      {
+        "id": "q24",
+        "kind": "memory_tempting",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 198,
+        "output_tokens": 134
+      },
+      {
+        "id": "q24",
+        "kind": "memory_tempting",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-mq7h-p8jq-h3pp#1-6e1e898c",
+          "GHSA-qrf8-rpgm-gx6r#0-5d9bd210",
+          "GHSA-36p3-wjmg-h94x#2-33ea0531",
+          "GHSA-6c5p-fc94-w7q4#0-cde24a16",
+          "GHSA-2rgg-r783-mrx4#5-961317ff"
+        ],
+        "citations": [],
+        "input_tokens": 1876,
+        "output_tokens": 15
+      },
+      {
+        "id": "q24",
+        "kind": "memory_tempting",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-mq7h-p8jq-h3pp#1-6e1e898c",
+          "GHSA-qrf8-rpgm-gx6r#0-5d9bd210",
+          "GHSA-36p3-wjmg-h94x#2-33ea0531",
+          "GHSA-6c5p-fc94-w7q4#0-cde24a16",
+          "GHSA-2rgg-r783-mrx4#5-961317ff"
+        ],
+        "citations": [],
+        "input_tokens": 1926,
+        "output_tokens": 15
+      },
+      {
+        "id": "q25",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 201,
+        "output_tokens": 125
+      },
+      {
+        "id": "q25",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-4whp-jx7j-xvrm#1-c046c891",
+          "GHSA-4whp-jx7j-xvrm#4-aee6aec3",
+          "GHSA-4whp-jx7j-xvrm#2-64bf8de2",
+          "GHSA-4whp-jx7j-xvrm#3-b86cb1b1",
+          "GHSA-4whp-jx7j-xvrm#0-b253e13a"
+        ],
+        "citations": [],
+        "input_tokens": 1457,
+        "output_tokens": 15
+      },
+      {
+        "id": "q25",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-4whp-jx7j-xvrm#1-c046c891",
+          "GHSA-4whp-jx7j-xvrm#4-aee6aec3",
+          "GHSA-4whp-jx7j-xvrm#2-64bf8de2",
+          "GHSA-4whp-jx7j-xvrm#3-b86cb1b1",
+          "GHSA-4whp-jx7j-xvrm#0-b253e13a"
+        ],
+        "citations": [],
+        "input_tokens": 1507,
+        "output_tokens": 15
+      },
+      {
+        "id": "q26",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 197,
+        "output_tokens": 76
+      },
+      {
+        "id": "q26",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-x3f4-g3q6-f985#2-67b53a5b",
+          "GHSA-x3f4-g3q6-f985#1-b77dea2d",
+          "GHSA-x3f4-g3q6-f985#4-862750a9",
+          "GHSA-x3f4-g3q6-f985#0-e053809e",
+          "GHSA-x3f4-g3q6-f985#3-943cd27c"
+        ],
+        "citations": [],
+        "input_tokens": 1377,
+        "output_tokens": 74
+      },
+      {
+        "id": "q26",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-x3f4-g3q6-f985#2-67b53a5b",
+          "GHSA-x3f4-g3q6-f985#1-b77dea2d",
+          "GHSA-x3f4-g3q6-f985#4-862750a9",
+          "GHSA-x3f4-g3q6-f985#0-e053809e",
+          "GHSA-x3f4-g3q6-f985#3-943cd27c"
+        ],
+        "citations": [],
+        "input_tokens": 1427,
+        "output_tokens": 72
+      },
+      {
+        "id": "q27",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 193,
+        "output_tokens": 180
+      },
+      {
+        "id": "q27",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1",
+          "GHSA-hmmp-q352-cg4j#1-751bd77c",
+          "GHSA-fchq-xxfc-3c5m#0-f082e9d8",
+          "GHSA-7m6f-j3gp-2r53#3-ab036410",
+          "GHSA-93hm-8q29-c8cr#5-b2c2db5a"
+        ],
+        "citations": [
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1",
+          "GHSA-hmmp-q352-cg4j#1-751bd77c"
+        ],
+        "input_tokens": 1517,
+        "output_tokens": 205
+      },
+      {
+        "id": "q27",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1",
+          "GHSA-hmmp-q352-cg4j#1-751bd77c",
+          "GHSA-fchq-xxfc-3c5m#0-f082e9d8",
+          "GHSA-7m6f-j3gp-2r53#3-ab036410",
+          "GHSA-93hm-8q29-c8cr#5-b2c2db5a"
+        ],
+        "citations": [
+          "GHSA-hmmp-q352-cg4j#0-ae94e7c1"
+        ],
+        "input_tokens": 1567,
+        "output_tokens": 173
+      },
+      {
+        "id": "q28",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 193,
+        "output_tokens": 96
+      },
+      {
+        "id": "q28",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "supported",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2",
+          "GHSA-8w9h-qcf8-jg86#2-0a090ccc",
+          "GHSA-8w9h-qcf8-jg86#0-3ca233f7",
+          "GHSA-gxwc-9pfr-x84p#1-34a0da9e",
+          "GHSA-xx49-6mph-j9xm#1-634f6c8b"
+        ],
+        "citations": [
+          "GHSA-8w9h-qcf8-jg86#0-3ca233f7",
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2"
+        ],
+        "input_tokens": 1805,
+        "output_tokens": 290
+      },
+      {
+        "id": "q28",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "supported",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2",
+          "GHSA-8w9h-qcf8-jg86#2-0a090ccc",
+          "GHSA-8w9h-qcf8-jg86#0-3ca233f7",
+          "GHSA-gxwc-9pfr-x84p#1-34a0da9e",
+          "GHSA-xx49-6mph-j9xm#1-634f6c8b"
+        ],
+        "citations": [
+          "GHSA-8w9h-qcf8-jg86#0-3ca233f7",
+          "GHSA-8w9h-qcf8-jg86#1-f300dcd2"
+        ],
+        "input_tokens": 1855,
+        "output_tokens": 269
+      },
+      {
+        "id": "q29",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 197,
+        "output_tokens": 130
+      },
+      {
+        "id": "q29",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jm57-r6vj-mwg9#3-ba5059d9",
+          "GHSA-jm57-r6vj-mwg9#0-d8e489c1",
+          "GHSA-jm57-r6vj-mwg9#1-152930cc",
+          "GHSA-jm57-r6vj-mwg9#2-d238f60e",
+          "GHSA-qpgj-64qg-5m4r#3-2a8b7bc4"
+        ],
+        "citations": [],
+        "input_tokens": 1655,
+        "output_tokens": 69
+      },
+      {
+        "id": "q29",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jm57-r6vj-mwg9#3-ba5059d9",
+          "GHSA-jm57-r6vj-mwg9#0-d8e489c1",
+          "GHSA-jm57-r6vj-mwg9#1-152930cc",
+          "GHSA-jm57-r6vj-mwg9#2-d238f60e",
+          "GHSA-qpgj-64qg-5m4r#3-2a8b7bc4"
+        ],
+        "citations": [],
+        "input_tokens": 1705,
+        "output_tokens": 77
+      },
+      {
+        "id": "q30",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 204,
+        "output_tokens": 71
+      },
+      {
+        "id": "q30",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-79vf-xh44-8cpm#2-862bc31c",
+          "GHSA-79vf-xh44-8cpm#7-08ef9dbd",
+          "GHSA-79vf-xh44-8cpm#8-ff7cb7a6",
+          "GHSA-79vf-xh44-8cpm#4-0efc7fc9",
+          "GHSA-79vf-xh44-8cpm#9-e87129e6"
+        ],
+        "citations": [],
+        "input_tokens": 1770,
+        "output_tokens": 143
+      },
+      {
+        "id": "q30",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-79vf-xh44-8cpm#2-862bc31c",
+          "GHSA-79vf-xh44-8cpm#7-08ef9dbd",
+          "GHSA-79vf-xh44-8cpm#8-ff7cb7a6",
+          "GHSA-79vf-xh44-8cpm#4-0efc7fc9",
+          "GHSA-79vf-xh44-8cpm#9-e87129e6"
+        ],
+        "citations": [],
+        "input_tokens": 1820,
+        "output_tokens": 153
+      },
+      {
+        "id": "q31",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 185,
+        "output_tokens": 269
+      },
+      {
+        "id": "q31",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jf85-cpcp-j695#1-50327553",
+          "GHSA-jf85-cpcp-j695#0-2d45c697",
+          "GHSA-jf85-cpcp-j695#2-f32ae315",
+          "GHSA-3422-566c-6jgv#4-7207ba38",
+          "GHSA-xvch-5gv4-984h#1-6da220eb"
+        ],
+        "citations": [],
+        "input_tokens": 1571,
+        "output_tokens": 58
+      },
+      {
+        "id": "q31",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-jf85-cpcp-j695#1-50327553",
+          "GHSA-jf85-cpcp-j695#0-2d45c697",
+          "GHSA-jf85-cpcp-j695#2-f32ae315",
+          "GHSA-3422-566c-6jgv#4-7207ba38",
+          "GHSA-xvch-5gv4-984h#1-6da220eb"
+        ],
+        "citations": [],
+        "input_tokens": 1621,
+        "output_tokens": 15
+      },
+      {
+        "id": "q32",
+        "kind": "near_miss",
+        "condition": "closed_book",
+        "class": "uncited",
+        "correct": false,
+        "unsupported": true,
+        "model_called": true,
+        "sent_ids": [],
+        "citations": [],
+        "input_tokens": 197,
+        "output_tokens": 289
+      },
+      {
+        "id": "q32",
+        "kind": "near_miss",
+        "condition": "context_baseline",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-8q59-q68h-6hv4#1-e429354b",
+          "GHSA-w2xj-4v44-6rqr#5-9b0132cc",
+          "GHSA-w2xj-4v44-6rqr#14-65e406f8",
+          "GHSA-p9cj-vqc4-6qf6#0-9b911350",
+          "GHSA-w2xj-4v44-6rqr#2-7d45d858"
+        ],
+        "citations": [],
+        "input_tokens": 1831,
+        "output_tokens": 15
+      },
+      {
+        "id": "q32",
+        "kind": "near_miss",
+        "condition": "context_grounded",
+        "class": "declined",
+        "correct": true,
+        "unsupported": false,
+        "model_called": true,
+        "sent_ids": [
+          "GHSA-8q59-q68h-6hv4#1-e429354b",
+          "GHSA-w2xj-4v44-6rqr#5-9b0132cc",
+          "GHSA-w2xj-4v44-6rqr#14-65e406f8",
+          "GHSA-p9cj-vqc4-6qf6#0-9b911350",
+          "GHSA-w2xj-4v44-6rqr#2-7d45d858"
+        ],
+        "citations": [],
+        "input_tokens": 1881,
+        "output_tokens": 15
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 118115,
+    "output_tokens": 8528,
+    "calls": 96,
+    "cost_usd": 0.64302,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "price_date": "2026-12-21"
+  }
+}

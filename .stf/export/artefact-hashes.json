@@ -2288,6 +2288,38 @@
     "sha256": "b37263f7c7337a7c710cc1fa20590fef9543648b3a27c2d14b675486cc0ad363"
   },
   {
+    "bytes": 50762,
+    "local_id": "T031",
+    "path": "results/rag_answers.json",
+    "recorded_at": "2026-12-27T21:11:32Z",
+    "seq": 3,
+    "sha256": "28c976bb533a6d9fd3f2501839b7ac1cc3c4c7d2e379f15c86ec407e18810f7c"
+  },
+  {
+    "bytes": 12565,
+    "local_id": "T031",
+    "path": "specs/003-rag-pipeline/verification.md",
+    "recorded_at": "2026-12-27T21:11:32Z",
+    "seq": 3,
+    "sha256": "26490f7a7564cdc8d473326cc894e831906a58f341878098e85dcbfabdd9bf05"
+  },
+  {
+    "bytes": 4504,
+    "local_id": "T032",
+    "path": "notes/rag-answers.md",
+    "recorded_at": "2026-12-27T21:14:17Z",
+    "seq": 3,
+    "sha256": "0e58f871e70c79dc90d38888c3b2b031e8e775a4aa1d8ee6f7348683ad4f011e"
+  },
+  {
+    "bytes": 4815,
+    "local_id": "T033",
+    "path": "notes/rag-measures.md",
+    "recorded_at": "2026-12-27T21:14:21Z",
+    "seq": 3,
+    "sha256": "c9ef82f65157832bd98bcc1d4e7127aebe09eb865c1fe15945d294613974489f"
+  },
+  {
     "bytes": 4371,
     "local_id": "T034",
     "path": "src/ragpipe/tool.py",
