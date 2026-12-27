@@ -408,3 +408,12 @@
 {"at":"2026-12-26T22:53:23Z","id":408,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T011 done (2 artefact(s) hashed)"}
 {"at":"2026-12-26T22:53:24Z","id":409,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T012: pending → in_progress"}
 {"at":"2026-12-27T03:38:00Z","id":410,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T012 done (1 artefact(s) hashed)"}
+{"at":"2026-12-27T03:38:12Z","id":411,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 4: US2 Cut documents into chunks, two ways: complete (2/2 done; tests passed via `uv run pytest -q && make lint`; commit 6eb50ea1d655) — 1338 passed, lint clean. T011 chunker (53 tests), T012 note."}
+{"at":"2026-12-27T03:46:08Z","id":412,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T013: pending → in_progress"}
+{"at":"2026-12-27T03:46:19Z","id":413,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T013 done (2 artefact(s) hashed)"}
+{"at":"2026-12-27T03:50:59Z","id":414,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T014: pending → in_progress"}
+{"at":"2026-12-27T03:51:07Z","id":415,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T014 done (4 artefact(s) hashed)"}
+{"at":"2026-12-27T04:05:31Z","id":416,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T015: pending → in_progress"}
+{"at":"2026-12-27T04:05:37Z","id":417,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T015 done (1 artefact(s) hashed)"}
+{"at":"2026-12-27T04:06:56Z","id":418,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T016: pending → in_progress"}
+{"at":"2026-12-27T04:06:56Z","id":419,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T016 done (1 artefact(s) hashed)"}

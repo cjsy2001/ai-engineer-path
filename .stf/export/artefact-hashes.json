@@ -1950,5 +1950,69 @@
     "recorded_at": "2026-12-27T03:38:00Z",
     "seq": 3,
     "sha256": "7a5f0cbfc8b6eb9e904eccd30b77a5e9d82eac87e043fe78f9cdb7c0454a86b8"
+  },
+  {
+    "bytes": 17444,
+    "local_id": "T013",
+    "path": "src/ragpipe/store.py",
+    "recorded_at": "2026-12-27T03:46:19Z",
+    "seq": 3,
+    "sha256": "2738edb1c168b3bd13f9df94922648560af0865b1f8f33f850004f03869cc50e"
+  },
+  {
+    "bytes": 28430,
+    "local_id": "T013",
+    "path": "tests/ragpipe/test_rag_store.py",
+    "recorded_at": "2026-12-27T03:46:19Z",
+    "seq": 3,
+    "sha256": "161ce80f4122fcd5344da0e32bb7278cd341a16ccead3dc57cc195e4065d382a"
+  },
+  {
+    "bytes": 115,
+    "local_id": "T014",
+    "path": "src/ragpipe/__main__.py",
+    "recorded_at": "2026-12-27T03:51:07Z",
+    "seq": 3,
+    "sha256": "602f55d72ea2ef6a187308efd6293d64dd90401f6e30495119829dc111a00329"
+  },
+  {
+    "bytes": 5475,
+    "local_id": "T014",
+    "path": "src/ragpipe/cli.py",
+    "recorded_at": "2026-12-27T03:51:07Z",
+    "seq": 3,
+    "sha256": "6773c9de06308917324961b19b82307ac0127a1ecd15cf5a77c978a9a0594eaa"
+  },
+  {
+    "bytes": 2108,
+    "local_id": "T014",
+    "path": "src/ragpipe/pipeline.py",
+    "recorded_at": "2026-12-27T03:51:07Z",
+    "seq": 3,
+    "sha256": "b18767ae41b88ad50ffb9e3d68ac2e29e8a3b12483dc9f9ac24fd36da568fa8b"
+  },
+  {
+    "bytes": 18491,
+    "local_id": "T014",
+    "path": "tests/ragpipe/test_rag_cli.py",
+    "recorded_at": "2026-12-27T03:51:07Z",
+    "seq": 3,
+    "sha256": "ad3a3602694a51c095a5237baef74eb33a682b9f5aa6b008789fdcbcfc465915"
+  },
+  {
+    "bytes": 2812,
+    "local_id": "T015",
+    "path": "specs/003-rag-pipeline/verification.md",
+    "recorded_at": "2026-12-27T04:05:37Z",
+    "seq": 3,
+    "sha256": "1a8c14b36a9ff7752440b9c24afd38d79e5e7f2f4b6ff714f4f767f15b4e2a72"
+  },
+  {
+    "bytes": 7078,
+    "local_id": "T016",
+    "path": "notes/rag-index.md",
+    "recorded_at": "2026-12-27T04:06:56Z",
+    "seq": 3,
+    "sha256": "bb9a0be97dd50dd3e13639f3fdc68ae58febed4dccf16d58d7fae1b575c2686b"
   }
 ]
