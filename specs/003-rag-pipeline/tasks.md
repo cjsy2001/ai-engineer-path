@@ -98,11 +98,11 @@ Notes for every task:
 
 ## Phase 6: US4 Search by meaning, with a filter
 
-- [ ] T017 [US4] Implement search in src/ragpipe/search.py and the search command in src/ragpipe/cli.py with tests/ragpipe/test_rag_search.py (FR-012, FR-013, FR-014) {sonnet/high}
+- [X] T017 [US4] Implement search in src/ragpipe/search.py and the search command in src/ragpipe/cli.py with tests/ragpipe/test_rag_search.py (FR-012, FR-013, FR-014) {sonnet/high}
   - objective: return the top chunks for a question in a fixed order, with a metadata filter, and refuse a bad question before it is embedded (SC-006)
   - plan: Hit and `search(index, embedder, question, k, filter=None)` as in data-model.md "Search result"; the subcommand `search "<question>" [--k N] [--filter field=value ...]` prints rank, score, chunk id and section per hit; tests with the fake embedder cover: the order and scores against hand-computed cosine values, the same result twice, ties ordered by chunk id, each filter field and two fields together, `[]` on an empty index and on a filter that matches nothing, InvalidQuestionError for a blank question and for one over the limit with zero embedder calls, and the command's output and exit codes (0, and 2 for no index and for an unknown filter field); the command tests go into tests/ragpipe/test_rag_cli.py, which T014 wrote in an earlier phase
   - tests: `uv run pytest tests/ragpipe/test_rag_search.py tests/ragpipe/test_rag_cli.py -q`
-- [ ] T018 [US4] Implement the keyword baseline in src/ragpipe/keyword.py with tests/ragpipe/test_rag_keyword.py (FR-015) {sonnet/medium}
+- [X] T018 [US4] Implement the keyword baseline in src/ragpipe/keyword.py with tests/ragpipe/test_rag_keyword.py (FR-015) {sonnet/medium}
   - objective: give the retrieval measure a baseline that uses no embedding
   - plan: `keyword_search(chunks, question, k)` with BM25 as in research.md R-07, returning Hit objects (the class T017 wrote in search.py) ordered by score then chunk id; tests cover: the chunk that holds a rare word ranks first, a version string such as `1.9.1` and a package name with a dot or a dash stay one token, a question with no known word returns hits with score 0 in id order, and `k` larger than the chunk count
   - tests: `uv run pytest tests/ragpipe/test_rag_keyword.py -q`

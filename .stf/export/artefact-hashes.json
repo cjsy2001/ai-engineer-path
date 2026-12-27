@@ -2014,5 +2014,53 @@
     "recorded_at": "2026-12-27T04:06:56Z",
     "seq": 3,
     "sha256": "bb9a0be97dd50dd3e13639f3fdc68ae58febed4dccf16d58d7fae1b575c2686b"
+  },
+  {
+    "bytes": 8602,
+    "local_id": "T017",
+    "path": "src/ragpipe/cli.py",
+    "recorded_at": "2026-12-27T04:13:41Z",
+    "seq": 3,
+    "sha256": "7c0b975454c51d346481a488c72e302e0e252704d8fde99fbc80a2596a1b9939"
+  },
+  {
+    "bytes": 1947,
+    "local_id": "T017",
+    "path": "src/ragpipe/search.py",
+    "recorded_at": "2026-12-27T04:13:41Z",
+    "seq": 3,
+    "sha256": "df375bf16070df6104cee91dc2de0e85769a2a2b90c972eba07041a6d207fcb2"
+  },
+  {
+    "bytes": 28188,
+    "local_id": "T017",
+    "path": "tests/ragpipe/test_rag_cli.py",
+    "recorded_at": "2026-12-27T04:13:41Z",
+    "seq": 3,
+    "sha256": "8e4a5d42c4b232393f51db26cc46674d05db8e13a9c4e6f659205fd2e1514154"
+  },
+  {
+    "bytes": 8618,
+    "local_id": "T017",
+    "path": "tests/ragpipe/test_rag_search.py",
+    "recorded_at": "2026-12-27T04:13:41Z",
+    "seq": 3,
+    "sha256": "4137fcbc1d4c7fd0f4c51b7a1a875181cd96349346206671d0a0ba601aa6e3ba"
+  },
+  {
+    "bytes": 2257,
+    "local_id": "T018",
+    "path": "src/ragpipe/keyword.py",
+    "recorded_at": "2026-12-27T04:15:57Z",
+    "seq": 3,
+    "sha256": "2c23ca57e298893675668c507cc5462f708cc46116a1d5cd1ed4fa4e4bf80d8a"
+  },
+  {
+    "bytes": 7671,
+    "local_id": "T018",
+    "path": "tests/ragpipe/test_rag_keyword.py",
+    "recorded_at": "2026-12-27T04:15:57Z",
+    "seq": 3,
+    "sha256": "421959022d234548027f70e474579821366e11ae221e7574836afa26c09bb97f"
   }
 ]

@@ -417,3 +417,8 @@
 {"at":"2026-12-27T04:05:37Z","id":417,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T015 done (1 artefact(s) hashed)"}
 {"at":"2026-12-27T04:06:56Z","id":418,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T016: pending → in_progress"}
 {"at":"2026-12-27T04:06:56Z","id":419,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T016 done (1 artefact(s) hashed)"}
+{"at":"2026-12-27T04:07:07Z","id":420,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 5: US3 Build an index and keep it current: complete (4/4 done; tests passed via `uv run pytest -q && make lint`; commit b61f8c244821) — 1507 passed, lint clean. Real build 818.6 s for 2,434 chunks (AV-06 not met: 13.6 min against ten); second build added 0; AV-10 20 of 20."}
+{"at":"2026-12-27T04:13:33Z","id":421,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T017: pending → in_progress"}
+{"at":"2026-12-27T04:13:41Z","id":422,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T017 done (4 artefact(s) hashed)"}
+{"at":"2026-12-27T04:15:51Z","id":423,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T018: pending → in_progress"}
+{"at":"2026-12-27T04:15:57Z","id":424,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T018 done (2 artefact(s) hashed)"}

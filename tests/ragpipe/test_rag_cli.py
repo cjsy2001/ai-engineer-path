@@ -457,3 +457,244 @@ def test_the_index_file_of_a_build_opens_with_the_same_embedder(capsys, env, fak
     run(capsys, ["build"], embedder=fake_embedder)
     with VectorIndex.open(env / "section.db", fake_embedder) as index:
         assert index.count() > 6
+
+
+# --- the search command -----------------------------------------------------------------------
+
+
+def hit_lines(out: str) -> list[list[str]]:
+    return [line.split("\t") for line in out.splitlines() if "\t" in line]
+
+
+@pytest.fixture
+def built(capsys, env, fake_embedder) -> Path:
+    assert run(capsys, ["build"], embedder=fake_embedder)[0] == 0
+    return env
+
+
+def severity_of(index_file: Path) -> dict[str, tuple[str, str, str]]:
+    db = sqlite3.connect(index_file)
+    try:
+        rows = db.execute("select chunk_id, severity, ecosystem, doc_id from chunks")
+        return {row[0]: (row[1], row[2], row[3]) for row in rows}
+    finally:
+        db.close()
+
+
+def test_search_prints_rank_score_chunk_id_and_section(capsys, built, fake_embedder):
+    code, out, err = run(capsys, ["search", "yaml loader runs code"], embedder=fake_embedder)
+    assert code == 0 and err == ""
+    lines = hit_lines(out)
+    known = severity_of(built / "section.db")
+    assert [line[0] for line in lines] == [str(n) for n in range(1, len(lines) + 1)]
+    assert len(lines) == min(len(known), 20) > 0
+    scores = [float(line[1]) for line in lines]
+    assert scores == sorted(scores, reverse=True)
+    assert all(re.fullmatch(r"-?\d\.\d{4}", line[1]) for line in lines)
+    assert all(line[2] in known for line in lines)
+    assert all(line[3] for line in lines)
+    assert lines[0][2].startswith(ALPHA), "the yaml record is the nearest"
+    assert f"hits: {len(lines)}" in out
+
+
+def test_search_is_the_same_twice(capsys, built, fake_embedder):
+    first = run(capsys, ["search", "prototype pollution"], embedder=fake_embedder)
+    second = run(capsys, ["search", "prototype pollution"], embedder=fake_embedder)
+    assert first == second and first[0] == 0
+
+
+def test_search_takes_k(capsys, built, fake_embedder):
+    code, out, _ = run(capsys, ["search", "yaml loader", "--k", "3"], embedder=fake_embedder)
+    assert code == 0 and len(hit_lines(out)) == 3 and "hits: 3" in out
+
+
+def test_k_comes_from_the_settings_when_no_option_is_given(
+    capsys, built, fake_embedder, monkeypatch
+):
+    monkeypatch.setenv("RAG_SEARCH_K", "7")
+    monkeypatch.setenv("RAG_RERANK_N", "5")
+    code, out, _ = run(capsys, ["search", "yaml loader"], embedder=fake_embedder)
+    assert code == 0 and len(hit_lines(out)) == 7
+
+
+@pytest.mark.parametrize(
+    ("options", "position", "value"),
+    [
+        (["--filter", "severity=critical"], 0, "critical"),
+        (["--filter", "ecosystem=npm"], 1, "npm"),
+        (["--filter", "ecosystem=PyPI"], 1, "pypi"),
+        (["--filter", "severity=HIGH"], 0, "high"),
+        (["--filter", f"doc_id={ZETA}"], 2, ZETA),
+    ],
+)
+def test_search_filters_by_each_field(capsys, built, fake_embedder, options, position, value):
+    code, out, _ = run(capsys, ["search", "a crafted request", *options], embedder=fake_embedder)
+    known = severity_of(built / "section.db")
+    lines = hit_lines(out)
+    assert code == 0 and lines
+    assert all(known[line[2]][position] == value for line in lines)
+    matching = sum(1 for row in known.values() if row[position] == value)
+    assert len(lines) == min(matching, 20)
+
+
+def test_two_filters_must_both_match(capsys, built, fake_embedder):
+    argv = ["search", "a crafted request", "--filter", "severity=critical", "--filter"]
+    code, out, _ = run(capsys, [*argv, "ecosystem=npm"], embedder=fake_embedder)
+    known = severity_of(built / "section.db")
+    lines = hit_lines(out)
+    assert code == 0 and lines
+    assert all(known[line[2]][:2] == ("critical", "npm") for line in lines)
+    code, out, _ = run(capsys, [*argv, "ecosystem=pypi"], embedder=fake_embedder)
+    assert code == 0 and hit_lines(out) == [] and "hits: 0" in out
+
+
+def test_a_filter_that_matches_nothing_is_exit_0_with_no_hits(capsys, built, fake_embedder):
+    argv = ["search", "yaml", "--filter", "severity=catastrophic"]
+    code, out, err = run(capsys, argv, embedder=fake_embedder)
+    assert (code, err) == (0, "") and "hits: 0" in out
+
+
+def test_search_with_no_index_is_exit_2_and_names_the_build(capsys, env, fake_embedder):
+    code, out, err = run(capsys, ["search", "yaml loader"], embedder=fake_embedder)
+    assert code == 2 and out == ""
+    assert err.startswith("ragpipe: ") and err.count("\n") == 1
+    assert "make rag-build" in err
+    assert not env.exists()
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "title=x",
+        "text=yaml",
+        "chunk_id=x",
+        "severity = 'high' or 1=1 --=x",
+        "=high",
+        "Severity=high",
+    ],
+)
+def test_an_unknown_filter_field_is_exit_2(capsys, built, fake_embedder, value):
+    code, out, err = run(capsys, ["search", "yaml", "--filter", value], embedder=fake_embedder)
+    assert code == 2 and out == ""
+    assert err.startswith("ragpipe: ") and err.count("\n") == 1
+    assert "severity, ecosystem, doc_id" in err
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--filter", "severity"],
+        ["--filter", "severity=high", "--filter", "severity=low"],
+        ["--filter"],
+        ["--k", "0"],
+        ["--k", "-3"],
+        ["--k", "many"],
+        ["--k", "5000"],
+        ["--strategy", "fixed"],
+        ["a second question"],
+    ],
+)
+def test_a_search_usage_error_is_exit_2_and_one_line(capsys, built, fake_embedder, options):
+    code, out, err = run(capsys, ["search", "yaml loader", *options], embedder=fake_embedder)
+    assert code == 2 and out == ""
+    assert err.startswith("ragpipe: ") and err.count("\n") == 1
+
+
+def test_search_needs_a_question(capsys, built, fake_embedder):
+    code, _, err = run(capsys, ["search"], embedder=fake_embedder)
+    assert code == 2 and err.startswith("ragpipe: ") and err.count("\n") == 1
+
+
+@pytest.mark.parametrize("question", ["", "   ", "word " * 300])
+def test_a_bad_question_is_exit_2_before_the_model_is_loaded(capsys, built, monkeypatch, question):
+    import ragpipe.cli as cli
+
+    def no_model(name):
+        raise AssertionError("the embedding model was loaded")
+
+    monkeypatch.setattr(cli, "FastembedEmbedder", no_model)
+    code, out, err = run(capsys, ["search", question])
+    assert code == 2 and out == ""
+    assert err.startswith("ragpipe: the question ") and err.count("\n") == 1
+    assert "word word" not in err and "AssertionError" not in err
+
+
+def test_the_question_limit_comes_from_the_settings(capsys, built, fake_embedder, monkeypatch):
+    import ragpipe.cli as cli
+
+    def no_model(name):
+        raise AssertionError("the embedding model was loaded")
+
+    monkeypatch.setattr(cli, "FastembedEmbedder", no_model)
+    monkeypatch.setenv("RAG_MAX_QUESTION_CHARS", "10")
+    code, _, err = run(capsys, ["search", "yaml loader runs code"])
+    assert code == 2 and err == "ragpipe: the question has 21 characters; the limit is 10\n"
+    assert run(capsys, ["search", "yaml"], embedder=fake_embedder)[0] == 0
+
+
+def test_search_uses_the_index_of_the_configured_strategy(
+    capsys, built, fake_embedder, monkeypatch
+):
+    monkeypatch.setenv("RAG_CHUNK_STRATEGY", "fixed")
+    code, _, err = run(capsys, ["search", "yaml loader"], embedder=fake_embedder)
+    assert code == 2 and "fixed.db" in err
+    assert run(capsys, ["build"], embedder=fake_embedder)[0] == 0
+    assert run(capsys, ["search", "yaml loader"], embedder=fake_embedder)[0] == 0
+
+
+def test_search_with_another_embedder_is_a_mismatch(capsys, built):
+    code, out, err = run(capsys, ["search", "yaml loader"], embedder=FakeEmbedder(dimension=32))
+    assert code == 2 and out == ""
+    assert "embedding_model" in err and err.count("\n") == 1
+
+
+def test_search_changes_no_file(capsys, built, fake_embedder):
+    before = (built / "section.db").read_bytes()
+    listing = sorted(p.name for p in built.iterdir())
+    run(
+        capsys,
+        ["search", "yaml'; DROP TABLE chunks; --", "--filter", "severity=x' OR '1'='1"],
+        embedder=fake_embedder,
+    )
+    assert (built / "section.db").read_bytes() == before
+    assert sorted(p.name for p in built.iterdir()) == listing
+
+
+def test_a_heading_with_control_characters_is_printed_safely(
+    capsys, env, fake_embedder, corpus_dir, osv_record
+):
+    record = osv_record(
+        "GHSA-gggg-7777-0007",
+        "Escape sequences in a heading of eta-term",
+        "First paragraph about the terminal.\n\n## Bad\x1b[2Jheading\n\nThe unusual zebra text.",
+    )
+    path = corpus_dir / "GHSA-gggg-7777-0007.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert run(capsys, ["build"], embedder=fake_embedder)[0] == 0
+    argv = ["search", "unusual zebra", "--filter", "doc_id=GHSA-gggg-7777-0007"]
+    code, out, _ = run(capsys, argv, embedder=fake_embedder)
+    assert code == 0
+    assert "\x1b" not in out
+    assert any(line[3] == "Bad?[2Jheading" for line in hit_lines(out))
+
+
+def test_search_with_no_index_does_not_load_the_model(capsys, env, monkeypatch):
+    import ragpipe.cli as cli
+
+    def no_model(name):
+        raise AssertionError("the embedding model was loaded")
+
+    monkeypatch.setattr(cli, "FastembedEmbedder", no_model)
+    code, _, err = run(capsys, ["search", "yaml loader"])
+    assert code == 2 and "make rag-build" in err and "section.db" in err
+
+
+@pytest.mark.parametrize("k", ["0", "-3", "many", "5000", "4097", "1.5", ""])
+def test_k_must_be_a_count_from_1_to_4096(capsys, built, fake_embedder, k):
+    code, _, err = run(capsys, ["search", "yaml loader", "--k", k], embedder=fake_embedder)
+    assert code == 2 and "--k" in err and "from 1 to 4096" in err
+
+
+def test_the_largest_k_is_accepted(capsys, built, fake_embedder):
+    code, out, _ = run(capsys, ["search", "yaml loader", "--k", "4096"], embedder=fake_embedder)
+    assert code == 0 and len(hit_lines(out)) == len(severity_of(built / "section.db"))

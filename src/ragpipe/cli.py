@@ -1,6 +1,7 @@
 """The command (FR-030).
 
 `python -m ragpipe build [--strategy fixed|section] [--rebuild] [--allow-skipped]`
+`python -m ragpipe search "QUESTION" [--k N] [--filter FIELD=VALUE]...`
 
 Exit code 0 when the command did its work, 1 when a corpus file was skipped and `--allow-skipped`
 was not given (nothing is built), and 2 for a usage error, invalid settings or any error of the
@@ -16,9 +17,16 @@ from pydantic import ValidationError
 from ragpipe.chunk import STRATEGIES
 from ragpipe.config import RagSettings
 from ragpipe.embed import Embedder, FastembedEmbedder
-from ragpipe.errors import IndexMismatchError, RagError
+from ragpipe.errors import (
+    IndexMismatchError,
+    IndexNotBuiltError,
+    InvalidFilterError,
+    RagError,
+)
 from ragpipe.parse import load_corpus
 from ragpipe.pipeline import build_index, index_path
+from ragpipe.search import check_question, search
+from ragpipe.store import FILTER_FIELDS, MAX_K, VectorIndex
 
 EXIT_OK = 0
 EXIT_NOT_DONE = 1
@@ -33,6 +41,16 @@ class _Parser(argparse.ArgumentParser):
     def error(self, message: str):
         # argparse would print the usage block and exit; the command prints one line itself.
         raise _Usage(message)
+
+
+def _count(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError:
+        value = 0
+    if not 1 <= value <= MAX_K:
+        raise argparse.ArgumentTypeError(f"must be a whole number from 1 to {MAX_K}")
+    return value
 
 
 def _parser() -> _Parser:
@@ -59,6 +77,22 @@ def _parser() -> _Parser:
         action="store_true",
         help="build from the records that parsed when some file was skipped",
     )
+
+    find = commands.add_parser(
+        "search",
+        help="print the chunks nearest to a question",
+        description="Embed the question and print rank, score, chunk id and section of each hit.",
+        allow_abbrev=False,
+    )
+    find.add_argument("question", help="the question, as one argument")
+    find.add_argument("--k", type=_count, metavar="N", help="how many hits (default: RAG_SEARCH_K)")
+    find.add_argument(
+        "--filter",
+        action="append",
+        default=[],
+        metavar="FIELD=VALUE",
+        help=f"keep only chunks with this value; the fields are {', '.join(FILTER_FIELDS)}",
+    )
     return parser
 
 
@@ -79,6 +113,58 @@ def _printable(text: str) -> str:
     return "".join(char if char.isprintable() else "?" for char in text)
 
 
+def _embedder(settings: RagSettings, embedder: Embedder | None) -> Embedder:
+    """The embedder that was passed in, or the real one, made only when it is needed."""
+    if embedder is not None:
+        return embedder
+    try:
+        return FastembedEmbedder(settings.embedding_model)
+    except ImportError:
+        raise _Usage(
+            "the embedding library is not installed: it is in the dependency group "
+            "`exercises` (use the `make rag-*` commands)"
+        ) from None
+
+
+def _filter(pairs: Sequence[str]) -> dict[str, str]:
+    """`FIELD=VALUE` options as a filter. Severity and ecosystem are stored in lower case."""
+    chosen: dict[str, str] = {}
+    for pair in pairs:
+        field, mark, value = pair.partition("=")
+        if not mark:
+            raise _Usage("--filter takes FIELD=VALUE")
+        if field not in FILTER_FIELDS:
+            raise InvalidFilterError(
+                f"unknown filter field: expected one of {', '.join(FILTER_FIELDS)}"
+            )
+        if field in chosen:
+            raise _Usage(f"--filter names the field {field} twice")
+        chosen[field] = value if field == "doc_id" else value.lower()
+    return chosen
+
+
+def _search(arguments: argparse.Namespace, embedder: Embedder | None) -> int:
+    settings = _settings()
+    # Checked before the embedding model is loaded.
+    question = check_question(arguments.question, settings.max_question_chars)
+    chosen = _filter(arguments.filter)
+    k = arguments.k if arguments.k is not None else settings.search_k
+    path = index_path(settings, settings.chunk_strategy)
+    if not path.is_file():  # said before the model is loaded
+        raise IndexNotBuiltError(f"no index file {path.name}: build it with `make rag-build`")
+
+    embedder = _embedder(settings, embedder)
+    with VectorIndex.open(path, embedder) as index:
+        hits = search(
+            index, embedder, question, k, chosen, max_question_chars=settings.max_question_chars
+        )
+    for rank, hit in enumerate(hits, start=1):
+        section = _printable(hit.chunk.section)
+        print(f"{rank}\t{hit.score:.4f}\t{_printable(hit.chunk.id)}\t{section}")
+    print(f"hits: {len(hits)}")
+    return EXIT_OK
+
+
 def _build(arguments: argparse.Namespace, embedder: Embedder | None) -> int:
     settings = _settings()
     strategy = arguments.strategy or settings.chunk_strategy
@@ -97,15 +183,7 @@ def _build(arguments: argparse.Namespace, embedder: Embedder | None) -> int:
     if not documents:
         raise _Usage("no record was parsed under the corpus root (RAG_CORPUS_ROOT)")
 
-    if embedder is None:
-        try:
-            embedder = FastembedEmbedder(settings.embedding_model)
-        except ImportError:
-            raise _Usage(
-                "the embedding library is not installed: it is in the dependency group "
-                "`exercises` (use `make rag-build`)"
-            ) from None
-
+    embedder = _embedder(settings, embedder)
     report, skipped = build_index(settings, embedder, strategy, rebuild=arguments.rebuild)
     print(f"strategy: {strategy}")
     print(f"documents: {report.documents}")
@@ -128,6 +206,8 @@ def main(
     """Run one command. The fakes of the tests are passed in; a real run passes nothing."""
     try:
         arguments = _parser().parse_args(argv)
+        if arguments.command == "search":
+            return _search(arguments, embedder)
         return _build(arguments, embedder)
     except SystemExit as stop:  # `--help` prints and stops
         return stop.code if isinstance(stop.code, int) else EXIT_ERROR
