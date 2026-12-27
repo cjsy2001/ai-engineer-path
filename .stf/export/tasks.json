@@ -2351,14 +2351,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T04:23:39Z",
     "effort": "high",
     "execution_plan": "`build_context`, `find_citations`, `classify`, `answer(question, hits, client, settings, prompt=\"grounded\")` and Answer as in data-model.md \"Context, Citation, Answer\", with the class order given there: the floor is checked on the `score` of the hits passed in and only for the `grounded` and `baseline` prompts; `prompt=\"closed_book\"` takes no hits, skips the floor, makes one call whose user message is the `Question:` line alone, and has no sent id; in a block the `section` attribute has `&`, `\"`, `<` and `>` escaped; prompts answer_grounded.md, answer_baseline.md and closed_book.md, read from the package, all naming `NOT_IN_CONTEXT`; tests with spec 001's FakeClient cover: each of the five classes from a reply that produces it (ModelRefused raised for `refused`), `NOT_IN_CONTEXT` with spaces and with one final full stop, a decline with further words classified by its citations, two valid citations, one valid and one unknown id, an id with the right document and a wrong hash, an empty reply, the floor (best score under it: zero client calls, `model_called` False; at it: one call), `closed_book` with no hits (one client call, `model_called` True, an answer classified `uncited`, `NOT_IN_CONTEXT` classified `declined`), a section heading with a quote and a `>` written escaped inside one opening tag, the context limit dropping hits from the end, the user message holding each sent id once, the system prompt equal to the file's text for any question and chunk text, and a ServiceError other than a refusal passing to the caller",
     "local_id": "T020",
     "model_tier": "opus",
     "objective": "send the chunks as delimited data, and classify every reply by program from the ids that were sent (SC-008)",
     "ordinal": 20,
-    "output": null,
+    "output": "Added src/ragpipe/answer.py (Answer, load_prompt, build_context, find_citations, classify, answer(question, hits, client, settings, prompt=\"grounded\")) and the prompts answer_grounded.md, answer_baseline.md and closed_book.md in src/ragpipe/prompts/, each naming NOT_IN_CONTEXT and read from the package at call time with nothing formatted into them. Blocks are `<chunk id document section>` with the title and text inside; `<chunk` and `</chunk` in any case are rewritten in title, text and question; the section attribute has & \" < > escaped; a chunk id or document id that is not of the citation form is refused (ValueError) because the two are written unescaped. The floor is checked on Hit.score for grounded and baseline (no hit at or over it: declined, no model call, no sent id); closed_book takes no hits, skips the floor and always calls. Classes in the order of data-model.md; ModelRefused gives refused with the error's token counts; any other ServiceError passes up. Tests first: collection failed (no module ragpipe.answer); after, uv run pytest tests/ragpipe/test_rag_answer.py -q gives 74 passed. First run of the code: 2 failed of 74, both hard-coded character limits in the tests that did not match the block sizes; the tests now compute the limits; no code change. Whole suite 1732 passed; make lint clean. Mutation check: 45 single changes to answer.py, all 45 failed a test. Choices where data-model.md is silent: when the context limit drops every hit the user message is the Question line alone and the call is still made (finding L3 of the analysis: the floor is checked before the limit); closed_book with hits is a ValueError; the question is checked again in answer. No live model call was made in this task.",
     "parallel": 0,
     "phase": "Phase 8: US6 Answer with cited sources",
     "requirements": [
@@ -2368,37 +2368,37 @@
       "FR-022",
       "FR-023"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US6",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_answer.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_answer.py -q",
     "title": "Implement the answer step in src/ragpipe/answer.py and the three prompts in src/ragpipe/prompts/ with tests/ragpipe/test_rag_answer.py",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-27T04:23:39Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T04:33:20Z",
     "effort": "high",
     "execution_plan": "`ask(settings, question, *, embedder, reranker, client) -> Answer` opens the index of `RAG_CHUNK_STRATEGY`, retrieves and answers; the subcommand `ask \"<question>\" [--filter field=value ...]` prints the output and uses the exit codes of plan.md \"Answer\", with control characters in model text replaced by `?`; without a credential and without an injected client it exits 2 before any search; tests pass the fakes and cover the output and exit code of each class, the cited chunks printed with document id and section, no credential, no index, a mismatch, an over-length question and an upstream error (exit 2, one line, no traceback)",
     "local_id": "T021",
     "model_tier": "sonnet",
     "objective": "answer one question from the command line and never present an unsupported reply as an answer",
     "ordinal": 21,
-    "output": null,
+    "output": "Added ask(settings, question, *, embedder, reranker, client, filter=None) -> Answer and ask_with_hits (the same, also returning the kept hits so the command can print the cited chunks) to src/ragpipe/pipeline.py, and the subcommand `ask \"QUESTION\" [--filter FIELD=VALUE]...` to src/ragpipe/cli.py. Output and exit codes follow plan.md \"Answer\": supported prints the answer, `class: supported`, one `cited:` line per citation with document id and section, and the tokens (exit 0); declined prints NOT_IN_CONTEXT, the class and whether the model was called (exit 0); invalid_citation, uncited and refused print the text, the class, any `not sent:` id and \"not a supported answer\" (exit 1); no credential, no index, a mismatch, an invalid question, a RerankError and a ServiceError are one line `ragpipe: ...` on standard error (exit 2; a ServiceError prints its fixed message). Model text is printed with control characters replaced by ?, lines and tabs kept. The question, the filter, the credential and the index file are checked before any local model is loaded; RAG_RERANK=off uses no reranker in the command and in ask(). Tests first: 27 new command tests failed before the code; after, uv run pytest tests/ragpipe/test_rag_cli.py -q gives 126 passed. Whole suite 1765 passed; make lint clean. Found while testing: the first version of the ask tests passed no reranker, so the command built the real FastembedReranker from this machine's model cache (0.6 to 0.9 s per test, and it would fail on a machine without the exercises group); the test file now has an autouse guard that makes FastembedEmbedder, FastembedReranker and ClaudeClient raise in every test unless the test replaces them. One failing test after the first run of the code (a decline printed the model's own text with its full stop; the command now prints the fixed word). Mutation check: 26 single changes to cli.py and pipeline.py, 23 failed a test; the 3 survivors (two early checks that a later step repeats, and the rerank setting in ask()) fail after two tests were added. No live model call was made.",
     "parallel": 0,
     "phase": "Phase 8: US6 Answer with cited sources",
     "requirements": [
       "FR-020",
       "FR-030"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US6",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_cli.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_cli.py -q",
     "title": "Implement ask in src/ragpipe/pipeline.py and the ask command in src/ragpipe/cli.py with tests/ragpipe/test_rag_cli.py",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T04:33:20Z"
   },
   {
     "blocked_reason": null,

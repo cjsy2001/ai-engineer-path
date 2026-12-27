@@ -3,6 +3,8 @@
 from collections.abc import Mapping
 from pathlib import Path
 
+from foundations.llm.base import ModelClient
+from ragpipe.answer import Answer, answer
 from ragpipe.chunk import STRATEGIES, chunk_document
 from ragpipe.config import RagSettings
 from ragpipe.embed import Embedder
@@ -74,3 +76,38 @@ def retrieve(
         max_question_chars=settings.max_question_chars,
     )
     return rerank(reranker, question, candidates, settings.rerank_n)
+
+
+def ask_with_hits(
+    settings: RagSettings,
+    question: str,
+    *,
+    embedder: Embedder,
+    reranker: Reranker | None,
+    client: ModelClient,
+    filter: Mapping[str, str] | None = None,  # noqa: A002 - the name of the data model
+) -> tuple[Answer, list[Hit]]:
+    """`ask`, and the hits that were kept, for a caller that shows the cited chunks."""
+    path = index_path(settings, settings.chunk_strategy)
+    with VectorIndex.open(path, embedder) as index:
+        chosen = reranker if settings.rerank == "on" else None
+        hits = retrieve(settings, index, embedder, chosen, question, filter)
+    return answer(question, hits, client, settings), hits
+
+
+def ask(
+    settings: RagSettings,
+    question: str,
+    *,
+    embedder: Embedder,
+    reranker: Reranker | None,
+    client: ModelClient,
+    filter: Mapping[str, str] | None = None,  # noqa: A002 - the name of the data model
+) -> Answer:
+    """Open the index of the configured strategy, retrieve, and answer with the grounded prompt.
+
+    With `RAG_RERANK=off` the reranker is not used, whether one was passed or not.
+    """
+    return ask_with_hits(
+        settings, question, embedder=embedder, reranker=reranker, client=client, filter=filter
+    )[0]

@@ -20,6 +20,21 @@ ALPHA = "GHSA-aaaa-1111-0001"
 ZETA = "GHSA-ffff-6666-0006"
 
 
+@pytest.fixture(autouse=True)
+def no_real_model(monkeypatch):
+    """No test of this file may load a local model or make the real model client.
+
+    A test that needs one of the three replaces it with its own stand-in.
+    """
+    import ragpipe.cli as cli
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("a real model was about to be loaded in a test")
+
+    for name in ("FastembedEmbedder", "FastembedReranker", "ClaudeClient"):
+        monkeypatch.setattr(cli, name, refuse)
+
+
 @pytest.fixture
 def env(corpus_dir: Path, tmp_path: Path, monkeypatch) -> Path:
     """The environment of a command: the fixture corpus and an index directory under tmp_path."""
@@ -698,3 +713,370 @@ def test_k_must_be_a_count_from_1_to_4096(capsys, built, fake_embedder, k):
 def test_the_largest_k_is_accepted(capsys, built, fake_embedder):
     code, out, _ = run(capsys, ["search", "yaml loader", "--k", "4096"], embedder=fake_embedder)
     assert code == 0 and len(hit_lines(out)) == len(severity_of(built / "section.db"))
+
+
+# --- ask --------------------------------------------------------------------------------------
+
+ASK = "Which release of alpha-yaml fixes the unsafe loader?"
+SENT = re.compile(r'<chunk id="([^"]+)" document="([^"]+)" section="([^"]*)">')
+
+
+class ReplyingClient:
+    """A model client whose reply is made from the chunk ids it was sent."""
+
+    def __init__(self, make=None, error: BaseException | None = None) -> None:
+        self.make = make
+        self.error = error
+        self.calls: list[tuple[str, str]] = []
+
+    def complete(self, system: str, user: str):
+        from foundations.llm.base import ModelReply, Usage
+
+        self.calls.append((system, user))
+        if self.error is not None:
+            raise self.error
+        ids = [match[0] for match in SENT.findall(user)]
+        return ModelReply(stop_reason="end_turn", text=self.make(ids), usage=Usage(321, 45, "m"))
+
+    @property
+    def sent(self) -> list[tuple[str, str, str]]:
+        return SENT.findall(self.calls[-1][1])
+
+
+class CountingReranker:
+    name = "counting"
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def scores(self, question, texts):
+        self.calls += 1
+        return [float(len(texts) - n) for n in range(len(texts))]
+
+
+@pytest.fixture
+def ready(built, monkeypatch) -> Path:
+    """A built index and a floor of 0, so the fake embedder's scores never decline."""
+    monkeypatch.setenv("RAG_SCORE_FLOOR", "0")
+    return built
+
+
+class PassingReranker:
+    """Keeps the search order: the first text gets the highest score."""
+
+    name = "passing"
+
+    def scores(self, question, texts):
+        return [float(len(texts) - n) for n in range(len(texts))]
+
+
+def ask_with(capsys, client, fake_embedder, *options, question=ASK, reranker=None):
+    reranker = PassingReranker() if reranker is None else reranker
+    argv = ["ask", question, *options]
+    return run(capsys, argv, embedder=fake_embedder, reranker=reranker, client=client)
+
+
+def test_ask_supported_prints_the_answer_the_class_and_the_cited_chunks(
+    capsys, ready, fake_embedder
+):
+    client = ReplyingClient(lambda ids: f"It is fixed in 2.4.1 [{ids[0]}]. See also [{ids[2]}].")
+    code, out, err = ask_with(capsys, client, fake_embedder)
+    assert (code, err) == (0, "")
+    first, third = client.sent[0], client.sent[2]
+    lines = out.splitlines()
+    assert lines[0] == f"It is fixed in 2.4.1 [{first[0]}]. See also [{third[0]}]."
+    assert "class: supported" in lines
+    assert f"cited: {first[0]}\tdocument: {first[1]}\tsection: {first[2]}" in lines
+    assert f"cited: {third[0]}\tdocument: {third[1]}\tsection: {third[2]}" in lines
+    assert sum(1 for line in lines if line.startswith("cited: ")) == 2
+    assert "input tokens: 321" in lines and "output tokens: 45" in lines
+    assert "not a supported answer" not in out
+    assert len(client.calls) == 1 and len(client.sent) == 5
+
+
+def test_ask_sends_the_grounded_prompt_and_the_question(capsys, ready, fake_embedder):
+    from ragpipe.answer import load_prompt
+
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+    ask_with(capsys, client, fake_embedder)
+    system, user = client.calls[0]
+    assert system == load_prompt("grounded")
+    assert user.endswith(f"Question: {ASK}")
+
+
+def test_ask_declined_by_the_model_is_exit_0(capsys, ready, fake_embedder):
+    client = ReplyingClient(lambda ids: "NOT_IN_CONTEXT.")
+    code, out, err = ask_with(capsys, client, fake_embedder)
+    lines = out.splitlines()
+    assert (code, err) == (0, "")
+    assert lines[0] == "NOT_IN_CONTEXT"
+    assert "class: declined" in lines and "model called: yes" in lines
+    assert "not a supported answer" not in out
+
+
+def test_ask_declined_by_the_floor_calls_no_model(capsys, built, fake_embedder, monkeypatch):
+    monkeypatch.setenv("RAG_SCORE_FLOOR", "0.999")
+    client = ReplyingClient(lambda ids: "never used")
+    code, out, err = ask_with(capsys, client, fake_embedder)
+    lines = out.splitlines()
+    assert (code, err) == (0, "")
+    assert lines[0] == "NOT_IN_CONTEXT"
+    assert "class: declined" in lines and "model called: no" in lines
+    assert client.calls == []
+
+
+@pytest.mark.parametrize(
+    ("make", "answer_class"),
+    [
+        (lambda ids: "It is fixed in 2.4.1.", "uncited"),
+        (lambda ids: "", "uncited"),
+        (lambda ids: "Fixed in 9.9.9 [GHSA-zzzz-9999-0009#0-deadbeef].", "invalid_citation"),
+        (lambda ids: f"Fixed [{ids[0]}] and [{ids[0][:-8]}0badc0de].", "invalid_citation"),
+    ],
+)
+def test_ask_an_unsupported_reply_is_exit_1_and_says_so(
+    capsys, ready, fake_embedder, make, answer_class
+):
+    client = ReplyingClient(make)
+    code, out, err = ask_with(capsys, client, fake_embedder)
+    lines = out.splitlines()
+    assert (code, err) == (1, "")
+    assert f"class: {answer_class}" in lines
+    assert "not a supported answer" in lines
+    assert not any(line.startswith("cited: ") for line in lines)
+    text = make([match[0] for match in client.sent])
+    assert lines[0] == (text or "(no text)")
+
+
+def test_ask_names_the_citations_that_were_not_sent(capsys, ready, fake_embedder):
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}] [GHSA-zzzz-9999-0009#0-deadbeef].")
+    _, out, _ = ask_with(capsys, client, fake_embedder)
+    assert "not sent: GHSA-zzzz-9999-0009#0-deadbeef" in out.splitlines()
+    assert sum(1 for line in out.splitlines() if line.startswith("not sent: ")) == 1
+
+
+def test_ask_refused_is_exit_1(capsys, ready, fake_embedder):
+    from foundations.errors import ModelRefused
+
+    client = ReplyingClient(error=ModelRefused(input_tokens=77, output_tokens=3, attempts=1))
+    code, out, err = ask_with(capsys, client, fake_embedder)
+    lines = out.splitlines()
+    assert (code, err) == (1, "")
+    assert "class: refused" in lines and "not a supported answer" in lines
+    assert "input tokens: 77" in lines and "output tokens: 3" in lines
+
+
+def test_ask_replaces_control_characters_in_the_model_text(capsys, ready, fake_embedder):
+    client = ReplyingClient(lambda ids: f"Fixed\x1b[2J in\x07 2.4.1 [{ids[0]}].\nSecond\tline.")
+    code, out, _ = ask_with(capsys, client, fake_embedder)
+    assert code == 0
+    assert "\x1b" not in out and "\x07" not in out
+    assert out.splitlines()[0].startswith("Fixed?[2J in? 2.4.1 [")
+    assert out.splitlines()[1] == "Second\tline."
+
+
+def test_ask_without_a_credential_is_exit_2_before_any_search(capsys, built, monkeypatch):
+    import ragpipe.cli as cli
+
+    def no_model(name):
+        raise AssertionError("a local model was loaded")
+
+    monkeypatch.setattr(cli, "FastembedEmbedder", no_model)
+    monkeypatch.setattr(cli, "FastembedReranker", no_model)
+    code, out, err = run(capsys, ["ask", ASK])
+    assert code == 2 and out == ""
+    assert err.startswith("ragpipe: ") and err.count("\n") == 1
+    assert "ANTHROPIC_API_KEY" in err and "AssertionError" not in err
+
+
+def test_ask_with_a_credential_makes_the_real_client_from_the_settings(
+    capsys, ready, fake_embedder, monkeypatch
+):
+    import ragpipe.cli as cli
+
+    made = []
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+
+    def factory(settings):
+        made.append(settings)
+        return client
+
+    monkeypatch.setattr(cli, "ClaudeClient", factory)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-real-key")
+    monkeypatch.setenv("RAG_MODEL", "some-model")
+    monkeypatch.setenv("RAG_RERANK", "off")
+    code, out, err = run(capsys, ["ask", ASK], embedder=fake_embedder)
+    assert code == 0 and len(made) == 1
+    assert made[0].model == "some-model" and made[0].effort == "low"
+    assert made[0].anthropic_api_key.get_secret_value() == "not-a-real-key"
+    assert "not-a-real-key" not in out + err
+
+
+def test_ask_with_no_index_is_exit_2_and_calls_nothing(capsys, env, fake_embedder):
+    client = ReplyingClient(lambda ids: "x")
+    code, out, err = ask_with(capsys, client, fake_embedder)
+    assert code == 2 and out == ""
+    assert "make rag-build" in err and err.count("\n") == 1
+    assert client.calls == []
+
+
+def test_ask_with_another_embedder_is_a_mismatch(capsys, ready):
+    client = ReplyingClient(lambda ids: "x")
+    code, out, err = ask_with(capsys, client, FakeEmbedder(dimension=32))
+    assert code == 2 and out == ""
+    assert "embedding_model" in err and err.count("\n") == 1
+    assert client.calls == []
+
+
+@pytest.mark.parametrize("question", ["", "  ", "word " * 300])
+def test_ask_a_bad_question_is_exit_2_and_calls_nothing(capsys, ready, fake_embedder, question):
+    client = ReplyingClient(lambda ids: "x")
+    code, out, err = ask_with(capsys, client, fake_embedder, question=question)
+    assert code == 2 and out == ""
+    assert err.startswith("ragpipe: the question ") and err.count("\n") == 1
+    assert "word word" not in err and client.calls == []
+
+
+@pytest.mark.parametrize("name", ["UpstreamError", "UpstreamTimeout", "UpstreamRejected"])
+def test_ask_an_upstream_error_is_exit_2_one_line_no_traceback(capsys, ready, fake_embedder, name):
+    import foundations.errors as errors
+
+    error = getattr(errors, name)(attempts=3)
+    code, out, err = ask_with(capsys, ReplyingClient(error=error), fake_embedder)
+    assert code == 2 and out == ""
+    assert err == f"ragpipe: {error.message}\n"
+    assert "Traceback" not in err
+
+
+def test_ask_a_failing_reranker_is_exit_2_and_calls_no_model(capsys, ready, fake_embedder):
+    class Broken:
+        name = "broken"
+
+        def scores(self, question, texts):
+            raise OSError("secret detail")
+
+    client = ReplyingClient(lambda ids: "x")
+    code, out, err = ask_with(capsys, client, fake_embedder, reranker=Broken())
+    assert code == 2 and out == ""
+    assert "OSError" in err and "secret detail" not in err and err.count("\n") == 1
+    assert client.calls == []
+
+
+def test_ask_reranks_the_candidates_when_rerank_is_on(capsys, ready, fake_embedder):
+    reranker = CountingReranker()
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+    code, _, _ = ask_with(capsys, client, fake_embedder, reranker=reranker)
+    assert code == 0 and reranker.calls == 1 and len(client.sent) == 5
+
+
+def test_rerank_off_never_asks_the_reranker(capsys, ready, fake_embedder, monkeypatch):
+    import ragpipe.cli as cli
+
+    def no_model(name):
+        raise AssertionError("the reranker model was loaded")
+
+    monkeypatch.setattr(cli, "FastembedReranker", no_model)
+    monkeypatch.setenv("RAG_RERANK", "off")
+    reranker = CountingReranker()
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+    assert ask_with(capsys, client, fake_embedder, reranker=reranker)[0] == 0
+    assert reranker.calls == 0
+    assert run(capsys, ["ask", ASK], embedder=fake_embedder, client=client)[0] == 0
+
+
+def test_rerank_on_makes_the_real_reranker_from_the_configured_model(
+    capsys, ready, fake_embedder, monkeypatch
+):
+    import ragpipe.cli as cli
+
+    made = []
+    reranker = CountingReranker()
+
+    def factory(name):
+        made.append(name)
+        return reranker
+
+    monkeypatch.setattr(cli, "FastembedReranker", factory)
+    monkeypatch.setenv("RAG_RERANKER_MODEL", "some/reranker")
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+    assert run(capsys, ["ask", ASK], embedder=fake_embedder, client=client)[0] == 0
+    assert made == ["some/reranker"] and reranker.calls == 1
+
+
+def test_ask_takes_a_filter(capsys, ready, fake_embedder):
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+    code, _, _ = ask_with(capsys, client, fake_embedder, "--filter", f"doc_id={ZETA}")
+    assert code == 0 and client.sent
+    assert {document for _, document, _ in client.sent} == {ZETA}
+    code, out, _ = ask_with(capsys, client, fake_embedder, "--filter", "severity=none")
+    assert code == 0 and "model called: no" in out
+    code, _, err = ask_with(capsys, client, fake_embedder, "--filter", "title=x")
+    assert code == 2 and "severity, ecosystem, doc_id" in err
+
+
+@pytest.mark.parametrize("options", [["--k", "3"], ["--strategy", "fixed"], ["another question"]])
+def test_an_ask_usage_error_is_exit_2(capsys, ready, fake_embedder, options):
+    client = ReplyingClient(lambda ids: "x")
+    code, out, err = ask_with(capsys, client, fake_embedder, *options)
+    assert code == 2 and out == "" and err.count("\n") == 1 and client.calls == []
+
+
+def test_the_ask_function_returns_the_answer(rag_settings, fake_embedder):
+    from ragpipe.answer import Answer
+    from ragpipe.errors import IndexNotBuiltError
+    from ragpipe.pipeline import ask
+
+    settings = rag_settings.model_copy(update={"score_floor": 0.0})
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[1]}].")
+    with pytest.raises(IndexNotBuiltError):
+        ask(settings, ASK, embedder=fake_embedder, reranker=None, client=client)
+    build_index(settings, fake_embedder)
+    result = ask(settings, ASK, embedder=fake_embedder, reranker=None, client=client)
+    assert isinstance(result, Answer)
+    assert result.answer_class == "supported" and len(result.sent_ids) == 5
+    assert result.citations == (result.sent_ids[1],)
+
+    fixed = settings.model_copy(update={"chunk_strategy": "fixed"})
+    with pytest.raises(IndexNotBuiltError):
+        ask(fixed, ASK, embedder=fake_embedder, reranker=None, client=client)
+
+
+def test_a_missing_reranking_library_is_exit_2_and_names_the_group(
+    capsys, ready, fake_embedder, monkeypatch
+):
+    import ragpipe.cli as cli
+
+    def no_library(name):
+        raise ModuleNotFoundError("No module named 'fastembed'")
+
+    monkeypatch.setattr(cli, "FastembedReranker", no_library)
+    client = ReplyingClient(lambda ids: "x")
+    code, out, err = run(capsys, ["ask", ASK], embedder=fake_embedder, client=client)
+    assert code == 2 and out == "" and "exercises" in err and client.calls == []
+
+
+def test_ask_refuses_a_bad_question_and_a_missing_index_before_a_local_model_is_loaded(
+    capsys, env, fake_embedder
+):
+    """No embedder is passed in: loading the real one would trip the guard of this file."""
+    client = ReplyingClient(lambda ids: "x")
+    code, _, err = run(capsys, ["ask", ASK], client=client)
+    assert code == 2 and "make rag-build" in err and "section.db" in err
+    assert run(capsys, ["build"], embedder=fake_embedder)[0] == 0
+    code, _, err = run(capsys, ["ask", "   "], client=client)
+    assert code == 2 and err == "ragpipe: the question is blank\n"
+    assert client.calls == []
+
+
+def test_the_ask_function_does_not_rerank_when_rerank_is_off(rag_settings, fake_embedder):
+    from ragpipe.pipeline import ask
+
+    build_index(rag_settings, fake_embedder)
+    client = ReplyingClient(lambda ids: f"Fixed [{ids[0]}].")
+    off = rag_settings.model_copy(update={"score_floor": 0.0, "rerank": "off"})
+    reranker = CountingReranker()
+    ask(off, ASK, embedder=fake_embedder, reranker=reranker, client=client)
+    assert reranker.calls == 0
+    on = off.model_copy(update={"rerank": "on"})
+    ask(on, ASK, embedder=fake_embedder, reranker=reranker, client=client)
+    assert reranker.calls == 1

@@ -2,10 +2,13 @@
 
 `python -m ragpipe build [--strategy fixed|section] [--rebuild] [--allow-skipped]`
 `python -m ragpipe search "QUESTION" [--k N] [--filter FIELD=VALUE]...`
+`python -m ragpipe ask "QUESTION" [--filter FIELD=VALUE]...`
 
-Exit code 0 when the command did its work, 1 when a corpus file was skipped and `--allow-skipped`
-was not given (nothing is built), and 2 for a usage error, invalid settings or any error of the
-pipeline. A code 2 is always one line on standard error that starts with `ragpipe: `.
+Exit code 0 when the command did its work; for `ask` that is a supported answer or a decline.
+Exit code 1 when a corpus file was skipped and `--allow-skipped` was not given (nothing is
+built), and when `ask` got a reply that is not a supported answer. Exit code 2 for a usage error,
+invalid settings, a missing credential or any error of the pipeline or of the model provider. A
+code 2 is always one line on standard error that starts with `ragpipe: `.
 """
 
 import argparse
@@ -14,6 +17,10 @@ from collections.abc import Sequence
 
 from pydantic import ValidationError
 
+from foundations.errors import ServiceError
+from foundations.llm.base import ModelClient
+from foundations.llm.claude import ClaudeClient
+from ragpipe.answer import DECLINE, Answer
 from ragpipe.chunk import STRATEGIES
 from ragpipe.config import RagSettings
 from ragpipe.embed import Embedder, FastembedEmbedder
@@ -24,8 +31,9 @@ from ragpipe.errors import (
     RagError,
 )
 from ragpipe.parse import load_corpus
-from ragpipe.pipeline import build_index, index_path
-from ragpipe.search import check_question, search
+from ragpipe.pipeline import ask_with_hits, build_index, index_path
+from ragpipe.rerank import FastembedReranker, Reranker
+from ragpipe.search import Hit, check_question, search
 from ragpipe.store import FILTER_FIELDS, MAX_K, VectorIndex
 
 EXIT_OK = 0
@@ -93,6 +101,21 @@ def _parser() -> _Parser:
         metavar="FIELD=VALUE",
         help=f"keep only chunks with this value; the fields are {', '.join(FILTER_FIELDS)}",
     )
+
+    question = commands.add_parser(
+        "ask",
+        help="answer a question from the corpus, with cited sources",
+        description="Retrieve the nearest chunks, ask the model, and check the citations.",
+        allow_abbrev=False,
+    )
+    question.add_argument("question", help="the question, as one argument")
+    question.add_argument(
+        "--filter",
+        action="append",
+        default=[],
+        metavar="FIELD=VALUE",
+        help=f"search only chunks with this value; the fields are {', '.join(FILTER_FIELDS)}",
+    )
     return parser
 
 
@@ -111,6 +134,11 @@ def _settings() -> RagSettings:
 def _printable(text: str) -> str:
     """Text from a file name or a record, with anything that could drive a terminal replaced."""
     return "".join(char if char.isprintable() else "?" for char in text)
+
+
+def _model_text(text: str) -> str:
+    """The model's text: its lines and tabs are kept, anything else unprintable becomes `?`."""
+    return "".join(char if char.isprintable() or char in "\n\t" else "?" for char in text)
 
 
 def _embedder(settings: RagSettings, embedder: Embedder | None) -> Embedder:
@@ -165,6 +193,68 @@ def _search(arguments: argparse.Namespace, embedder: Embedder | None) -> int:
     return EXIT_OK
 
 
+def _report(result: Answer, hits: Sequence[Hit]) -> int:
+    """Print one answer. Only a supported answer is printed as an answer."""
+    if result.answer_class == "declined":
+        print(DECLINE)  # the reply itself may carry spaces or a full stop
+    else:
+        print(_model_text(result.text) if result.text else "(no text)")
+    print()
+    print(f"class: {result.answer_class}")
+    if result.answer_class == "supported":
+        by_id = {hit.chunk.id: hit.chunk for hit in hits}
+        for citation in result.citations:
+            chunk = by_id[citation]
+            section = _printable(chunk.section)
+            print(f"cited: {citation}\tdocument: {chunk.doc_id}\tsection: {section}")
+    elif result.answer_class == "declined":
+        print(f"model called: {'yes' if result.model_called else 'no'}")
+    else:
+        sent = set(result.sent_ids)
+        for citation in result.citations:
+            if citation not in sent:
+                print(f"not sent: {citation}")
+        print("not a supported answer")
+    print(f"input tokens: {result.input_tokens}")
+    print(f"output tokens: {result.output_tokens}")
+    return EXIT_OK if result.answer_class in ("supported", "declined") else EXIT_NOT_DONE
+
+
+def _ask(
+    arguments: argparse.Namespace,
+    embedder: Embedder | None,
+    reranker: Reranker | None,
+    client: ModelClient | None,
+) -> int:
+    settings = _settings()
+    # Everything that can be refused cheaply is refused before a model is loaded or called.
+    question = check_question(arguments.question, settings.max_question_chars)
+    chosen = _filter(arguments.filter)
+    if client is None:
+        if not settings.configured:
+            raise _Usage("no model credential: set ANTHROPIC_API_KEY (see .env.example)")
+        client = ClaudeClient(settings.model_settings())
+    path = index_path(settings, settings.chunk_strategy)
+    if not path.is_file():
+        raise IndexNotBuiltError(f"no index file {path.name}: build it with `make rag-build`")
+
+    embedder = _embedder(settings, embedder)
+    if settings.rerank == "off":
+        reranker = None
+    elif reranker is None:
+        try:
+            reranker = FastembedReranker(settings.reranker_model)
+        except ImportError:
+            raise _Usage(
+                "the reranking library is not installed: it is in the dependency group "
+                "`exercises` (use the `make rag-*` commands)"
+            ) from None
+    result, hits = ask_with_hits(
+        settings, question, embedder=embedder, reranker=reranker, client=client, filter=chosen
+    )
+    return _report(result, hits)
+
+
 def _build(arguments: argparse.Namespace, embedder: Embedder | None) -> int:
     settings = _settings()
     strategy = arguments.strategy or settings.chunk_strategy
@@ -200,14 +290,16 @@ def main(
     argv: Sequence[str] | None = None,
     *,
     embedder: Embedder | None = None,
-    reranker: object | None = None,
-    client: object | None = None,
+    reranker: Reranker | None = None,
+    client: ModelClient | None = None,
 ) -> int:
     """Run one command. The fakes of the tests are passed in; a real run passes nothing."""
     try:
         arguments = _parser().parse_args(argv)
         if arguments.command == "search":
             return _search(arguments, embedder)
+        if arguments.command == "ask":
+            return _ask(arguments, embedder, reranker, client)
         return _build(arguments, embedder)
     except SystemExit as stop:  # `--help` prints and stops
         return stop.code if isinstance(stop.code, int) else EXIT_ERROR
@@ -217,6 +309,8 @@ def main(
         line = f"{error}; `build --rebuild` replaces the index of this strategy"
     except RagError as error:
         line = str(error)
+    except ServiceError as error:
+        line = error.message  # fixed text per error code: nothing of the request is in it
     except Exception as error:  # noqa: BLE001 - the last line of defence of a command
         # The type only: the message of a foreign error is not ours to vouch for.
         line = f"the command stopped on an error of type {type(error).__name__}"
