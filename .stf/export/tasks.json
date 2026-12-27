@@ -2751,26 +2751,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T05:23:19Z",
     "effort": "medium",
     "execution_plan": "list the expected files of src/ragpipe/ from plan.md \"Components\" and assert each exists, so a missing file fails the test; parse each with `ast` and assert that none imports `pickle`, `marshal`, `shelve`, `dill`, `urllib`, `requests`, `httpx`, `socket` or `subprocess`, and that none calls `eval` or `exec`; the same import check without the network names for exercises/rag_recall.py and exercises/rag_answers.py; assert that exercises/rag_fetch_corpus.py is the only file of this spec that imports `urllib`",
     "local_id": "T037",
     "model_tier": "sonnet",
     "objective": "prove by a test that the pipeline loads no code from data and uses no network of its own (SC-005, NFR-003)",
     "ordinal": 37,
-    "output": null,
+    "output": "Added tests/ragpipe/test_rag_no_code_loading.py (22 tests). It lists the 16 files of src/ragpipe/ from plan.md \"Components\" and asserts the package holds exactly those and no nested module; parses each with ast and asserts none imports pickle, marshal, shelve, dill, urllib, requests, httpx, socket or subprocess and none calls eval or exec; applies the code-loading check to exercises/rag_recall.py and exercises/rag_answers.py; and asserts exercises/rag_fetch_corpus.py is the only file of this spec that imports urllib. Two tests check the two helpers on sample sources (every form of import, eval and exec). The code already existed, so the first run passed (22 passed); the test was then shown able to fail: with `import pickle` appended to keyword.py, `eval` appended to search.py and an extra file in the package, 3 failed; with tool.py moved away, 3 failed. All four changes were undone (git status shows only the new test). Final: `uv run pytest tests/ragpipe/test_rag_no_code_loading.py -q` 22 passed; `make lint` clean; `uv run pytest -q` 1940 passed.",
     "parallel": 1,
     "phase": "Phase 14: Polish",
     "requirements": [
       "FR-011"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": null,
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_no_code_loading.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_no_code_loading.py -q",
     "title": "Add the source checks in tests/ragpipe/test_rag_no_code_loading.py",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T05:23:19Z"
   },
   {
     "blocked_reason": null,

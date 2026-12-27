@@ -202,7 +202,7 @@ Notes for every task:
   - objective: keep the five notes, the hand-over note and their headings under test (SC-015, SC-017)
   - plan: parametrise over rag-parse-chunk, rag-index, rag-search-rerank, rag-answers and rag-measures with the four headings, and rag-handover with its four headings; assert each file exists under notes/ and holds each heading exactly once; do not change tests/test_notes.py or tests/agentloop/test_agent_notes.py
   - tests: `uv run pytest tests/ragpipe/test_rag_notes.py -q`
-- [ ] T037 [P] Add the source checks in tests/ragpipe/test_rag_no_code_loading.py (FR-011) {sonnet/medium}
+- [X] T037 [P] Add the source checks in tests/ragpipe/test_rag_no_code_loading.py (FR-011) {sonnet/medium}
   - objective: prove by a test that the pipeline loads no code from data and uses no network of its own (SC-005, NFR-003)
   - plan: list the expected files of src/ragpipe/ from plan.md "Components" and assert each exists, so a missing file fails the test; parse each with `ast` and assert that none imports `pickle`, `marshal`, `shelve`, `dill`, `urllib`, `requests`, `httpx`, `socket` or `subprocess`, and that none calls `eval` or `exec`; the same import check without the network names for exercises/rag_recall.py and exercises/rag_answers.py; assert that exercises/rag_fetch_corpus.py is the only file of this spec that imports `urllib`
   - tests: `uv run pytest tests/ragpipe/test_rag_no_code_loading.py -q`

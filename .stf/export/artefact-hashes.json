@@ -2294,5 +2294,13 @@
     "recorded_at": "2026-12-27T05:22:02Z",
     "seq": 3,
     "sha256": "17c2535d7b6c871904f3ac51dd9eda0a6e379544f8c253ba102398d76f132bb2"
+  },
+  {
+    "bytes": 4226,
+    "local_id": "T037",
+    "path": "tests/ragpipe/test_rag_no_code_loading.py",
+    "recorded_at": "2026-12-27T05:23:19Z",
+    "seq": 3,
+    "sha256": "1c72e00b4c96af13b84e4d919676bc5941c1d06948507b6cfc009cf9aefb3c1a"
   }
 ]
