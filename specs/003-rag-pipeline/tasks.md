@@ -206,7 +206,7 @@ Notes for every task:
   - objective: prove by a test that the pipeline loads no code from data and uses no network of its own (SC-005, NFR-003)
   - plan: list the expected files of src/ragpipe/ from plan.md "Components" and assert each exists, so a missing file fails the test; parse each with `ast` and assert that none imports `pickle`, `marshal`, `shelve`, `dill`, `urllib`, `requests`, `httpx`, `socket` or `subprocess`, and that none calls `eval` or `exec`; the same import check without the network names for exercises/rag_recall.py and exercises/rag_answers.py; assert that exercises/rag_fetch_corpus.py is the only file of this spec that imports `urllib`
   - tests: `uv run pytest tests/ragpipe/test_rag_no_code_loading.py -q`
-- [ ] T038 Add the spec 003 section in README.md (FR-030) {sonnet/medium}
+- [X] T038 Add the spec 003 section in README.md (FR-030) {sonnet/medium}
   - objective: state the commands to test, build, ask and measure, and what each needs, so that a stranger can run them
   - plan: update the status line and the table row of spec 003; add "Spec 003: run it" with `make test`, `make rag-build`, `make rag-ask`, `make rag-recall` and `make rag-answers`, which of them download a model, which is billed, that all four read the `RAG_` settings from `.env` when it exists, where the results go, and the note of research.md R-03 on Python builds without loadable SQLite extensions; state the measured figures only from the result files
   - tests: `grep -q "^## Spec 003: run it" README.md && for t in rag-build rag-ask rag-recall rag-answers; do grep -q "make $t" README.md || exit 1; done && uv run pytest -q`

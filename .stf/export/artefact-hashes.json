@@ -2358,5 +2358,13 @@
     "recorded_at": "2026-12-27T05:23:19Z",
     "seq": 3,
     "sha256": "1c72e00b4c96af13b84e4d919676bc5941c1d06948507b6cfc009cf9aefb3c1a"
+  },
+  {
+    "bytes": 12230,
+    "local_id": "T038",
+    "path": "README.md",
+    "recorded_at": "2026-12-27T21:17:50Z",
+    "seq": 3,
+    "sha256": "ae539313a1b8b921c36c2070b47ce80fa6177a04ae8856d61cf8857a7a7ca157"
   }
 ]
