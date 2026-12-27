@@ -463,3 +463,8 @@
 {"at":"2026-12-27T21:13:01Z","id":463,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T033: pending → in_progress"}
 {"at":"2026-12-27T21:14:17Z","id":464,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T032 done (1 artefact(s) hashed)"}
 {"at":"2026-12-27T21:14:21Z","id":465,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T033 done (1 artefact(s) hashed)"}
+{"at":"2026-12-27T21:14:36Z","id":466,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 11: US9 Measure answers on the harder question set: complete (5/5 done; tests passed via `uv run pytest -q (1940 passed); make lint`; commit b94fd59da270) — T029 to T033 done. The live run was made once with the user's agreement."}
+{"at":"2026-12-27T21:16:13Z","id":467,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T035: pending → in_progress"}
+{"at":"2026-12-27T21:16:13Z","id":468,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T036: pending → in_progress"}
+{"at":"2026-12-27T21:16:19Z","id":469,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T035 done (1 artefact(s) hashed)"}
+{"at":"2026-12-27T21:16:23Z","id":470,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T036 done (1 artefact(s) hashed)"}

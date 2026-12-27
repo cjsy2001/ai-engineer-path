@@ -2336,6 +2336,22 @@
     "sha256": "17c2535d7b6c871904f3ac51dd9eda0a6e379544f8c253ba102398d76f132bb2"
   },
   {
+    "bytes": 8469,
+    "local_id": "T035",
+    "path": "notes/rag-handover.md",
+    "recorded_at": "2026-12-27T21:16:19Z",
+    "seq": 3,
+    "sha256": "208aaea1e31b7888066105db267e8cee39cb7135e7ff40c1a28ded150a143e0c"
+  },
+  {
+    "bytes": 1132,
+    "local_id": "T036",
+    "path": "tests/ragpipe/test_rag_notes.py",
+    "recorded_at": "2026-12-27T21:16:23Z",
+    "seq": 3,
+    "sha256": "c58833199c64a078603a6ab1a523157053505443e033baab7c0cce8b493b4555"
+  },
+  {
     "bytes": 4226,
     "local_id": "T037",
     "path": "tests/ragpipe/test_rag_no_code_loading.py",

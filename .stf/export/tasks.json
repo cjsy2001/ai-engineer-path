@@ -2704,50 +2704,50 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T21:16:19Z",
     "effort": "medium",
     "execution_plan": "write the headings What to carry over, Settings that worked, What did not work and Open points for the lab, from the five notes and the two result files: the two measures and the rules that kept the sets able to fail, the citation check and its classes, the measured settings with their figures, what failed or made no difference, and what the lab must decide for its own corpus and stack; state that nothing in cjsy2001/llm-landing-lab was changed",
     "local_id": "T035",
     "model_tier": "sonnet",
     "objective": "tell the lab's own spec what to carry over from this pipeline, without changing the lab repo (D-022)",
     "ordinal": 35,
-    "output": null,
+    "output": "Wrote notes/rag-handover.md with the four headings, from the five notes and the two result files: what to carry over (the two measures, the loader rules that keep a set able to fail, the four kinds of question, the citation check and its classes, the injection tests, the read-only search tool, breaking code on purpose), the measured settings with their figures, what did not work (the two prompts not told apart, the floor that stopped nothing, supported is not correct, section chunks, vector search on exact ids, AV-06 and AV-09 not met), and eleven open points for the lab. It states that nothing in cjsy2001/llm-landing-lab was changed (D-022); no command of this session touched that repo. One sentence on the near-miss rule was corrected against src/ragpipe/testsets.py before capture. Check: the heading loop exited 0 (each heading exactly once).",
     "parallel": 0,
     "phase": "Phase 13: US11 Apply the result in the capstone",
     "requirements": [
       "FR-034"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US11",
-    "tests_command": "`for h in \"## What to carry over\" \"## Settings that worked\" \"## What did not work\" \"## Open points for the lab\"; do test \"$(grep -c \"^$h$\" notes/rag-handover.md)\" = 1 || exit 1; done`",
+    "tests_command": "for h in \"## What to carry over\" \"## Settings that worked\" \"## What did not work\" \"## Open points for the lab\"; do test \"$(grep -c \"^$h$\" notes/rag-handover.md)\" = 1 || exit 1; done",
     "title": "Write the hand-over note in notes/rag-handover.md",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T21:16:19Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T21:16:23Z",
     "effort": "low",
     "execution_plan": "parametrise over rag-parse-chunk, rag-index, rag-search-rerank, rag-answers and rag-measures with the four headings, and rag-handover with its four headings; assert each file exists under notes/ and holds each heading exactly once; do not change tests/test_notes.py or tests/agentloop/test_agent_notes.py",
     "local_id": "T036",
     "model_tier": "haiku",
     "objective": "keep the five notes, the hand-over note and their headings under test (SC-015, SC-017)",
     "ordinal": 36,
-    "output": null,
+    "output": "Added tests/ragpipe/test_rag_notes.py: one parametrised test over six notes (rag-parse-chunk, rag-index, rag-search-rerank, rag-answers, rag-measures with Result / What went wrong / How it was found / What the fix changed; rag-handover with its own four headings), asserting the file exists under notes/ and holds each heading exactly once. Seen failing first: 1 failed, 5 passed while notes/rag-handover.md did not exist (rag-handover.md is missing). After the note was written: uv run pytest tests/ragpipe/test_rag_notes.py -q -> 6 passed. Whole suite: uv run pytest -q -> 1946 passed; make lint clean (175 files). tests/test_notes.py and tests/agentloop/test_agent_notes.py are unchanged (git diff --quiet HEAD on both exited 0).",
     "parallel": 1,
     "phase": "Phase 14: Polish",
     "requirements": [
       "FR-033",
       "FR-034"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": null,
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_notes.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_notes.py -q",
     "title": "Add the notes test in tests/ragpipe/test_rag_notes.py",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T21:16:23Z"
   },
   {
     "blocked_reason": null,

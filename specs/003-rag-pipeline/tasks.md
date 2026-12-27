@@ -191,14 +191,14 @@ Notes for every task:
 
 ## Phase 13: US11 Apply the result in the capstone
 
-- [ ] T035 [US11] Write the hand-over note in notes/rag-handover.md (FR-034) {sonnet/medium}
+- [X] T035 [US11] Write the hand-over note in notes/rag-handover.md (FR-034) {sonnet/medium}
   - objective: tell the lab's own spec what to carry over from this pipeline, without changing the lab repo (D-022)
   - plan: write the headings What to carry over, Settings that worked, What did not work and Open points for the lab, from the five notes and the two result files: the two measures and the rules that kept the sets able to fail, the citation check and its classes, the measured settings with their figures, what failed or made no difference, and what the lab must decide for its own corpus and stack; state that nothing in cjsy2001/llm-landing-lab was changed
   - tests: `for h in "## What to carry over" "## Settings that worked" "## What did not work" "## Open points for the lab"; do test "$(grep -c "^$h$" notes/rag-handover.md)" = 1 || exit 1; done`
 
 ## Phase 14: Polish
 
-- [ ] T036 [P] Add the notes test in tests/ragpipe/test_rag_notes.py (FR-033, FR-034) {haiku/low}
+- [X] T036 [P] Add the notes test in tests/ragpipe/test_rag_notes.py (FR-033, FR-034) {haiku/low}
   - objective: keep the five notes, the hand-over note and their headings under test (SC-015, SC-017)
   - plan: parametrise over rag-parse-chunk, rag-index, rag-search-rerank, rag-answers and rag-measures with the four headings, and rag-handover with its four headings; assert each file exists under notes/ and holds each heading exactly once; do not change tests/test_notes.py or tests/agentloop/test_agent_notes.py
   - tests: `uv run pytest tests/ragpipe/test_rag_notes.py -q`
