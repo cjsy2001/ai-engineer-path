@@ -109,7 +109,7 @@ Notes for every task:
 
 ## Phase 7: US5 Rerank the candidates
 
-- [ ] T019 [US5] Implement reranking in src/ragpipe/rerank.py and retrieve in src/ragpipe/pipeline.py with tests/ragpipe/test_rag_rerank.py (FR-016, FR-017) {sonnet/high}
+- [X] T019 [US5] Implement reranking in src/ragpipe/rerank.py and retrieve in src/ragpipe/pipeline.py with tests/ragpipe/test_rag_rerank.py (FR-016, FR-017) {sonnet/high}
   - objective: reorder the candidates by a second model behind one interface, and never add a chunk or hide a failure (SC-007)
   - plan: the Protocol, FakeReranker, FastembedReranker (imports `fastembed` inside its constructor) and `rerank(reranker, question, hits, n)` as in data-model.md "Reranker"; `retrieve(settings, index, embedder, reranker, question, filter=None) -> list[Hit]` runs search with `k` and rerank with `n`; tests cover the top `n` order by rerank score, ties by chunk id, the result being a subset of the candidates, `reranker=None` keeping the search order, fewer candidates than `n`, RerankError for a wrong count, for a NaN and for a reranker that raises, and that `import ragpipe.rerank` does not import `fastembed`
   - tests: `uv run pytest tests/ragpipe/test_rag_rerank.py -q`

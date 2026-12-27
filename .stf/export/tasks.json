@@ -2327,27 +2327,27 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T04:19:05Z",
     "effort": "high",
     "execution_plan": "the Protocol, FakeReranker, FastembedReranker (imports `fastembed` inside its constructor) and `rerank(reranker, question, hits, n)` as in data-model.md \"Reranker\"; `retrieve(settings, index, embedder, reranker, question, filter=None) -> list[Hit]` runs search with `k` and rerank with `n`; tests cover the top `n` order by rerank score, ties by chunk id, the result being a subset of the candidates, `reranker=None` keeping the search order, fewer candidates than `n`, RerankError for a wrong count, for a NaN and for a reranker that raises, and that `import ragpipe.rerank` does not import `fastembed`",
     "local_id": "T019",
     "model_tier": "sonnet",
     "objective": "reorder the candidates by a second model behind one interface, and never add a chunk or hide a failure (SC-007)",
     "ordinal": 19,
-    "output": null,
+    "output": "Added src/ragpipe/rerank.py (the Reranker Protocol, FakeReranker, FastembedReranker which imports fastembed inside its constructor, and rerank(reranker, question, hits, n)) and retrieve(settings, index, embedder, reranker, question, filter=None) in src/ragpipe/pipeline.py (search with search_k, rerank with rerank_n; the question is checked and stripped first). rerank sets rerank_score on copies of the hits, orders by it descending then chunk id, keeps the search score, and returns the first n; reranker=None returns the first n in search order; a reranker that raises (RerankError names the type only, the cause is chained), a wrong count, and a score that is NaN, infinite, a bool or text all raise RerankError and nothing is returned. Tests first: collection failed (no module ragpipe.rerank); after, uv run pytest tests/ragpipe/test_rag_rerank.py -q gives 41 passed (40 on the first run of the code, plus one added for the stripped question). Whole suite 1658 passed; make lint clean. Mutation check: 24 single changes to rerank.py and pipeline.py, all 24 failed a test. The real reranker model was not loaded in this task (no download); its wrapper is tested against a stand-in module. RAG_RERANK on/off is not read here: the caller passes reranker=None for off (T021).",
     "parallel": 0,
     "phase": "Phase 7: US5 Rerank the candidates",
     "requirements": [
       "FR-016",
       "FR-017"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US5",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_rerank.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_rerank.py -q",
     "title": "Implement reranking in src/ragpipe/rerank.py and retrieve in src/ragpipe/pipeline.py with tests/ragpipe/test_rag_rerank.py",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T04:19:05Z"
   },
   {
     "blocked_reason": null,

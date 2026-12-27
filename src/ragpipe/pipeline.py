@@ -1,5 +1,6 @@
 """The stages in order (plan.md "Components"). This module holds no logic of its own stage."""
 
+from collections.abc import Mapping
 from pathlib import Path
 
 from ragpipe.chunk import STRATEGIES, chunk_document
@@ -7,6 +8,8 @@ from ragpipe.config import RagSettings
 from ragpipe.embed import Embedder
 from ragpipe.errors import IndexCorruptError
 from ragpipe.parse import SkippedFile, load_corpus
+from ragpipe.rerank import Reranker, rerank
+from ragpipe.search import Hit, check_question, search
 from ragpipe.store import BuildReport, VectorIndex
 
 
@@ -50,3 +53,24 @@ def build_index(
     with index:
         report = index.sync(chunks, embedder, strategy=strategy, size=size, overlap=overlap)
     return report, skipped
+
+
+def retrieve(
+    settings: RagSettings,
+    index: VectorIndex,
+    embedder: Embedder,
+    reranker: Reranker | None,
+    question: str,
+    filter: Mapping[str, str] | None = None,  # noqa: A002 - the name of the data model
+) -> list[Hit]:
+    """Search `search_k` candidates, then keep the `rerank_n` best. No reranker: search order."""
+    question = check_question(question, settings.max_question_chars)
+    candidates = search(
+        index,
+        embedder,
+        question,
+        settings.search_k,
+        filter,
+        max_question_chars=settings.max_question_chars,
+    )
+    return rerank(reranker, question, candidates, settings.rerank_n)

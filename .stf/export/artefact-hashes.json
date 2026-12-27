@@ -2062,5 +2062,29 @@
     "recorded_at": "2026-12-27T04:15:57Z",
     "seq": 3,
     "sha256": "421959022d234548027f70e474579821366e11ae221e7574836afa26c09bb97f"
+  },
+  {
+    "bytes": 2905,
+    "local_id": "T019",
+    "path": "src/ragpipe/pipeline.py",
+    "recorded_at": "2026-12-27T04:19:05Z",
+    "seq": 3,
+    "sha256": "e2beb9c4e383650090f0d92b7e8c2c9ad6c134b7f8f7468f0d6e0e3ed113776d"
+  },
+  {
+    "bytes": 3804,
+    "local_id": "T019",
+    "path": "src/ragpipe/rerank.py",
+    "recorded_at": "2026-12-27T04:19:05Z",
+    "seq": 3,
+    "sha256": "e2cc0e81b8704562f4eddd95d3cc4fcaaf13fe61d2cc0ad1eebc44c32886616e"
+  },
+  {
+    "bytes": 12492,
+    "local_id": "T019",
+    "path": "tests/ragpipe/test_rag_rerank.py",
+    "recorded_at": "2026-12-27T04:19:05Z",
+    "seq": 3,
+    "sha256": "b717a0efa9dd0c4a2752197215aa47376340b112173b47478e7a481a223502f3"
   }
 ]

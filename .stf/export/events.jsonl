@@ -422,3 +422,6 @@
 {"at":"2026-12-27T04:13:41Z","id":422,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T017 done (4 artefact(s) hashed)"}
 {"at":"2026-12-27T04:15:51Z","id":423,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T018: pending → in_progress"}
 {"at":"2026-12-27T04:15:57Z","id":424,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T018 done (2 artefact(s) hashed)"}
+{"at":"2026-12-27T04:16:05Z","id":425,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 6: US4 Search by meaning, with a filter: complete (2/2 done; tests passed via `uv run pytest -q && make lint`; commit 14c4f8cba773) — 1617 passed, lint clean. T017 search and its command, T018 keyword baseline."}
+{"at":"2026-12-27T04:18:58Z","id":426,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T019: pending → in_progress"}
+{"at":"2026-12-27T04:19:05Z","id":427,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T019 done (3 artefact(s) hashed)"}
