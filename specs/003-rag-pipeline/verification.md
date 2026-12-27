@@ -107,3 +107,43 @@ Observed: holds. closed_book answered all 8 memory_tempting questions and 2 of t
 Assumption: one answer measure costs under USD 1.00 (A-008). Checked by T031 on 2026-12-27 on the same file.
 
 Observed: USD 0.6430 for 96 calls (118,115 input and 8,528 output tokens at USD 4 and 20 per million), under the ceiling of USD 1.00; the script did not stop early. By condition: closed_book 0.1165, context_baseline 0.2607, context_grounded 0.2658. A context call sent about 1,750 input tokens on average, a closed_book call about 190.
+
+# Final review
+
+Reviewed by T039 on 2026-12-27, on branch `feat/003-rag-pipeline` at commit `c9a926b`, 20 commits ahead of `origin/main`. Every figure is from a command of that session, or from the two result files written by the one run of each measure.
+
+Gates, run with no credential in the shell and after `.ruff_cache` was removed:
+
+- `make install && make lint && timeout 60 make test`: exit 0; lint "All checks passed", 175 files formatted; 1,946 tests passed in 27.02 seconds.
+- `uv run pytest tests/ragpipe --collect-only -q`: 857 tests belong to this spec, in 23 files; `uv run pytest tests/ragpipe -q`: 857 passed.
+- `make gitleaks` (v8.30.1, the repo's config): 75 commits scanned, "no leaks found", exit 0.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| SC-001 | met | the gates above; 857 tests of this spec (at least 40 asked); the tests use a fake embedder and a scripted model, and a guard fixture fails a test that would build a real model |
+| SC-002 | met | `tests/ragpipe/test_rag_parse.py`, 44 passed: a record parses to a document, a bad file is reported by name, and the three link cases are refused with no outside file opened |
+| SC-003 | met | `tests/ragpipe/test_rag_chunk.py`, 53 passed |
+| SC-004 | met | `tests/ragpipe/test_rag_store.py` (121 passed) and `test_rag_cli.py` (126 passed): a second build embeds nothing; a changed and a removed document replace and remove only their chunks. On the real corpus: 0 added, 2,434 kept (AV-06) |
+| SC-005 | met | `test_rag_store.py` (a differing model, dimension or format version is refused by name) and `test_rag_no_code_loading.py`, 22 passed |
+| SC-006 | met | `tests/ragpipe/test_rag_search.py`, 33 passed |
+| SC-007 | met | `tests/ragpipe/test_rag_rerank.py`, 41 passed |
+| SC-008 | met | `tests/ragpipe/test_rag_answer.py` (74 passed) and `test_rag_cli.py` |
+| SC-009 | met | `tests/ragpipe/test_rag_injection.py`, 15 passed |
+| SC-010 | met | `results/rag_recall.json`: 44 questions, six rows, best recall at 5 of 0.9773 (fixed, keyword); see `## SC-010` |
+| SC-011 | met | `results/rag_answers.json`: 32 questions, three conditions, `not_run` 0, `errors` 0; grounded prompt 8 of 8 answerable correct, 10 `supported` and 22 `declined`; see `## SC-011` |
+| SC-012 | met | closed_book has 10 unsupported answers on the memory-tempting and near-miss questions; grounded 2 of 24, baseline 2 of 24. The two prompts are not told apart by this set; see `## SC-012` |
+| SC-013 | met | one live question: exit 0, `supported`, one cited chunk with its document id; see `## SC-013` |
+| SC-014 | met | `tests/ragpipe/test_rag_tool.py`, 21 passed; `git diff origin/main -- src/agentloop` is empty |
+| SC-015 | met | `tests/ragpipe/test_rag_notes.py`, 6 passed (five notes with the four headings) |
+| SC-016 | open | `make gitleaks` exit 0; no RAG or agent framework in `pyproject.toml` or `uv.lock` (grep, and `test_rag_no_framework.py`, 19 passed); `.rag/` is gitignored and `git ls-files .rag` is empty. The CI run of the pull request is not yet observed: the branch is not pushed and no pull request is open |
+| SC-017 | met | `notes/rag-handover.md` exists; the same test holds its four headings |
+
+Review of `git diff origin/main` after `git fetch` (403 files, of which 319 under `data/corpus/`):
+
+- No file changed under `src/foundations/`, `src/agentloop/`, `tests/agentloop/`, `tests/test_*.py`, `data/advisories/` or `.github/workflows/`.
+- `continue-on-error` occurs only in the text of this spec's tasks, never in a workflow.
+- No credential. The lines that match a key pattern are the text of one advisory in the corpus (about keys in trace metadata, with `"..."` as the value) and the settings code that reads the variable.
+- No file under `.rag/` is tracked.
+- No decision was recorded during implementation. The two amendments recorded after the first analysis (the floor is checked on the kept hits, closed book always calls the model, the loader checks the sets) were checked against the code: `closed_book` sends no hits and made 32 model calls, and no file speaks of a check by a person.
+
+Assumptions: AV-01, AV-03, AV-04, AV-05, AV-07, AV-08 and AV-10 hold. AV-06 (build time) and AV-09 (pinned model revision) are recorded as not met, with what was measured. AV-02 (the CI runner's Python can load the `vec0` extension) waits for the first CI run of the pull request.

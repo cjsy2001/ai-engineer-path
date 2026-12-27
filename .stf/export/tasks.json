@@ -2812,10 +2812,10 @@
     ],
     "run_key": null,
     "seq": 3,
-    "status": "pending",
+    "status": "in_progress",
     "story": null,
     "tests_command": "`rm -rf .ruff_cache && make install && make lint && timeout 60 make test && test \"$(uv run pytest tests/ragpipe --collect-only -q | grep -c '::')\" -ge 40 && make gitleaks && grep -q \"^# Final review\" specs/003-rag-pipeline/verification.md && grep -A6 \"^## AV-02$\" specs/003-rag-pipeline/verification.md | grep -q \"^Observed:\" && test -z \"$(git ls-files .rag)\"`",
     "title": "Review the branch against the spec and run the final gates",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-27T21:19:48Z"
   }
 ]
