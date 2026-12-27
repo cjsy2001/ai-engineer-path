@@ -2278,5 +2278,21 @@
     "recorded_at": "2026-12-27T05:17:27Z",
     "seq": 3,
     "sha256": "b37263f7c7337a7c710cc1fa20590fef9543648b3a27c2d14b675486cc0ad363"
+  },
+  {
+    "bytes": 4371,
+    "local_id": "T034",
+    "path": "src/ragpipe/tool.py",
+    "recorded_at": "2026-12-27T05:22:02Z",
+    "seq": 3,
+    "sha256": "76b39936d405460f412ca26edef717927d339d878f12de8fac690e335ef424de"
+  },
+  {
+    "bytes": 14832,
+    "local_id": "T034",
+    "path": "tests/ragpipe/test_rag_tool.py",
+    "recorded_at": "2026-12-27T05:22:02Z",
+    "seq": 3,
+    "sha256": "17c2535d7b6c871904f3ac51dd9eda0a6e379544f8c253ba102398d76f132bb2"
   }
 ]

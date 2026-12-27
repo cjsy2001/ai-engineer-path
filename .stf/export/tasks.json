@@ -2681,26 +2681,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T05:22:02Z",
     "effort": "high",
     "execution_plan": "`retrieval_tool(searcher, max_chars=8_000)` as in research.md R-13, dropping hits from the end until the JSON lines fit; tests register it in a ToolRegistry, assert the name `search_corpus`, `side_effect == \"read_only\"`, the input schema (`question`, `k` from 1 to 10, no other field), that `default_policy(registry)` allows it, that a call returns one JSON line per hit with `id`, `document`, `section`, `score` and `text`, that the handler makes no model call, that `k = 10` over chunks of 800 characters returns fewer than ten lines, each of them whole JSON, in at most 8,000 characters, and run `run_agent` with ScriptedModel calling the tool once and then answering: the tool result that reaches the model holds chunk ids of the fixture corpus, and an over-length question comes back as an error result while the run continues",
     "local_id": "T034",
     "model_tier": "sonnet",
     "objective": "make the search available to spec 002's loop as a read-only tool, with no change to src/agentloop/ (SC-014)",
     "ordinal": 34,
-    "output": null,
+    "output": "Added src/ragpipe/tool.py: retrieval_tool(searcher, max_chars=8_000) returns an agentloop Tool named search_corpus (read_only, not retryable, no path parameters) whose input model has question and k (1 to 10, default 5, extra forbidden, strict). The handler returns one JSON line per hit (id, document, section, score, text), drops hits from the end until the lines fit max_chars, makes no model call, and turns InvalidQuestionError into the tool's ordinary ToolError (the limit, no question text) and any other RagError into \"the search failed (<type>)\" with no path. index_searcher(settings, embedder, reranker=None) builds the searcher. Found while testing: the loop of spec 002 runs a handler in its own thread and a SQLite connection opened in another thread fails there (the first loop test got an error result), so the searcher opens the index inside each call instead of closing over an open index as R-13 words it; a test calls the searcher from another thread. Nothing under src/agentloop/ changed. Tests first: collection error with no module; then 15 of 18 passed, 3 failed (one wrong premise in a test's size parameter, two from the thread finding); after the fix 20 passed. Mutation check: 33 single changes, 30 caught at first; two assertions added (a text k, a result of exactly the limit); 32 caught, 1 equivalent (searching the candidates with no reranker gives the same k hits). Final: `uv run pytest tests/ragpipe/test_rag_tool.py -q && git diff --quiet HEAD -- src/agentloop` 21 passed and the diff is empty; `make lint` clean; `uv run pytest -q` 1918 passed.",
     "parallel": 0,
     "phase": "Phase 12: US10 The agent of spec 002 can search the corpus",
     "requirements": [
       "FR-031"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US10",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_tool.py -q && git diff --quiet HEAD -- src/agentloop`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_tool.py -q && git diff --quiet HEAD -- src/agentloop",
     "title": "Implement the retrieval tool in src/ragpipe/tool.py with tests/ragpipe/test_rag_tool.py",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-27T05:22:02Z"
   },
   {
     "blocked_reason": null,

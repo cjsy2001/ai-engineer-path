@@ -184,7 +184,7 @@ Notes for every task:
 
 ## Phase 12: US10 The agent of spec 002 can search the corpus
 
-- [ ] T034 [US10] Implement the retrieval tool in src/ragpipe/tool.py with tests/ragpipe/test_rag_tool.py (FR-031) {sonnet/high}
+- [X] T034 [US10] Implement the retrieval tool in src/ragpipe/tool.py with tests/ragpipe/test_rag_tool.py (FR-031) {sonnet/high}
   - objective: make the search available to spec 002's loop as a read-only tool, with no change to src/agentloop/ (SC-014)
   - plan: `retrieval_tool(searcher, max_chars=8_000)` as in research.md R-13, dropping hits from the end until the JSON lines fit; tests register it in a ToolRegistry, assert the name `search_corpus`, `side_effect == "read_only"`, the input schema (`question`, `k` from 1 to 10, no other field), that `default_policy(registry)` allows it, that a call returns one JSON line per hit with `id`, `document`, `section`, `score` and `text`, that the handler makes no model call, that `k = 10` over chunks of 800 characters returns fewer than ten lines, each of them whole JSON, in at most 8,000 characters, and run `run_agent` with ScriptedModel calling the tool once and then answering: the tool result that reaches the model holds chunk ids of the fixture corpus, and an over-length question comes back as an error result while the run continues
   - tests: `uv run pytest tests/ragpipe/test_rag_tool.py -q && git diff --quiet HEAD -- src/agentloop`
