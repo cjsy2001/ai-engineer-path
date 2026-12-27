@@ -72,3 +72,9 @@ Twelve of the records are widely known advisories, picked by name before any ret
 | GHSA-qppj-fm5r-hxr3 | CVE-2023-44487, HTTP/2 stream cancellation | <https://github.com/advisories/GHSA-qppj-fm5r-hxr3> |
 | GHSA-6c3j-c64m-qhgq | CVE-2019-11358, jQuery | <https://github.com/advisories/GHSA-6c3j-c64m-qhgq> |
 | GHSA-mh6f-8j2x-4483 | event-stream and flatmap-stream | <https://github.com/advisories/GHSA-mh6f-8j2x-4483> |
+
+## `data/rag_recall.jsonl` (spec 003)
+
+The recall test set was written for this repository from the text of the corpus above; it is not copied from any other test set. It holds 44 rows, one advisory per row: the 12 widely known advisories, and 8 advisories from each of Go, Maven, npm and PyPI, taken at even steps through the sorted ids of each ecosystem so the choice did not depend on what the advisories say. Each advisory was read as the parser renders it, and one fact it states was chosen (a fix version, a precondition, a workaround, an affected component, an impact). `answer_text` is a span of at most 100 characters copied from one place of that advisory. 28 of the 44 questions describe the flaw without the advisory id, a CVE id, a package name or the product's name; by the loader's rule, which looks only for the advisory id, the CVE ids and the package names, 33 are not named.
+
+No search, embedding or reranking was run while the set was written, and no score had been seen. The only checks run were the loader's rules and `tests/ragpipe/test_rag_recall_set.py`, which asserts that for each row at least one chunk holds the answer text under both chunking strategies at the default size and overlap. All 44 rows met both on the first run, so no row was rewritten. The set is not tuned after a score is seen.

@@ -26,3 +26,38 @@ The assumption of ten minutes is not met: the build took 13.6 minutes. The rate 
 Assumption: `vec0` search is exact at this size (A-014). Checked by T015 on 2026-12-26 on `.rag/index/section.db` (2,434 chunks, 768 dimensions).
 
 Observed: 20 of 20. For each of the first 20 chunks in id order, `nearest(vector, 5)` on the chunk's own stored vector gave the same five ids in the same order as a plain-Python cosine ranking over all 2,434 stored vectors, both sides ordered by distance and then by id. The largest difference between a distance from `vec0` and the one computed in Python was 1.1e-06, which is float32 rounding.
+
+## SC-010
+
+Criterion: the retrieval measure writes a result file over at least 40 questions with recall at 5 and the mean reciprocal rank for three configurations and two strategies, and the best configuration reaches recall at 5 of at least 0.80. Checked by T027 on 2026-12-27 with one run of `make rag-recall` (`results/rag_recall.json`, run at 2026-12-27T05:05:55Z; 44 questions, 318 documents, chunks of 800 with overlap 100, top 5, 20 candidates for reranking, `BAAI/bge-base-en-v1.5`, `Xenova/ms-marco-MiniLM-L-6-v2`; no model call, cost 0).
+
+Observed: the file holds 44 questions and six rows. Recall is by chunk: a hit counts only when the chunk holds the row's answer text.
+
+| Strategy | Configuration | Chunks | Recall at 5 | MRR | Ranked first | ms per question | Missed |
+|---|---|---|---|---|---|---|---|
+| fixed | keyword | 1,666 | 0.9773 | 0.8561 | 34 | 90.31 | r03 |
+| fixed | vector | 1,666 | 0.9318 | 0.6852 | 24 | 54.54 | r12, r15, r30 |
+| fixed | vector_rerank | 1,666 | 0.9545 | 0.7746 | 30 | 1,578.28 | r03, r12 |
+| section | keyword | 2,434 | 0.9545 | 0.7924 | 30 | 95.91 | r03, r05 |
+| section | vector | 2,434 | 0.8864 | 0.6561 | 23 | 54.96 | r05, r12, r15, r31, r33 |
+| section | vector_rerank | 2,434 | 0.9091 | 0.7742 | 30 | 1,401.41 | r03, r12, r15, r17 |
+
+The best configuration is keyword search over fixed chunks, 0.9773 (43 of 44), against the 0.80 of the criterion. All six rows are at or over 0.80; the lowest is 0.8864. `no_relevant_chunk` is empty for all six. The whole command took 12 minutes 31 seconds, most of it the first build of the `fixed` index; the `section` index was already built and was only checked.
+
+## AV-03
+
+Assumption: the score floor of 0.60 lies under `lowest_best_score` of the reranked configuration, for both strategies. Checked by T027 on 2026-12-27 in the same run.
+
+Observed: `lowest_best_score` of `vector_rerank` is 0.7079 for `fixed` and 0.7411 for `section`; plain `vector` gives the same two values. Both are over the floor of 0.60, by 0.108 and 0.141, so no question of the recall set would have been declined by the floor. This says the floor does not cut off these 44 questions, each of which has its answer in the corpus; it does not say how many questions with no answer in the corpus the floor stops, which the answer measure shows (T031).
+
+## AV-07
+
+Assumption: recall at 5 of the best configuration is at least 0.80 by chunk (SC-010, A-006). Checked by T027 on 2026-12-27 in the same run.
+
+Observed: 0.9773 for the best configuration (fixed, keyword) and 0.9545 for the best vector configuration (fixed, vector_rerank). The assumption holds on this set. The set was written before the run and was not changed after it. On this set keyword search is not below vector search in any row, and the questions that name the product or carry an identifier are part of why: 16 of the 44 questions name the product.
+
+## AV-09
+
+Assumption: `fastembed` fetches each model at a fixed revision (NFR-003). Checked by T027 on 2026-12-27, with both models on disk, by listing the cache directory and reading the installed `fastembed` 0.10.0 source (`fastembed/common/model_management.py`).
+
+Observed: not met as stated. The cache holds one revision of each model: `/tmp/fastembed_cache/models--Qdrant--bge-base-en-v1.5-onnx-Q/snapshots/199291fdd1aa89faf9c20b722dc72ad5e17aa0d0` and `/tmp/fastembed_cache/models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec`. In the source, the download asks the hub for the repository's current commit (`model_info(...).sha`) and calls `snapshot_download` with no `revision` argument of its own, so a first fetch takes whatever the repository's head is on that day; the model classes document no parameter that names a revision. The download function forwards extra keyword arguments to `snapshot_download`, so a `revision` keyword might pass through; that was not tried and is not a documented way. What the source does offer is `local_files_only` (and the `HF_HUB_OFFLINE` variable), which uses the files already in the cache and fetches nothing. So the two models are fixed by name and by the locked `fastembed` version, and on a machine that has them, by the cache; a new machine gets the head of each repository. The two revision ids above are what this run and the build of AV-06 used.

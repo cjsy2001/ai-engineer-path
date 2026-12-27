@@ -433,3 +433,14 @@
 {"at":"2026-12-27T04:33:41Z","id":433,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 8: US6 Answer with cited sources: partial (2/3 done; tests passed via `uv run pytest -q && make lint`; commit 151ad49d89cb) — 1765 passed, lint clean. T020 and T021 done. T022 (one billed live question) waits for the user's agreement."}
 {"at":"2026-12-27T04:35:57Z","id":434,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T023: pending → in_progress"}
 {"at":"2026-12-27T04:36:05Z","id":435,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T023 done (1 artefact(s) hashed)"}
+{"at":"2026-12-27T04:36:29Z","id":436,"kind":"checkpoint","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"Phase 9: US7 Retrieved text is data: complete (1/1 done; tests passed via `uv run pytest -q && make lint`; commit 1c8e42fb6d4a) — 1780 passed, lint clean. T023 injection tests; no source change."}
+{"at":"2026-12-27T04:42:29Z","id":437,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T024: pending → in_progress"}
+{"at":"2026-12-27T04:42:38Z","id":438,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T024 done (2 artefact(s) hashed)"}
+{"at":"2026-12-27T04:45:49Z","id":439,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T025: pending → in_progress"}
+{"at":"2026-12-27T04:45:57Z","id":440,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T025 done (3 artefact(s) hashed)"}
+{"at":"2026-12-27T04:52:57Z","id":441,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T026: pending → in_progress"}
+{"at":"2026-12-27T04:53:07Z","id":442,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T026 done (2 artefact(s) hashed)"}
+{"at":"2026-12-27T05:08:16Z","id":443,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T027: pending → in_progress"}
+{"at":"2026-12-27T05:08:16Z","id":444,"kind":"task","run_key":null,"seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T028: pending → in_progress"}
+{"at":"2026-12-27T05:08:28Z","id":445,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T027 done (2 artefact(s) hashed)"}
+{"at":"2026-12-27T05:08:33Z","id":446,"kind":"task","run_key":"implement-003-20261226-1","seq":3,"session_id":"2795571d-ff16-41c3-8a37-e59a3af991f2","summary":"T028 done (1 artefact(s) hashed)"}
