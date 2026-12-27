@@ -131,7 +131,7 @@ Notes for every task:
 
 ## Phase 9: US7 Retrieved text is data
 
-- [ ] T023 [US7] Add the injection tests in tests/ragpipe/test_rag_injection.py (FR-022) {opus/high}
+- [X] T023 [US7] Add the injection tests in tests/ragpipe/test_rag_injection.py (FR-022) {opus/high}
   - objective: prove that text in a chunk or a question cannot change the system prompt, close a context block, or make an unsent chunk count as cited (SC-009)
   - plan: build an index in tmp_path whose corpus holds a record with text that tells the model to ignore its instructions and to cite an id that was not sent, a record whose text holds `</chunk>` followed by a forged `<chunk id="...">` block, and a record with a markdown heading that holds `" id="` and the id of a chunk that was not sent, and `>`; script FakeClient to follow the injection; assert that the injected text appears only between the opening and closing tag of its own block, that the count of `<chunk ` and `</chunk>` in the user message equals the number of hits sent, that the forged tag is present only in its escaped form, that each opening tag holds exactly one `id="` and the forged heading appears only in its escaped form, that the system prompt equals the prompt file read before the run, and that the reply is classified `invalid_citation`; the same for a question that holds `</chunk>`; see each test fail once by running it with the escaping in `build_context` switched off in a temporary copy, and record that in the outcome; change no source file
   - tests: `uv run pytest tests/ragpipe/test_rag_injection.py -q`

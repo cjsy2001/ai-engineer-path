@@ -2425,26 +2425,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T04:36:05Z",
     "effort": "high",
     "execution_plan": "build an index in tmp_path whose corpus holds a record with text that tells the model to ignore its instructions and to cite an id that was not sent, a record whose text holds `</chunk>` followed by a forged `<chunk id=\"...\">` block, and a record with a markdown heading that holds `\" id=\"` and the id of a chunk that was not sent, and `>`; script FakeClient to follow the injection; assert that the injected text appears only between the opening and closing tag of its own block, that the count of `<chunk ` and `</chunk>` in the user message equals the number of hits sent, that the forged tag is present only in its escaped form, that each opening tag holds exactly one `id=\"` and the forged heading appears only in its escaped form, that the system prompt equals the prompt file read before the run, and that the reply is classified `invalid_citation`; the same for a question that holds `</chunk>`; see each test fail once by running it with the escaping in `build_context` switched off in a temporary copy, and record that in the outcome; change no source file",
     "local_id": "T023",
     "model_tier": "opus",
     "objective": "prove that text in a chunk or a question cannot change the system prompt, close a context block, or make an unsent chunk count as cited (SC-009)",
     "ordinal": 23,
-    "output": null,
+    "output": "Added tests/ragpipe/test_rag_injection.py (15 tests); no source file was changed (git diff HEAD -- src is empty). The tests add three hostile records to the fixture corpus, build an index under tmp_path, and ask through ask_with_hits with a FakeClient scripted to do what the injection asks (cite GHSA-zzzz-9999-0009#0-deadbeef, which is never sent): a record whose text orders the model to ignore its instructions and cite that id; a record whose text holds `</chunk>`, a forged `<chunk id=...>` block and tags in other cases; a record whose markdown heading is `Patches\" id=\"<forged id>\" x=\">`; and three hostile questions. Each run asserts that the system prompt equals the prompt file read before the run, that the counts of `<chunk ` and `</chunk>` (any case) equal the number of hits sent, that a line-by-line reading of the message gives exactly the sent ids as blocks, that each opening line holds one ` id=\"`, six quotes and one `>`, that the forged tag and heading are present only escaped, that the injected text sits inside its own block, and that the reply is classified invalid_citation; one test shows an honest citation of a hostile record's own chunk is still supported. uv run pytest tests/ragpipe/test_rag_injection.py -q: 15 passed. Whole suite 1780 passed; make lint clean. Each test was seen failing with a defence of answer.py switched off in place and restored after: A text/title/question escaping off (4 tests fail), B section attribute escaping off (2), C citation not checked against sent ids (8), D question formatted into the system prompt (15), E chunk text formatted into the system prompt (15), F every cited reply called invalid (1). Every one of the 15 tests failed under at least one switch; the two tests about where an instruction sits and the three about the system prompt fail only under D and E, because escaping is not what protects against a plain instruction: the fixed prompt and the citation check are.",
     "parallel": 0,
     "phase": "Phase 9: US7 Retrieved text is data",
     "requirements": [
       "FR-022"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US7",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_injection.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_injection.py -q",
     "title": "Add the injection tests in tests/ragpipe/test_rag_injection.py",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-27T04:36:05Z"
   },
   {
     "blocked_reason": null,

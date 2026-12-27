@@ -2150,5 +2150,13 @@
     "recorded_at": "2026-12-27T04:33:20Z",
     "seq": 3,
     "sha256": "cbd5a96c323472b7fe6d564def7df55e6aaf121e655340d5c7bb332d889c54a7"
+  },
+  {
+    "bytes": 11734,
+    "local_id": "T023",
+    "path": "tests/ragpipe/test_rag_injection.py",
+    "recorded_at": "2026-12-27T04:36:05Z",
+    "seq": 3,
+    "sha256": "f6c4d9aacba43620004188e13c141cb7d09f6d385a1e9529097f3a5adec3f58e"
   }
 ]
