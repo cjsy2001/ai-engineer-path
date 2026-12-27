@@ -1,0 +1,1700 @@
+{
+  "exercise": "rag_recall",
+  "run_at": "2026-12-27T05:05:55Z",
+  "model": null,
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "variant": null,
+  "metrics": {
+    "questions": 44,
+    "k": 5,
+    "candidates": 20,
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "score_floor": 0.6,
+    "corpus_documents": 318,
+    "configs": [
+      {
+        "strategy": "fixed",
+        "config": "keyword",
+        "chunks": 1666,
+        "recall_at_k": 0.9773,
+        "mrr": 0.8561,
+        "ms_per_question": 90.31,
+        "missed": [
+          "r03"
+        ],
+        "no_relevant_chunk": []
+      },
+      {
+        "strategy": "fixed",
+        "config": "vector",
+        "chunks": 1666,
+        "recall_at_k": 0.9318,
+        "mrr": 0.6852,
+        "ms_per_question": 54.54,
+        "missed": [
+          "r12",
+          "r15",
+          "r30"
+        ],
+        "no_relevant_chunk": [],
+        "lowest_best_score": 0.7079
+      },
+      {
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "chunks": 1666,
+        "recall_at_k": 0.9545,
+        "mrr": 0.7746,
+        "ms_per_question": 1578.28,
+        "missed": [
+          "r03",
+          "r12"
+        ],
+        "no_relevant_chunk": [],
+        "lowest_best_score": 0.7079
+      },
+      {
+        "strategy": "section",
+        "config": "keyword",
+        "chunks": 2434,
+        "recall_at_k": 0.9545,
+        "mrr": 0.7924,
+        "ms_per_question": 95.91,
+        "missed": [
+          "r03",
+          "r05"
+        ],
+        "no_relevant_chunk": []
+      },
+      {
+        "strategy": "section",
+        "config": "vector",
+        "chunks": 2434,
+        "recall_at_k": 0.8864,
+        "mrr": 0.6561,
+        "ms_per_question": 54.96,
+        "missed": [
+          "r05",
+          "r12",
+          "r15",
+          "r31",
+          "r33"
+        ],
+        "no_relevant_chunk": [],
+        "lowest_best_score": 0.7411
+      },
+      {
+        "strategy": "section",
+        "config": "vector_rerank",
+        "chunks": 2434,
+        "recall_at_k": 0.9091,
+        "mrr": 0.7742,
+        "ms_per_question": 1401.41,
+        "missed": [
+          "r03",
+          "r12",
+          "r15",
+          "r17"
+        ],
+        "no_relevant_chunk": [],
+        "lowest_best_score": 0.7411
+      }
+    ],
+    "rows": [
+      {
+        "id": "r01",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r02",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r03",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": null
+      },
+      {
+        "id": "r04",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r05",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 3
+      },
+      {
+        "id": "r06",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r07",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 4
+      },
+      {
+        "id": "r08",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r09",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r10",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r11",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r12",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r13",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r14",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r15",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 3
+      },
+      {
+        "id": "r16",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r17",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r18",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r19",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r20",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r21",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r22",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r23",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r24",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r25",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 4
+      },
+      {
+        "id": "r26",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r27",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r28",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r29",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r30",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r31",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r32",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r33",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r34",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r35",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r36",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r37",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r38",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r39",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r40",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r41",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r42",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r43",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r44",
+        "strategy": "fixed",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r01",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 5
+      },
+      {
+        "id": "r02",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r03",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r04",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r05",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r06",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r07",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r08",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r09",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r10",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r11",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r12",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r13",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r14",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 5
+      },
+      {
+        "id": "r15",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r16",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r17",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r18",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r19",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r20",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r21",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r22",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r23",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r24",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r25",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r26",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r27",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r28",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r29",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r30",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r31",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r32",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r33",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r34",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r35",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r36",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r37",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r38",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r39",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r40",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r41",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r42",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r43",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r44",
+        "strategy": "fixed",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r01",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r02",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r03",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": null
+      },
+      {
+        "id": "r04",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r05",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r06",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r07",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r08",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r09",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r10",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r11",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r12",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": null
+      },
+      {
+        "id": "r13",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r14",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r15",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r16",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r17",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 4
+      },
+      {
+        "id": "r18",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r19",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r20",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r21",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r22",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r23",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r24",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r25",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r26",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r27",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r28",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r29",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r30",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r31",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r32",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r33",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r34",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r35",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r36",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r37",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r38",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r39",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r40",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r41",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r42",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r43",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r44",
+        "strategy": "fixed",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r01",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r02",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 3
+      },
+      {
+        "id": "r03",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": null
+      },
+      {
+        "id": "r04",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r05",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": null
+      },
+      {
+        "id": "r06",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r07",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 4
+      },
+      {
+        "id": "r08",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r09",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r10",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r11",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r12",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r13",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r14",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r15",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 3
+      },
+      {
+        "id": "r16",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 5
+      },
+      {
+        "id": "r17",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r18",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r19",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r20",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r21",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r22",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r23",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r24",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r25",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r26",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 4
+      },
+      {
+        "id": "r27",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r28",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r29",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r30",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r31",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r32",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r33",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r34",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r35",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r36",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 2
+      },
+      {
+        "id": "r37",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r38",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r39",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r40",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r41",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r42",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r43",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r44",
+        "strategy": "section",
+        "config": "keyword",
+        "rank": 1
+      },
+      {
+        "id": "r01",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r02",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r03",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r04",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r05",
+        "strategy": "section",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r06",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r07",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r08",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r09",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r10",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r11",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r12",
+        "strategy": "section",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r13",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r14",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r15",
+        "strategy": "section",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r16",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r17",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 5
+      },
+      {
+        "id": "r18",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r19",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r20",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r21",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r22",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r23",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r24",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r25",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r26",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r27",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r28",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r29",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 4
+      },
+      {
+        "id": "r30",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r31",
+        "strategy": "section",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r32",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r33",
+        "strategy": "section",
+        "config": "vector",
+        "rank": null
+      },
+      {
+        "id": "r34",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r35",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r36",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r37",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r38",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r39",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 3
+      },
+      {
+        "id": "r40",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r41",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r42",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r43",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 1
+      },
+      {
+        "id": "r44",
+        "strategy": "section",
+        "config": "vector",
+        "rank": 2
+      },
+      {
+        "id": "r01",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r02",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 5
+      },
+      {
+        "id": "r03",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": null
+      },
+      {
+        "id": "r04",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r05",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r06",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r07",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r08",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r09",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r10",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r11",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 3
+      },
+      {
+        "id": "r12",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": null
+      },
+      {
+        "id": "r13",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r14",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r15",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": null
+      },
+      {
+        "id": "r16",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r17",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": null
+      },
+      {
+        "id": "r18",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r19",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r20",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r21",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r22",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r23",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r24",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r25",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r26",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 5
+      },
+      {
+        "id": "r27",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r28",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r29",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r30",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r31",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r32",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r33",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r34",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r35",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r36",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 2
+      },
+      {
+        "id": "r37",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r38",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r39",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r40",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r41",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r42",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r43",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      },
+      {
+        "id": "r44",
+        "strategy": "section",
+        "config": "vector_rerank",
+        "rank": 1
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "cost_usd": 0,
+    "price_source": null,
+    "price_date": null
+  }
+}

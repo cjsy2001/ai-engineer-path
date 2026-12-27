@@ -168,5 +168,55 @@
     "started_at": "2026-12-23T21:37:13Z",
     "status": "completed",
     "summary": "Spec 002 agent-loop implemented: 42 of 42 tasks done. 1,089 tests pass, lint and gitleaks clean. Live: single task completed; scenario set 8 of 8 for USD 0.22. Not pushed; SC-018's CI part is not yet observed."
+  },
+  {
+    "completed_at": "2026-12-26T22:01:56Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-003-20261226-1",
+    "seq": 3,
+    "session_id": "3252dd30-82a1-4d41-98fa-ae7ecc1fd56c",
+    "started_at": "2026-12-26T21:08:04Z",
+    "status": "completed",
+    "summary": "Spec 003 rag-pipeline: specify, clarify (D-020 to D-022), plan (D-023; research.md, plan.md, data-model.md, a local spike) and tasks (39 tasks, imported) completed; session gate set for analyze."
+  },
+  {
+    "completed_at": "2026-12-26T22:11:49Z",
+    "kind": "analyze",
+    "run_key": "analyze-003-20261226-1",
+    "seq": 3,
+    "session_id": "bf67ceea-c57b-48a1-b588-4c73090fc8b5",
+    "started_at": "2026-12-26T22:06:33Z",
+    "status": "completed",
+    "summary": "Analyze of spec 003 scored 73 (0 High, 2 Medium, 19 Low); report written; spec reopened at clarify"
+  },
+  {
+    "completed_at": "2026-12-26T22:16:41Z",
+    "kind": "lifecycle",
+    "run_key": "lifecycle-003-20261226-2",
+    "seq": 3,
+    "session_id": "bf67ceea-c57b-48a1-b588-4c73090fc8b5",
+    "started_at": "2026-12-26T22:11:50Z",
+    "status": "completed",
+    "summary": "Spec 003 reworked after analyze (73): D-024 and D-025, spec, plan, data-model, research and tasks revised; 39 tasks re-imported; gate set for a second analyze"
+  },
+  {
+    "completed_at": "2026-12-26T22:25:25Z",
+    "kind": "analyze",
+    "run_key": "analyze-003-20261226-2",
+    "seq": 3,
+    "session_id": "2795571d-ff16-41c3-8a37-e59a3af991f2",
+    "started_at": "2026-12-26T22:20:35Z",
+    "status": "completed",
+    "summary": "Second analysis of spec 003: score 86 (0 High, 1 Medium, 10 Low), all 21 first-pass findings fixed; phase advanced to done"
+  },
+  {
+    "completed_at": "2026-12-27T21:32:54Z",
+    "kind": "implement",
+    "run_key": "implement-003-20261226-1",
+    "seq": 3,
+    "session_id": "2795571d-ff16-41c3-8a37-e59a3af991f2",
+    "started_at": "2026-12-26T22:32:02Z",
+    "status": "completed",
+    "summary": "Spec 003 rag-pipeline implemented: 39 of 39 tasks done with hashed evidence, SC-001 to SC-017 met, AV-06 and AV-09 recorded as not met; pull request 5 open into main with gitleaks and lint-and-test passing."
   }
 ]

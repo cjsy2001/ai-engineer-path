@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-v267-gpq6-pvhv",
+  "modified": "2026-12-16T18:30:49Z",
+  "published": "2026-12-16T18:30:48Z",
+  "aliases": [
+    "CVE-2026-59719"
+  ],
+  "summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+  "details": "## Summary\n\nThe vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected.\n\n## Details\n\nThe loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies.\n\n## Impact\n\nExhausting host memory can terminate the API worker and interrupt service for other requests.\n\n## Affected versions\n\nThis affects `vllm` versions `< 0.25.0`. The first fixed release is `0.25.0`.\n\n## Remediation\n\nThe image loader now checks the declared width and height against `VLLM_MAX_IMAGE_PIXELS` before normalization and pixel decoding. Keep a finite pixel limit enabled on deployments that accept untrusted images.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/47010.",
+  "severity": [
+    {
+      "type": "CVSS_V4",
+      "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "vllm"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.25.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/pull/47010"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/commit/364ee36af1ed72a7ae3700b14db8099bc1b94e6c"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vllm-project/vllm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.0"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-409"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-16T18:30:48Z",
+    "nvd_published_at": null
+  }
+}

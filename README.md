@@ -2,7 +2,7 @@
 
 A learning path to AI engineering: model foundations, a hand-written agent loop, RAG, agent systems with memory, MCP and skills, evals and delivery, and LLM security. Every task closes with running code and a short note.
 
-**Status:** spec 001 (Foundations) and spec 002 (agent loop) are implemented; see [Spec 001: run it](#spec-001-run-it), [Spec 002: run it](#spec-002-run-it), [`specs/001-ai-engineer-path/`](specs/001-ai-engineer-path/) and [`specs/002-agent-loop/`](specs/002-agent-loop/). Specs 003 to 007 are chartered and not yet specified.
+**Status:** spec 001 (Foundations), spec 002 (agent loop) and spec 003 (RAG pipeline) are implemented; see [Spec 001: run it](#spec-001-run-it), [Spec 002: run it](#spec-002-run-it), [Spec 003: run it](#spec-003-run-it), [`specs/001-ai-engineer-path/`](specs/001-ai-engineer-path/), [`specs/002-agent-loop/`](specs/002-agent-loop/) and [`specs/003-rag-pipeline/`](specs/003-rag-pipeline/). Specs 004 to 007 are chartered and not yet specified.
 
 ## The path
 
@@ -12,7 +12,7 @@ Work the specs in order. 006 is optional and deferred; 007 can start any time af
 |---|---|---|
 | 001 `ai-engineer-path` (Foundations) | Python for services, model concepts, prompting | A FastAPI service that calls a model and returns validated structured output; notes on tokens, embeddings, the context window and hallucination |
 | 002 `agent-loop` | Tool use and the harness | A hand-written agent loop with no agent framework: a tool registry, step, token and time limits, bounded retries, an error result for an unknown tool or a bad argument, a deny-by-default permission check with approval, a trace of every run, and eight fixed scenarios to measure it |
-| 003 `rag-pipeline` | Retrieval | Parse, chunk, embed, vector search, rerank, answers with cited sources; a recall test set |
+| 003 `rag-pipeline` | Retrieval | A RAG pipeline with no RAG framework over 318 public security advisories: parse, chunk by two strategies, embed with a local model, a sqlite-vec index, vector search, a keyword baseline, reranking, answers whose citations are checked by program, a recall test set, a harder question set, and the search as a read-only tool for the loop of 002 |
 | 004 `agent-systems` | Memory, planning, MCP and skills | The loop from 002 with memory, checkpoint and resume, context compression, ReAct versus plan-and-execute; one MCP server and one skill |
 | 005 `evals-and-delivery` | Production | Tracing; an eval set tracking task success rate, tool-call accuracy, latency and token cost; Docker, rate limiting, model routing and caching |
 | 006 `model-adaptation` (optional, deferred) | Fine-tuning and serving | A LoRA fine-tune measured before and after; a quantised local model |
@@ -108,6 +108,67 @@ its traces in memory. The `AGENT_*` settings in `.env.example` change the limits
 `AGENT_MAX_STEPS` model calls. `make agent-scenarios` stops starting new tasks once its running cost reaches
 `AGENT_SCENARIO_COST_CEILING_USD` (USD 1.00 by default) and records the rest as not run. `notes/agent-*.md`
 hold one note per part of the spec.
+
+## Spec 003: run it
+
+Spec 003 is a retrieval pipeline written by hand in `src/ragpipe/`, over the 318 public security advisories
+under `data/corpus/osv/` (see `data/ATTRIBUTION.md`). It cuts them into chunks, embeds them with a local
+model, keeps them in one SQLite file per chunking strategy, and answers a question from the chunks it
+finds, with a citation after each statement. Setup is the same as for spec 001.
+
+| Command | What it does | Downloads a model | Needs a credential |
+|---|---|---|---|
+| `make test` | Runs the test suite offline, with a fake embedder and a scripted model | No | No |
+| `make rag-build [ARGS="..."]` | Builds or updates the index of one strategy under `.rag/index/` | Embedding model | No |
+| `make rag-ask Q="..."` | Answers one question and prints the answer, its class, the cited chunks and the tokens | Both, if not yet cached | Yes, billed: one model call |
+| `make rag-recall` | Builds both indexes if needed, runs the retrieval measure and writes `results/rag_recall.json` | Both | No |
+| `make rag-answers` | Runs the answer measure and writes `results/rag_answers.json` | Both, if not yet cached | Yes, billed: 96 model calls |
+
+```
+make rag-build
+make rag-ask Q="Which version of DevGuard fixes the missing server-side validation of the dependency proxy's minimum release age?"
+```
+
+**Models.** The embedding model `BAAI/bge-base-en-v1.5` (about 219 MB) and the reranking model
+`Xenova/ms-marco-MiniLM-L-6-v2` (about 80 MB) run on this machine and are downloaded by `fastembed` on
+first use. No hosted embedding API and no second credential are used. The first build embeds every chunk
+on the CPU: the section index took 13 minutes 42 seconds here, a second build 1.6 seconds, because an
+unchanged chunk is not embedded again.
+
+**Settings.** All four `rag-` commands read the `RAG_` settings from `.env` when the file exists
+(`.env.example` lists them with their defaults), so an index is asked with the settings it was built with.
+`make rag-build` and `make rag-recall` also run without a `.env`. `ARGS` of `make rag-build` takes
+`--strategy fixed|section`, `--rebuild` and `--allow-skipped`.
+
+**What an answer is.** `make rag-ask` and `make rag-answers` need `ANTHROPIC_API_KEY` in `.env` and a
+built index. Each reply gets a class computed from the chunk ids that were sent: `supported` (every
+citation names a sent chunk), `invalid_citation`, `uncited`, `declined` (the fixed reply `NOT_IN_CONTEXT`)
+or `refused`. `supported` says the citations are real, not that the answer is right.
+
+**Where things go.** The index files are under `.rag/index/` (gitignored). The two measures write
+`results/rag_recall.json` and `results/rag_answers.json`; the result rows hold ids, classes and token
+counts, not the text of a reply. `notes/rag-*.md` hold one note per part of the spec, and
+`notes/rag-handover.md` says what the capstone can take from it.
+
+**Measured, one run each** (from the two result files):
+
+- Retrieval, 44 questions, recall at 5 by chunk: 0.8864 to 0.9773 over two strategies and three
+  configurations. Keyword search scored highest (0.9773 with `fixed` chunks); vector search with reranking
+  reached 0.9545 (`fixed`) and 0.9091 (`section`).
+- Answers, 32 questions: 9 correct with no context, 30 correct with retrieved context under either prompt.
+  The run made 96 calls and cost USD 0.6430; it stops at `RAG_ANSWER_COST_CEILING_USD` (USD 1.00 by
+  default).
+
+**SQLite extensions.** The index needs a Python whose `sqlite3` can load an extension. The Python 3.12
+that uv installed on the Linux machine used here can (checked by command). The sqlite-vec documentation
+says that the default SQLite of macOS cannot, and that it fails with
+`AttributeError: 'sqlite3.Connection' object has no attribute 'enable_load_extension'`; a Python built
+with extension loading is needed there. Whether the CI runner can is checked by the first CI run of the
+pull request.
+
+**Security.** The corpus is treated as data: no record is run or loaded as code, the parser opens nothing
+outside the corpus root, and the text of a chunk is sent to the model inside a delimited block. The search
+tool for the agent loop only reads.
 
 ## Local setup
 

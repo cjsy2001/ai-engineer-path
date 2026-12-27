@@ -1,0 +1,32 @@
+docs 287 chars 928849
+questions 24
+embedder load 0.7s
+reranker load 0.3s
+fixed+header: 1473 chunks, embed 584.3s (2.5/s), db 6.5 MB
+  keyword (BM25)               doc recall@5 24/24 = 1.000  MRR 1.000  miss []
+  vector                       doc recall@5 24/24 = 1.000  MRR 0.979  miss []
+  vector, query_embed          doc recall@5 24/24 = 1.000  MRR 0.979  miss []
+  vector top20 + rerank        doc recall@5 24/24 = 1.000  MRR 1.000  miss []
+   rerank total 46.6s for 24 questions
+   vector search 98 ms per question (incl. query embedding)
+   top-1 similarity, 24 questions: min 0.787 median 0.865 max 0.918
+   top-1 similarity, 8 off-corpus questions: 0.486 0.372 0.435 0.499 0.511 0.691 0.650 0.720
+section+header: 2123 chunks, embed 662.7s (3.2/s), db 9.7 MB
+  keyword (BM25)               doc recall@5 24/24 = 1.000  MRR 1.000  miss []
+  vector                       doc recall@5 24/24 = 1.000  MRR 0.979  miss []
+  vector, query_embed          doc recall@5 24/24 = 1.000  MRR 0.979  miss []
+  vector top20 + rerank        doc recall@5 24/24 = 1.000  MRR 1.000  miss []
+   rerank total 37.3s for 24 questions
+   vector search 97 ms per question (incl. query embedding)
+   top-1 similarity, 24 questions: min 0.823 median 0.870 max 0.926
+   top-1 similarity, 8 off-corpus questions: 0.501 0.395 0.466 0.494 0.515 0.704 0.665 0.732
+fixed, no header: 1473 chunks, embed 560.5s (2.6/s), db 6.5 MB
+  keyword (BM25)               doc recall@5 24/24 = 1.000  MRR 0.890  miss []
+  vector                       doc recall@5 24/24 = 1.000  MRR 1.000  miss []
+  vector, query_embed          doc recall@5 24/24 = 1.000  MRR 1.000  miss []
+  vector top20 + rerank        doc recall@5 24/24 = 1.000  MRR 0.958  miss []
+   rerank total 40.7s for 24 questions
+   vector search 92 ms per question (incl. query embedding)
+   top-1 similarity, 24 questions: min 0.709 median 0.826 max 0.910
+   top-1 similarity, 8 off-corpus questions: 0.513 0.414 0.504 0.536 0.542 0.737 0.671 0.744
+exit=0

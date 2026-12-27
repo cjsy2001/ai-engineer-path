@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-8w9h-qcf8-jg86",
+  "modified": "2026-12-22T00:23:33Z",
+  "published": "2026-12-10T15:32:41Z",
+  "aliases": [
+    "CVE-2026-111182"
+  ],
+  "summary": "orjson can reuse the wrong JSON object key after a hash collision",
+  "details": "Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning with 3.10.6 use XXH3, while earlier releases use WyHash or AHash; none of these hash functions are cryptographically secure. In all affected versions, the decoder reuses a cached key on a hash match without comparing the key strings. An attacker can supply a colliding key and thus poison the cache, causing the decoder to assign a value to the wrong field within the same document or in a later request handled by the same process. This can overwrite or hide a field used for authorization, potentially bypassing access controls even when the application first verifies a signature over the byte-level contents as in a JWT.\n\nUnfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "orjson"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.0.10"
+            },
+            {
+              "last_affected": "3.13.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111182"
+    },
+    {
+      "type": "WEB",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/ijl/orjson"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/ijl/orjson/blob/8cc10c8689e862ad7c17bd22c3879127094c7cdd/src/decode.rs#L195-L216"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/deserialize/pyobject.rs#L6-L36"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pypa/advisory-database/tree/main/vulns/orjson/PYSEC-2026-4403.yaml"
+    },
+    {
+      "type": "WEB",
+      "url": "https://osv.dev/vulnerability/CVE-2026-111182"
+    },
+    {
+      "type": "WEB",
+      "url": "http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-328"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-22T00:23:32Z",
+    "nvd_published_at": "2026-12-10T13:17:41Z"
+  }
+}

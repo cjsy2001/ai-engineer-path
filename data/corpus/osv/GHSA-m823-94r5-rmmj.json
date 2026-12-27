@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-m823-94r5-rmmj",
+  "modified": "2026-12-07T23:00:50Z",
+  "published": "2026-12-07T23:00:49Z",
+  "aliases": [
+    "CVE-2026-97379"
+  ],
+  "summary": "Dragonfly: Content-Disposition CRLF Header Injection",
+  "details": "### Impact\nMalicious users could potentially upload files with filenames containing `\\r\\n` characters. If Dragonfly happens to be running in a server that is not checking/sanitizing headers for CRLF characters then it could be used to inject new headers, given that responses from Dragonfly include the header `Content-Disposition: filename=\"FILENAME\"`.\nModern Ruby web servers do tend to sanitize or check for these characters but depending on the library used it's not a given.\n\n### Patches\nPatch release with fix is v1.4.2\n\n### Workarounds\nUsers can ensure it doesn't happen if they haven't upgraded by using a web server that disallows headers containing \\r and \\n characters.\n\n### References\n[RFC7230](https://datatracker.ietf.org/doc/html/rfc7230) lays out the guidelines for HTTP headers and how they should not contain CRLF characters.",
+  "severity": [
+    {
+      "type": "CVSS_V4",
+      "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:H/VA:N/SC:N/SI:N/SA:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "RubyGems",
+        "name": "dragonfly"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.4.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/markevans/dragonfly/security/advisories/GHSA-m823-94r5-rmmj"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97379"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/markevans/dragonfly/pull/531"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/markevans/dragonfly/commit/6a4a81e765d8e3ca38836bb7044f233718319ed8"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/markevans/dragonfly"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-113"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-07T23:00:49Z",
+    "nvd_published_at": "2026-12-07T21:17:53Z"
+  }
+}

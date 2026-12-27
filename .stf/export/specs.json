@@ -74,17 +74,40 @@
     "updated_at": "2026-12-23T21:33:27Z"
   },
   {
-    "artefacts": {},
+    "artefacts": {
+      "analyze": {
+        "specs/003-rag-pipeline/analysis/cross-artifact-analysis-2026-12-26-2.md": "28e20cc8223a7b6dee6c1ab7761b970d0f0f7be26876cf5b6b82cc71bcf19657"
+      },
+      "clarify": {
+        "specs/003-rag-pipeline/spec.md": "8fb6b23b3d77cdc1038d84c8fd00d9c0e61a244d805b7a91258050519257455f"
+      },
+      "plan": {
+        "specs/003-rag-pipeline/data-model.md": "33417f04f9a34ac8a38c371846a722e8e08577eeea657e473e8b8753cadf4edd",
+        "specs/003-rag-pipeline/plan.md": "d69aeed90ee63225de6475e4b0b8d1c5807da9ffc5b40c047299601faffdad7e",
+        "specs/003-rag-pipeline/research.md": "fb81b34ba9e60992b021eec27f6740d067cc2ac3f41336aaa7da81ea392ff92f"
+      },
+      "specify": {
+        "specs/003-rag-pipeline/spec.md": "a7b432972a1b5103c56d7af29defdd1dcf699aa0383748ccc8c2db8b802adc89"
+      },
+      "tasks": {
+        "specs/003-rag-pipeline/tasks.md": "1bbdada71538204d5a080dacd824047bb407fd51afd6fb7e87549718939ac0c0"
+      }
+    },
     "created_at": "2026-12-21T22:28:57Z",
     "gate": null,
-    "health": null,
+    "health": {
+      "at": "2026-12-26T22:25:20Z",
+      "highFindings": 0,
+      "report": "specs/003-rag-pipeline/analysis/cross-artifact-analysis-2026-12-26-2.md",
+      "score": 86
+    },
     "moved": null,
-    "phase": "specify",
+    "phase": "done",
     "seq": 3,
     "slug": "rag-pipeline",
     "summary": "A retrieval pipeline built end to end: parse, chunk, embed, vector search, rerank, and answers with cited sources, measured against a recall test set.",
     "title": "RAG pipeline",
-    "updated_at": "2026-12-21T22:28:57Z"
+    "updated_at": "2026-12-26T22:25:20Z"
   },
   {
     "artefacts": {},

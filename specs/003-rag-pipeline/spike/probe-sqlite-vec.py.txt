@@ -1,0 +1,24 @@
+import sqlite3, sqlite_vec, struct
+f=lambda v: struct.pack("%sf"%len(v),*v)
+db=sqlite3.connect("probe2.db"); db.execute("PRAGMA trusted_schema=OFF")
+db.enable_load_extension(True); sqlite_vec.load(db); db.enable_load_extension(False)
+db.execute("drop table if exists v")
+db.execute("create virtual table v using vec0(chunk_id text primary key, embedding float[4] distance_metric=cosine, doc_id text, severity text)")
+for i,(d,s,v) in enumerate([("A","high",[1,0,0,0]),("A","high",[0,1,0,0]),("B","low",[0,0,1,0])]):
+    db.execute("insert into v values (?,?,?,?)",(f"{d}#{i}",f(v),d,s))
+db.commit()
+print("trusted_schema", db.execute("PRAGMA trusted_schema").fetchone())
+print("knn:", db.execute("select chunk_id,distance from v where embedding match ? and k=2 order by distance",(f([1,0,0,0]),)).fetchall())
+for sql in ["select chunk_id from v where doc_id='A'", "select count(*) from v", "select chunk_id, doc_id from v"]:
+    try: print(sql, "->", db.execute(sql).fetchall())
+    except Exception as e: print(sql, "ERR", e)
+try: print("in-filter:", db.execute("select chunk_id from v where embedding match ? and k=3 and severity in ('high','low')",(f([1,0,0,0]),)).fetchall())
+except Exception as e: print("in-filter ERR", e)
+# tie order
+db.execute("insert into v values ('Z#9',?, 'Z','high')",(f([1,0,0,0]),)); db.execute("insert into v values ('C#9',?, 'C','high')",(f([1,0,0,0]),)); db.commit()
+print("ties:", db.execute("select chunk_id,distance from v where embedding match ? and k=3 order by distance",(f([1,0,0,0]),)).fetchall())
+print("zero vec:", end=" ")
+try:
+    db.execute("insert into v values ('0#0',?, '0','high')",(f([0,0,0,0]),)); db.commit()
+    print(db.execute("select chunk_id,distance from v where embedding match ? and k=6 order by distance",(f([1,0,0,0]),)).fetchall())
+except Exception as e: print("ERR",e)

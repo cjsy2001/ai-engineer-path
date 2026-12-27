@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-wm65-64rq-rh8r",
+  "modified": "2026-12-23T22:00:01Z",
+  "published": "2026-12-23T22:00:01Z",
+  "aliases": [
+    "CVE-2026-55560"
+  ],
+  "summary": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+  "details": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "wsgidav"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.3.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/mar10/wsgidav"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mar10/wsgidav/releases/tag/v4.3.5"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-59"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-12-23T22:00:01Z",
+    "nvd_published_at": null
+  }
+}

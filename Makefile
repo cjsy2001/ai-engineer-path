@@ -1,4 +1,4 @@
-.PHONY: setup gitleaks install test lint run live agent agent-scenarios
+.PHONY: setup gitleaks install test lint run live agent agent-scenarios rag-build rag-ask rag-recall rag-answers
 
 # Loads .env into the process when the file exists. The code never reads .env itself,
 # so the service also starts with no file and no credential.
@@ -42,3 +42,20 @@ agent: ## run one agent task: TASK="..." [ARGS="--approve TOOL --max-steps N --n
 # Needs ANTHROPIC_API_KEY in .env. Billed; stops at AGENT_SCENARIO_COST_CEILING_USD.
 agent-scenarios: ## run the eight fixed scenarios live and write results/agent_scenarios.json
 	uv run --env-file .env python -m exercises.agent_scenarios
+
+# Spec 003. All four targets read the same RAG_ settings from .env when the file exists, so an
+# index is built with the settings it is later asked with. Build and recall need no credential.
+# The embedding model (about 219 MB) and the reranking model (about 80 MB) download on first use.
+rag-build: ## build or update the index: [ARGS="--strategy fixed|section --rebuild --allow-skipped"]
+	uv run --group exercises $(ENV_FILE) python -m ragpipe build $(ARGS)
+
+# Needs ANTHROPIC_API_KEY in .env and a built index. Billed: one model call.
+rag-ask: ## answer one question with cited chunks: Q="..."
+	uv run --group exercises --env-file .env python -m ragpipe ask "$(Q)"
+
+rag-recall: ## run the retrieval measure and write results/rag_recall.json (local, not billed)
+	uv run --group exercises $(ENV_FILE) python -m exercises.rag_recall
+
+# Needs ANTHROPIC_API_KEY in .env and a built index. Billed; stops at RAG_ANSWER_COST_CEILING_USD.
+rag-answers: ## run the answer measure live and write results/rag_answers.json
+	uv run --group exercises --env-file .env python -m exercises.rag_answers
