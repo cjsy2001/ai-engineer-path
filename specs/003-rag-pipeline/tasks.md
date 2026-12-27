@@ -68,11 +68,11 @@ Notes for every task:
 
 ## Phase 4: US2 Cut documents into chunks, two ways
 
-- [ ] T011 [US2] Implement the two chunking strategies in src/ragpipe/chunk.py with tests/ragpipe/test_rag_chunk.py (FR-004, FR-005, FR-006) {sonnet/high}
+- [X] T011 [US2] Implement the two chunking strategies in src/ragpipe/chunk.py with tests/ragpipe/test_rag_chunk.py (FR-004, FR-005, FR-006) {sonnet/high}
   - objective: cut a document by fixed windows or by section, with ids that are stable and change with the text (SC-003)
   - plan: Chunk, `fixed_chunks`, `section_chunks`, `chunk_document(document, strategy, size, overlap)` and `embedding_text` as in data-model.md "Chunking strategy, Chunk"; tests for `fixed`: every chunk at most `size`, neighbours share exactly `overlap` characters, joining the windows gives back every character of the document text, no empty chunk, no last window that lies inside the one before; for `section`: no chunk holds text of two sections, a section over `size` is cut, each chunk has its heading; for both: equal ids on two runs, a different id when one character changes, when the strategy changes and when the size changes, unique ids within a document that repeats a paragraph
   - tests: `uv run pytest tests/ragpipe/test_rag_chunk.py -q`
-- [ ] T012 [US2] Write the note in notes/rag-parse-chunk.md (FR-033) {sonnet/medium}
+- [X] T012 [US2] Write the note in notes/rag-parse-chunk.md (FR-033) {sonnet/medium}
   - objective: record what parsing and chunking the real corpus showed
   - plan: run `load_corpus` and both strategies on data/corpus/osv/ with a short command (no model, no network) and write the four headings from its output and from T010 and T011: documents parsed, files skipped and why, sections per document, chunks per strategy, the chunk length distribution, and anything the tests or the real records brought up
   - tests: `for h in "## Result" "## What went wrong" "## How it was found" "## What the fix changed"; do test "$(grep -c "^$h$" notes/rag-parse-chunk.md)" = 1 || exit 1; done`

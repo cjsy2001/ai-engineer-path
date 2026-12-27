@@ -2133,14 +2133,14 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-26T22:53:23Z",
     "effort": "high",
     "execution_plan": "Chunk, `fixed_chunks`, `section_chunks`, `chunk_document(document, strategy, size, overlap)` and `embedding_text` as in data-model.md \"Chunking strategy, Chunk\"; tests for `fixed`: every chunk at most `size`, neighbours share exactly `overlap` characters, joining the windows gives back every character of the document text, no empty chunk, no last window that lies inside the one before; for `section`: no chunk holds text of two sections, a section over `size` is cut, each chunk has its heading; for both: equal ids on two runs, a different id when one character changes, when the strategy changes and when the size changes, unique ids within a document that repeats a paragraph",
     "local_id": "T011",
     "model_tier": "sonnet",
     "objective": "cut a document by fixed windows or by section, with ids that are stable and change with the text (SC-003)",
     "ordinal": 11,
-    "output": null,
+    "output": "Tests first: tests/ragpipe/test_rag_chunk.py failed at collection (no module ragpipe.chunk). Then src/ragpipe/chunk.py: frozen Chunk; document_text (sections as heading, newline, text, with a blank line between); fixed_chunks (windows of `size` every `size - overlap` characters over the document text, no last window inside the one before, section = the one the window starts in); section_chunks (each section's text alone, cut into the same windows when over `size`); chunk_document; embedding_text (title, heading, text); ids `<doc_id>#<position>-<8 hex of SHA-256 over strategy, size, overlap, doc id, position and text, joined with a unit separator>`. First run with the code: 2 failed, 51 passed; both were wrong premises in the tests (the fixture record used for the id test is one chunk at 800, and the repeated paragraph did not line up with the windows), corrected in the tests, not in the code. Tests cover, over five size and overlap pairs on the six fixture documents: the size bound, exact overlap between neighbours, the windows giving back every character, no empty chunk, the last-window rule at six boundary lengths, the section of a window, no section crossing, an oversize section cut, positions and metadata, the id formula, equal ids on two runs, one changed character changing only its chunk's id, the id changing with strategy, size, overlap and document, unique ids with a repeated paragraph, and refused sizes and strategies. Eight mutations: six failed a test; two (no size check, section never advancing) made the code loop for ever and timed out. Final: 53 passed; whole suite 1338 passed; make lint clean.",
     "parallel": 0,
     "phase": "Phase 4: US2 Cut documents into chunks, two ways",
     "requirements": [
@@ -2148,36 +2148,36 @@
       "FR-005",
       "FR-006"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US2",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_chunk.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_chunk.py -q",
     "title": "Implement the two chunking strategies in src/ragpipe/chunk.py with tests/ragpipe/test_rag_chunk.py",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-26T22:53:23Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T03:38:00Z",
     "effort": "medium",
     "execution_plan": "run `load_corpus` and both strategies on data/corpus/osv/ with a short command (no model, no network) and write the four headings from its output and from T010 and T011: documents parsed, files skipped and why, sections per document, chunks per strategy, the chunk length distribution, and anything the tests or the real records brought up",
     "local_id": "T012",
     "model_tier": "sonnet",
     "objective": "record what parsing and chunking the real corpus showed",
     "ordinal": 12,
-    "output": null,
+    "output": "Wrote notes/rag-parse-chunk.md with the four headings, from T010 and T011 and one measuring run over data/corpus/osv at 800/100: 318 documents, 0 skipped, 1,792 sections (2 to 15 per document, median 6); fixed 1,666 chunks, section 2,434 chunks, with the length distribution of each; ids unique. What went wrong covers the surviving mutation (link opened by link path) and the assertion added for it, the extra skip reason not_a_file, three wrong test premises, and what the real records showed (duplicate headings in 25 documents, 61 section chunks under 50 characters, 11 Overview sections over 800 characters, bold-line pseudo headings, nine ecosystem values, and a corpus larger than the spike's so the section build is about 13 to 16 minutes). Check before: failed at \"## Result\" (file absent). Check after: exit 0, each heading counted once. Whole suite this session: uv run pytest -q, 1338 passed; make lint clean. Spike figures in the note were checked against research.md lines 158 to 171.",
     "parallel": 0,
     "phase": "Phase 4: US2 Cut documents into chunks, two ways",
     "requirements": [
       "FR-033"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US2",
-    "tests_command": "`for h in \"## Result\" \"## What went wrong\" \"## How it was found\" \"## What the fix changed\"; do test \"$(grep -c \"^$h$\" notes/rag-parse-chunk.md)\" = 1 || exit 1; done`",
+    "tests_command": "for h in \"## Result\" \"## What went wrong\" \"## How it was found\" \"## What the fix changed\"; do test \"$(grep -c \"^$h$\" notes/rag-parse-chunk.md)\" = 1 || exit 1; done",
     "title": "Write the note in notes/rag-parse-chunk.md",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T03:38:00Z"
   },
   {
     "blocked_reason": null,

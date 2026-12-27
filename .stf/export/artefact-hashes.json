@@ -1926,5 +1926,29 @@
     "recorded_at": "2026-12-26T22:49:25Z",
     "seq": 3,
     "sha256": "2a4759d9f3c565625f71417a50102107e4acb4078b9b05bd0f5eb3332ec1db87"
+  },
+  {
+    "bytes": 4362,
+    "local_id": "T011",
+    "path": "src/ragpipe/chunk.py",
+    "recorded_at": "2026-12-26T22:53:23Z",
+    "seq": 3,
+    "sha256": "efe2918b22bfd184d11f8e29ce56d4823438a1ff63586bf8c71657d365d0d665"
+  },
+  {
+    "bytes": 12209,
+    "local_id": "T011",
+    "path": "tests/ragpipe/test_rag_chunk.py",
+    "recorded_at": "2026-12-26T22:53:23Z",
+    "seq": 3,
+    "sha256": "7a0a7ca4beac59e57f22de51ec2571c6f75f45c9d41f194cb624740e468dc1d4"
+  },
+  {
+    "bytes": 6493,
+    "local_id": "T012",
+    "path": "notes/rag-parse-chunk.md",
+    "recorded_at": "2026-12-27T03:38:00Z",
+    "seq": 3,
+    "sha256": "7a5f0cbfc8b6eb9e904eccd30b77a5e9d82eac87e043fe78f9cdb7c0454a86b8"
   }
 ]
