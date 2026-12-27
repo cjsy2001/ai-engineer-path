@@ -2564,37 +2564,37 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T05:10:21Z",
     "effort": "high",
     "execution_plan": "write at least 30 rows, at least 6 of each kind, as in data-model.md: `answerable` with `answer_text` from the document; `not_answerable` about products the corpus does not cover; `memory_tempting` about the 12 widely known advisories, asking for a fact their records do not state, with `absent_texts` holding what a reply from memory would say; `near_miss` about a package or version next to one the corpus covers, with `doc_id` the neighbouring document, `absent_texts` holding the neighbour's value as that document states it, and `asked` the package or version of the question, which that document does not hold; while writing, no search is run and no model is called through the pipeline or the API; add a paragraph to data/ATTRIBUTION.md; add tests/ragpipe/test_rag_question_set.py, which loads the committed set against the committed corpus with the real minimums",
     "local_id": "T029",
     "model_tier": "opus",
     "objective": "fix at least 30 questions of four kinds before any answer is seen, so that an answer from memory can be told from a grounded one (MEM-005, D-013)",
     "ordinal": 29,
-    "output": null,
+    "output": "Wrote data/rag_questions.jsonl: 32 rows, 8 of each kind. answerable: one stated value per advisory, answer_text at most 20 characters. not_answerable: 8 widely known flaws in products the corpus does not cover; flaw names and usual answers were checked to be in no document. memory_tempting: 8 of the 12 widely known advisories, each asked for a public fact its record does not state, absent_texts in no document of the corpus. near_miss: 8 neighbours, with asked checked against the whole corpus with documents_holding (analysis finding M1); the first draft's Koa 3.4.1 occurred in five other advisories and was changed to 3.4.7 before the set was written to the repo. The set was drafted before the retrieval scores were seen; no search, embedding or rerank was run for it and no model was called. Added tests/ragpipe/test_rag_question_set.py (4 tests: real minimums, memory_tempting ids, asked in no document of the corpus, short answer_text) and a section in data/ATTRIBUTION.md. Test first: with no set file the 4 tests errored; with the file, 4 passed. Shown able to fail: asked of q25 changed to a word not in its question gave \"TestSetError: row q25: asked_not_in_question\", 4 errors; the file was restored byte for byte. Task check printed CHECK-OK; `make lint` clean; `uv run pytest -q` 1872 passed.",
     "parallel": 0,
     "phase": "Phase 11: US9 Measure answers on the harder question set",
     "requirements": [
       "FR-026"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US9",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_question_set.py -q && test \"$(wc -l < data/rag_questions.jsonl)\" -ge 30 && grep -q \"rag_questions.jsonl\" data/ATTRIBUTION.md`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_question_set.py -q && test \"$(wc -l < data/rag_questions.jsonl)\" -ge 30 && grep -q \"rag_questions.jsonl\" data/ATTRIBUTION.md",
     "title": "Write the harder question set in data/rag_questions.jsonl and record it in data/ATTRIBUTION.md",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-27T05:10:21Z"
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T05:17:27Z",
     "effort": "high",
     "execution_plan": "`run_questions(rows, *, settings, index, embedder, reranker, client, report)` and `main(*, client=None, embedder=None, reranker=None, questions_file=..., results_dir=...) -> int` as in plan.md \"The measures\" and data-model.md \"Result file\"; the price check runs before any call; tests with the fakes cover the result file's shape, the three conditions per question, `closed_book` making no search and exactly one model call per question whatever the floor, a floor decline with `model_called` false, the cost stop writing `not_run` rows that count as not correct, a ServiceError giving an `error` row while the run goes on, a refusal giving `refused`, `sent_ids` and `citations` in each row, exit 2 with no credential and no file written, exit 2 with no index, and that the key's value is in no output and no file",
     "local_id": "T030",
     "model_tier": "sonnet",
     "objective": "run the question set under three conditions with a cost stop, and keep every row for inspection",
     "ordinal": 30,
-    "output": null,
+    "output": "Added exercises/rag_answers.py: run_questions(rows, *, settings, index, embedder, reranker, client, report) answers each question under closed_book (no hits, no retrieval, one call), context_baseline and context_grounded (one retrieval shared by both), checks the running cost against the ceiling before starting each question, writes not_run rows for the questions not started, and turns a ServiceError other than a refusal into an error row while the run goes on. Metrics: questions, not_run, errors, cost_ceiling_usd, strategy, score_floor, conditions (correct, correct_answerable, unsupported, unsupported_by_kind, declined_by_kind, classes, model_calls, tokens, cost_usd) and one row per question and condition with class, correct, unsupported, model_called, sent_ids, citations and tokens. main(*, client, embedder, reranker, questions_file, results_dir, known_ids, min_rows, min_per_kind) runs the cheap checks first (corpus, set, price, credential, index file), then builds what was not passed; exit 2 with one line on stderr and no file for no credential, no index, an invalid set, a corpus file that does not parse or a model with no price. Three arguments beyond the planned signature (known_ids, min_rows, min_per_kind) let the tests use an 8-row set; the defaults are the real values. The running cost is computed from the token totals, so the comparison with the ceiling has no rounding drift. Tests first: the test file failed at collection with no script; with the script 20 of 22 passed and 2 failed on wrong premises of the tests (the field is anthropic_api_key; 3 x the call cost is not exactly 0.0024 as a float), both corrected in the tests. Mutation check: 51 single changes, 48 caught at first, 3 survived (index file check before models load, the real minimum counts, a skipped corpus file); three tests added, then 51 of 51 caught. Final: `uv run pytest tests/ragpipe/test_rag_answers_script.py -q` 25 passed; `make lint` clean; `uv run pytest -q` 1897 passed. No model was called and nothing was billed.",
     "parallel": 0,
     "phase": "Phase 11: US9 Measure answers on the harder question set",
     "requirements": [
@@ -2602,13 +2602,13 @@
       "FR-028",
       "FR-029"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US9",
-    "tests_command": "`uv run pytest tests/ragpipe/test_rag_answers_script.py -q`",
+    "tests_command": "uv run pytest tests/ragpipe/test_rag_answers_script.py -q",
     "title": "Implement the answer measure in exercises/rag_answers.py with tests/ragpipe/test_rag_answers_script.py",
-    "updated_at": "2026-12-26T22:16:33Z"
+    "updated_at": "2026-12-27T05:17:27Z"
   },
   {
     "blocked_reason": null,
