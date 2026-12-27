@@ -2402,26 +2402,26 @@
   },
   {
     "blocked_reason": null,
-    "completed_at": null,
+    "completed_at": "2026-12-27T21:06:58Z",
     "effort": "medium",
     "execution_plan": "with the user's agreement run once `make rag-ask Q=\"Which version of DevGuard fixes the missing server-side validation of the dependency proxy's minimum release age?\" | tee .rag/ask-sample.txt`; add the heading `## SC-013` with a line that starts with `Observed:` holding the answer, its class, the cited chunk ids and document ids, the tokens and the exit code; if the class is not `supported`, record it as it is, do not mark the task done, and ask the user",
     "local_id": "T022",
     "model_tier": "sonnet",
     "objective": "confirm the ask command against the real models (SC-013)",
     "ordinal": 22,
-    "output": null,
+    "output": "With the user's agreement (\"T022 and T031\"), ran `make rag-ask` once with the sample question, output through tee to the gitignored .rag/ask-sample.txt. Exit code 0, nothing on stderr. Answer: DevGuard 1.9.1 is the first patched version, citing [GHSA-479r-gv45-rqj9#0-3762d76b]; class supported; cited chunk of document GHSA-479r-gv45-rqj9, section Overview; 1,725 input and 79 output tokens, one billed call, USD 0.0085 at the table prices. The advisory's Overview states \"First patched version: 1.9.1\". Added `## SC-013` with an Observed line to verification.md. The task check (class supported in the sample file, the advisory id in it, the Observed line) printed T022-OK.",
     "parallel": 0,
     "phase": "Phase 8: US6 Answer with cited sources",
     "requirements": [
       "FR-030"
     ],
-    "run_key": null,
+    "run_key": "implement-003-20261226-1",
     "seq": 3,
-    "status": "pending",
+    "status": "done",
     "story": "US6",
-    "tests_command": "`grep -q \"^class: supported\" .rag/ask-sample.txt && grep -q \"GHSA-479r-gv45-rqj9\" .rag/ask-sample.txt && grep -A8 \"^## SC-013$\" specs/003-rag-pipeline/verification.md | grep -q \"^Observed:\"`",
+    "tests_command": "grep -q \"^class: supported\" .rag/ask-sample.txt && grep -q \"GHSA-479r-gv45-rqj9\" .rag/ask-sample.txt && grep -A8 \"^## SC-013$\" specs/003-rag-pipeline/verification.md | grep -q \"^Observed:\"",
     "title": "Ask one sample question live and record SC-013 in specs/003-rag-pipeline/verification.md",
-    "updated_at": "2026-12-26T22:01:48Z"
+    "updated_at": "2026-12-27T21:06:58Z"
   },
   {
     "blocked_reason": null,

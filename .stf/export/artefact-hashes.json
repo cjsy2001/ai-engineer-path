@@ -2152,6 +2152,14 @@
     "sha256": "cbd5a96c323472b7fe6d564def7df55e6aaf121e655340d5c7bb332d889c54a7"
   },
   {
+    "bytes": 8132,
+    "local_id": "T022",
+    "path": "specs/003-rag-pipeline/verification.md",
+    "recorded_at": "2026-12-27T21:06:58Z",
+    "seq": 3,
+    "sha256": "b574dfc5fd0f13e07d1476a040af4a0de1d9da7efd777ce6242077101215ab6f"
+  },
+  {
     "bytes": 11734,
     "local_id": "T023",
     "path": "tests/ragpipe/test_rag_injection.py",
